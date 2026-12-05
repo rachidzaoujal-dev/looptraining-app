@@ -168,10 +168,47 @@ onclick="plus(${i})">+</button>
 });
 
 document.getElementById("lijst").innerHTML=html;
+let html5QrCode;
+
+function startScanner() {
+
+    let scanvak = document.getElementById("scannerPagina");
+
+    if(scanvak){
+        scanvak.style.display = "block";
+    }
+
+    html5QrCode = new Html5Qrcode("reader");
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+        function(decodedText){
+
+            document.getElementById("scanResultaat").innerHTML =
+                "Gescand: " + decodedText;
+
+            html5QrCode.stop();
+
+            alert("QR Code: " + decodedText);
+
+        }
+    );
+
+}
 
 }
 
 </script>
+  
+ <div id="scannerPagina" style="display:none;">
+    <h3>QR Scanner</h3>
+    <div id="reader"></div>
+    <p id="scanResultaat"></p>
+</div>
   
 <script src="https://unpkg.com/html5-qrcode"></script>
   
