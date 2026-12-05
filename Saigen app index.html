@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looptraining Saigen</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f2f2f2;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+button{
+padding:12px;
+font-size:18px;
+margin:5px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+width:100%;
+}
+
+#lijst div{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>Looptraining Saigen</h2>
+
+<label>Datum</label>
+<input type="date" id="datum">
+
+</div>
+
+<div class="card">
+
+<button onclick="voegAanwezigToe()">
+Loper aanmelden
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Aanwezigen</h3>
+
+<div id="lijst"></div>
+
+</div>
+
+<script>
+
+let deelnemers=[];
+
+function voegAanwezigToe(){
+
+let naam=prompt("Naam loper");
+
+if(!naam) return;
+
+deelnemers.push({
+naam:naam,
+rondjes:0
+});
+
+toonLijst();
+
+}
+
+function plus(index){
+
+deelnemers[index].rondjes++;
+
+toonLijst();
+
+}
+
+function toonLijst(){
+
+let html="";
+
+deelnemers.forEach((d,i)=>{
+
+html+=`
+<div>
+<b>${d.naam}</b><br>
+Rondjes: ${d.rondjes}
+<button onclick="plus(${i})">+</button>
+</div>
+`;
+
+});
+
+document.getElementById("lijst").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
