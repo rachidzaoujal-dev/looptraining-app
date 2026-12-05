@@ -85,9 +85,9 @@ border-bottom:1px solid #ddd;
 Aanwezig zetten
 </button>
     
-<button onclick="alert('test')">
+ <button onclick="startScanner()">
 📷 QR-code scannen
-</button>
+</button>  
     
 </div>
 
@@ -98,7 +98,9 @@ Aanwezig zetten
 <div id="lijst"></div>
 
 </div>
-
+    
+<script src="https://unpkg.com/html5-qrcode"></script>
+    
 <script>
 
 let deelnemers=[];
@@ -210,8 +212,6 @@ function startScanner() {
     <div id="reader"></div>
     <p id="scanResultaat"></p>
 </div>
-
-<script src="https://unpkg.com/html5-qrcode"></script>
 
 </body>
 </html>
