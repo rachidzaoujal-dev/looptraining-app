@@ -178,7 +178,29 @@ document.getElementById("lijst").innerHTML=html;
 let html5QrCode;
 
 function startScanner() {
-    alert("Scanner knop werkt");
+
+    document.getElementById("scannerPagina").style.display = "block";
+
+    const html5QrCode = new Html5Qrcode("reader");
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+        function(decodedText) {
+
+            document.getElementById("scanResultaat").innerHTML =
+                "Gescand: " + decodedText;
+
+            html5QrCode.stop();
+
+        }
+    ).catch(err => {
+        alert("Scanner fout: " + err);
+    });
+
 }
 
 
