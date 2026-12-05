@@ -207,11 +207,13 @@ function startScanner() {
 
 </script>
   
- <div id="scannerPagina" style="display:none;">
-    <h3>QR Scanner</h3>
-    <div id="reader"></div>
-    <p id="scanResultaat"></p>
-</div>
+ function startScanner() {
+
+    document.getElementById("scannerPagina").style.display = "block";
+
+    alert("scanner gestart");
+
+}
   
 <script src="https://unpkg.com/html5-qrcode"></script>
   
