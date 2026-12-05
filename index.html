@@ -21,29 +21,38 @@ box-shadow:0 2px 5px rgba(0,0,0,.2);
 }
 
 button{
-padding:12px;
+padding:10px 15px;
 font-size:18px;
-margin:5px;
+margin:3px;
+border:none;
+border-radius:6px;
+background:#0078D4;
+color:white;
 }
 
-input{
+button.min{
+background:#d9534f;
+}
+
+select,input{
 padding:10px;
 font-size:18px;
 width:100%;
+margin-top:10px;
 }
 
-#lijst div{
-padding:10px;
+.loper{
+padding:12px;
 border-bottom:1px solid #ddd;
 }
 </style>
-
 </head>
+
 <body>
 
 <div class="card">
 
-<h2>Looptraining Saigen</h2>
+<h2>🏃 Looptraining Saigen</h2>
 
 <label>Datum</label>
 <input type="date" id="datum">
@@ -52,15 +61,29 @@ border-bottom:1px solid #ddd;
 
 <div class="card">
 
-<button onclick="voegAanwezigToe()">
-Loper aanmelden
+<h3>Loper aanmelden</h3>
+
+<select id="loperSelect">
+
+<option>Ahmed Ben Ali</option>
+<option>Youssef El Mouden</option>
+<option>Fatima Amrani</option>
+<option>Mohamed El Idrissi</option>
+<option>Amina El Khattabi</option>
+
+</select>
+
+<br><br>
+
+<button onclick="voegLoperToe()">
+Aanwezig zetten
 </button>
 
 </div>
 
 <div class="card">
 
-<h3>Aanwezigen</h3>
+<h3>Aanwezigheden</h3>
 
 <div id="lijst"></div>
 
@@ -70,11 +93,18 @@ Loper aanmelden
 
 let deelnemers=[];
 
-function voegAanwezigToe(){
+function voegLoperToe(){
 
-let naam=prompt("Naam loper");
+let naam =
+document.getElementById("loperSelect").value;
 
-if(!naam) return;
+let bestaat =
+deelnemers.find(d => d.naam === naam);
+
+if(bestaat){
+alert("Deze loper is al aanwezig");
+return;
+}
 
 deelnemers.push({
 naam:naam,
@@ -93,17 +123,39 @@ toonLijst();
 
 }
 
+function min(index){
+
+if(deelnemers[index].rondjes>0){
+
+deelnemers[index].rondjes--;
+
+toonLijst();
+
+}
+
+}
+
 function toonLijst(){
 
 let html="";
 
 deelnemers.forEach((d,i)=>{
 
-html+=`
-<div>
+html += `
+<div class="loper">
+
 <b>${d.naam}</b><br>
+
 Rondjes: ${d.rondjes}
-<button onclick="plus(${i})">+</button>
+
+<br><br>
+
+<button class="min"
+onclick="min(${i})">-</button>
+
+<button
+onclick="plus(${i})">+</button>
+
 </div>
 `;
 
