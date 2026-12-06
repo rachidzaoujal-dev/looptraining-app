@@ -105,6 +105,13 @@ Aanwezig zetten
 
 let deelnemers=[];
 
+function opslaan() {
+    localStorage.setItem(
+        "deelnemers",
+        JSON.stringify(deelnemers)
+    );
+}
+
 function voegLoperToe(){
 
 let naam =
