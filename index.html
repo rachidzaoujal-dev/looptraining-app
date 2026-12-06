@@ -280,10 +280,16 @@ function nieuweTraining() {
     
 function exporteerCSV() {
 
-    let csv = "Naam;Rondjes\n";
-
+    let csv = "Datum;Naam;Rondjes\n";
+    
+let datum =
+document.getElementById("datum").value;
+    
     deelnemers.forEach(d => {
-        csv += d.naam + ";" + d.rondjes + "\n";
+     csv += datum + ";" +
+            d.naam + ";" +
+            d.rondjes + "\n";
+        
     });
 
     const blob = new Blob([csv], {
