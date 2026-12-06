@@ -101,10 +101,6 @@ Aanwezig zetten
 💾 Bewaar training
 </button> 
     
- <button onclick="wisHistoriek()" class="min">
-🧹 Historiek wissen
-</button>
-    
 </div>
 
 <div class="card">
@@ -128,14 +124,6 @@ Aanwezig zetten
 <h3>📅 Historiek</h3>
 
 <div id="historiek"></div>
-
-</div>
-    
-<div class="card">
-
-<h3>📈 Statistieken</h3>
-
-<div id="statistieken"></div>
 
 </div> 
     
@@ -362,51 +350,10 @@ function toonHistoriek() {
     html;
 
 }
-    
-function toonStatistieken() {
 
-    let historiek =
-    JSON.parse(localStorage.getItem("historiek")) || [];
-
-    let totaalTrainingen = historiek.length;
-
-    let totaalRondjes = 0;
-
-    historiek.forEach(training => {
-
-        training.deelnemers.forEach(d => {
-
-            totaalRondjes += d.rondjes;
-
-        });
-
-    });
-
-    document.getElementById("statistieken").innerHTML = `
-        <b>Totaal trainingen:</b> ${totaalTrainingen}<br>
-        <b>Totaal rondjes:</b> ${totaalRondjes}
-    `;
-
-}
-    
 toonLijst();
 toonHistoriek();
-toonStatistieken();
-    
-function wisHistoriek() {
 
-    if(confirm("Volledige historiek verwijderen?")) {
-
-        localStorage.removeItem("historiek");
-
-        toonHistoriek();
-
-        alert("Historiek gewist");
-
-    }
-
-}
-    
 function bewaarTraining() {
 
     let datum =
@@ -425,38 +372,8 @@ function bewaarTraining() {
         JSON.stringify(historiek)
     );
 
-    toonHistoriek();
-    toonStatistieken();
-
     alert("Training opgeslagen");
 
-}
-    
-function toonStatistieken() {
-
-    let historiek =
-    JSON.parse(localStorage.getItem("historiek")) || [];
-
-    let totaalTrainingen = historiek.length;
-
-    let totaalRondjes = 0;
-
-    historiek.forEach(training => {
-
-        training.deelnemers.forEach(d => {
-
-            totaalRondjes += d.rondjes;
-
-        });
-
-    });
-
-    document.getElementById("statistieken").innerHTML = `
-        <b>Totaal trainingen:</b> ${totaalTrainingen}<br>
-        <b>Totaal rondjes:</b> ${totaalRondjes}
-    `;
-
-}
 }
 </script>
 
