@@ -191,14 +191,18 @@ function startScanner() {
             fps: 10,
             qrbox: 250
         },
-        function(decodedText) {
+  function(decodedText) {
 
-            document.getElementById("scanResultaat").innerHTML =
-                "Gescand: " + decodedText;
+    document.getElementById("scanResultaat").innerHTML =
+        "Gescand: " + decodedText;
 
-            html5QrCode.stop();
+    document.getElementById("loperSelect").value = decodedText;
 
-        }
+    voegLoperToe();
+
+    html5QrCode.stop();
+
+}    
     ).catch(err => {
         alert("Scanner fout: " + err);
     });
