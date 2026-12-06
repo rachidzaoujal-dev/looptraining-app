@@ -320,29 +320,40 @@ document.getElementById("datum").value;
 
 }
     
-function bewaarTraining() {
-
-    let datum =
-    document.getElementById("datum").value;
+function toonHistoriek() {
 
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
-    historiek.push({
-        datum: datum,
-        deelnemers: [...deelnemers]
+    let html = "";
+
+    historiek.forEach(training => {
+
+        html += `
+        <div class="loper">
+            <b>${training.datum}</b><br>
+        `;
+
+        training.deelnemers.forEach(d => {
+
+            html += `
+            ${d.naam} - ${d.rondjes} rondjes<br>
+            `;
+
+        });
+
+        html += "</div><br>";
+
     });
 
-    localStorage.setItem(
-        "historiek",
-        JSON.stringify(historiek)
-    );
-
-    toonHistoriek();
-
-    alert("Training opgeslagen");
+    document.getElementById("historiek").innerHTML =
+    html;
 
 }
+
+toonLijst();
+toonHistoriek();
+
 function bewaarTraining() {
 
     let datum =
