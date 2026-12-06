@@ -286,6 +286,7 @@ let datum =
 document.getElementById("datum").value;
     
     deelnemers.forEach(d => {
+        
      csv += datum + ";" +
             d.naam + ";" +
             d.rondjes + "\n";
@@ -300,7 +301,8 @@ document.getElementById("datum").value;
 
     link.href = URL.createObjectURL(blob);
 
-    link.download = "looptraining.csv";
+  link.download =
+  "looptraining-" + datum + ".csv";  
 
     link.click();
 
