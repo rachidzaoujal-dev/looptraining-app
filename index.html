@@ -103,7 +103,8 @@ Aanwezig zetten
     
 <script>
 
-let deelnemers=[];
+let deelnemers =
+JSON.parse(localStorage.getItem("deelnemers")) || [];
 
 function opslaan() {
     localStorage.setItem(
@@ -139,7 +140,8 @@ function plus(index){
 deelnemers[index].rondjes++;
 
 toonLijst();
-
+opslaan();
+    
 }
 
 function min(index){
@@ -149,7 +151,8 @@ if(deelnemers[index].rondjes>0){
 deelnemers[index].rondjes--;
 
 toonLijst();
-
+opslaan();
+    
 }
 
 }
