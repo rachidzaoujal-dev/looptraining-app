@@ -362,7 +362,33 @@ function toonHistoriek() {
     html;
 
 }
+    
+function toonStatistieken() {
 
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaalTrainingen = historiek.length;
+
+    let totaalRondjes = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            totaalRondjes += d.rondjes;
+
+        });
+
+    });
+
+    document.getElementById("statistieken").innerHTML = `
+        <b>Totaal trainingen:</b> ${totaalTrainingen}<br>
+        <b>Totaal rondjes:</b> ${totaalRondjes}
+    `;
+
+}
+    
 toonLijst();
 toonHistoriek();
 toonStatistieken();
@@ -399,8 +425,38 @@ function bewaarTraining() {
         JSON.stringify(historiek)
     );
 
+    toonHistoriek();
+    toonStatistieken();
+
     alert("Training opgeslagen");
 
+}
+    
+function toonStatistieken() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaalTrainingen = historiek.length;
+
+    let totaalRondjes = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            totaalRondjes += d.rondjes;
+
+        });
+
+    });
+
+    document.getElementById("statistieken").innerHTML = `
+        <b>Totaal trainingen:</b> ${totaalTrainingen}<br>
+        <b>Totaal rondjes:</b> ${totaalRondjes}
+    `;
+
+}
 }
 </script>
 
