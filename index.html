@@ -189,7 +189,32 @@ onclick="plus(${i})">+</button>
 
 document.getElementById("lijst").innerHTML=html;
 
+toonKlassement();
+
 }
+    
+function toonKlassement() {
+
+    let gesorteerd = [...deelnemers];
+
+    gesorteerd.sort((a,b) => b.rondjes - a.rondjes);
+
+    let html = "";
+
+    gesorteerd.forEach((d,i) => {
+
+        html += `
+        <div class="loper">
+            ${i+1}. <b>${d.naam}</b>
+            - ${d.rondjes} rondjes
+        </div>
+        `;
+
+    });
+
+    document.getElementById("klassement").innerHTML = html;
+
+}    
     
 let html5QrCode;
 
