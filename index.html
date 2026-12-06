@@ -125,6 +125,14 @@ Aanwezig zetten
 
 <div id="historiek"></div>
 
+</div>
+    
+<div class="card">
+
+<h3>📈 Statistieken</h3>
+
+<div id="statistieken"></div>
+
 </div> 
     
 <script src="https://unpkg.com/html5-qrcode"></script>
@@ -324,7 +332,367 @@ function toonHistoriek() {
 
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
+    
+    let html = "";
 
+    historiek.forEach(training => {
+
+        html += `
+        <div class="loper">
+            <b>${training.datum}</b><br>
+        `;
+
+        training.deelnemers.forEach(d => {
+
+            html += `
+            ${d.naam} - ${d.rondjes} rondjes<br>
+            `;
+
+        });
+
+        html += "</div><br>";
+
+    });
+
+    document.getElementById("historiek").innerHTML =
+    html;
+
+}
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looptraining Saigen</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f2f2f2;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+button{
+padding:10px 15px;
+font-size:18px;
+margin:3px;
+border:none;
+border-radius:6px;
+background:#0078D4;
+color:white;
+}
+
+button.min{
+background:#d9534f;
+}
+
+select,input{
+padding:10px;
+font-size:18px;
+width:100%;
+margin-top:10px;
+}
+
+.loper{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🏃 Looptraining Saigen</h2>
+
+<label>Datum</label>
+<input type="date" id="datum">
+
+</div>
+
+<div class="card">
+
+<h3>Loper aanmelden</h3>
+
+<select id="loperSelect">
+
+<option>Seppe Herrygers</option>
+<option>Wassim Zaoujal</option>
+<option>Navfal Zaoujal</option>
+<option>Vincent Van Acker</option>
+<option>Mathieu Pochet</option>
+<option>Benjamin Pochet</option>
+<option>Sander Herrygers</option>
+<option>Alesandro Stablie</option>
+<option>Gus De Wit Truyman</option>
+<option>Mari Miranhevz</option>
+<option>Ayma Zaoujal</option>
+
+</select>
+
+<br><br>
+
+<button onclick="voegLoperToe()">
+Aanwezig zetten
+</button>
+    
+ <button onclick="startScanner()">
+📷 QR-code scannen
+</button>  
+
+ <button onclick="nieuweTraining()" class="min">
+🗑 Nieuwe training
+</button>
+    
+<button onclick="exporteerCSV()">
+📊 Export Excel
+</button>
+    
+<button onclick="bewaarTraining()">
+💾 Bewaar training
+</button> 
+    
+</div>
+
+<div class="card">
+
+<h3>Aanwezigheden</h3>
+
+<div id="lijst"></div>
+
+</div>
+    
+ <div class="card">
+
+<h3>🏆 Klassement</h3>
+
+<div id="klassement"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>📅 Historiek</h3>
+
+<div id="historiek"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>📈 Statistieken</h3>
+
+<div id="statistieken"></div>
+
+</div> 
+    
+<script src="https://unpkg.com/html5-qrcode"></script>
+    
+<script>
+
+let deelnemers =
+JSON.parse(localStorage.getItem("deelnemers")) || [];
+
+function opslaan() {
+    localStorage.setItem(
+        "deelnemers",
+        JSON.stringify(deelnemers)
+    );
+}
+
+function voegLoperToe(){
+
+let naam =
+document.getElementById("loperSelect").value;
+
+let bestaat =
+deelnemers.find(d => d.naam === naam);
+
+if(bestaat){
+alert("Deze loper is al aanwezig");
+return;
+}
+
+deelnemers.push({
+naam:naam,
+rondjes:0
+});
+
+toonLijst();
+opslaan();
+}
+
+function plus(index){
+
+deelnemers[index].rondjes++;
+
+toonLijst();
+opslaan();
+    
+}
+
+function min(index){
+
+if(deelnemers[index].rondjes>0){
+
+deelnemers[index].rondjes--;
+
+toonLijst();
+opslaan();
+    
+}
+
+}
+
+function toonLijst(){
+
+let html="";
+
+deelnemers.forEach((d,i)=>{
+
+html += `
+<div class="loper">
+
+<b>${d.naam}</b><br>
+
+Rondjes: ${d.rondjes}
+
+<br><br>
+
+<button class="min"
+onclick="min(${i})">-</button>
+
+<button
+onclick="plus(${i})">+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("lijst").innerHTML=html;
+
+toonKlassement();
+
+}
+    
+function toonKlassement() {
+
+    let gesorteerd = [...deelnemers];
+
+    gesorteerd.sort((a,b) => b.rondjes - a.rondjes);
+
+    let html = "";
+
+    gesorteerd.forEach((d,i) => {
+
+        html += `
+        <div class="loper">
+            ${i+1}. <b>${d.naam}</b>
+            - ${d.rondjes} rondjes
+        </div>
+        `;
+
+    });
+
+    document.getElementById("klassement").innerHTML = html;
+
+}    
+    
+let html5QrCode;
+
+function startScanner() {
+
+    document.getElementById("scannerPagina").style.display = "block";
+
+    const html5QrCode = new Html5Qrcode("reader");
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+  function(decodedText) {
+
+    document.getElementById("scanResultaat").innerHTML =
+        "Gescand: " + decodedText;
+
+    document.getElementById("loperSelect").value = decodedText;
+
+    alert(decodedText);
+      
+    voegLoperToe();
+
+    html5QrCode.stop();
+
+}    
+    ).catch(err => {
+        alert("Scanner fout: " + err);
+    });
+
+}
+    
+function nieuweTraining() {
+
+    if (confirm("Alle aanwezigheden en rondjes wissen?")) {
+
+        deelnemers = [];
+
+        localStorage.removeItem("deelnemers");
+
+        toonLijst();
+
+        alert("Nieuwe training gestart");
+
+    }
+
+}
+    
+function exporteerCSV() {
+
+    let csv = "Datum;Naam;Rondjes\n";
+    
+let datum =
+document.getElementById("datum").value;
+    
+    deelnemers.forEach(d => {
+        
+     csv += datum + ";" +
+            d.naam + ";" +
+            d.rondjes + "\n";
+        
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+  link.download =
+  "looptraining-" + datum + ".csv";  
+
+    link.click();
+
+}
+    
+function toonHistoriek() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+    
     let html = "";
 
     historiek.forEach(training => {
@@ -351,9 +719,60 @@ function toonHistoriek() {
 
 }
 
+function toonStatistieken() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    document.getElementById("statistieken").innerHTML =
+    "Aantal trainingen: " + historiek.length;
+
+}
+    
 toonLijst();
 toonHistoriek();
+toonStatistieken();
+    
+    document.getElementById("statistieken").innerHTML =
+    "Aantal trainingen: " + historiek.length;
+function bewaarTraining() {
 
+    let datum =
+    document.getElementById("datum").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    historiek.push({
+        datum: datum,
+        deelnemers: [...deelnemers]
+    });
+
+    localStorage.setItem(
+        "historiek",
+        JSON.stringify(historiek)
+    );
+    
+    toonHistoriek();
+
+    alert("Training opgeslagen");
+
+}
+</script>
+
+<div id="scannerPagina" style="display:none;">
+    <h3>QR Scanner</h3>
+    <div id="reader"></div>
+    <p id="scanResultaat"></p>
+</div>
+
+</body>
+</html>
+
+toonLijst();
+toonHistoriek();
+    document.getElementById("statistieken").innerHTML =
+    "Aantal trainingen: " + historiek.length;
 function bewaarTraining() {
 
     let datum =
