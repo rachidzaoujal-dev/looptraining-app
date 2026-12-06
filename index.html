@@ -101,6 +101,10 @@ Aanwezig zetten
 💾 Bewaar training
 </button> 
     
+ <button onclick="wisHistoriek()" class="min">
+🧹 Historiek wissen
+</button>
+    
 </div>
 
 <div class="card">
@@ -353,7 +357,21 @@ function toonHistoriek() {
 
 toonLijst();
 toonHistoriek();
+    
+function wisHistoriek() {
 
+    if(confirm("Volledige historiek verwijderen?")) {
+
+        localStorage.removeItem("historiek");
+
+        toonHistoriek();
+
+        alert("Historiek gewist");
+
+    }
+
+}
+    
 function bewaarTraining() {
 
     let datum =
