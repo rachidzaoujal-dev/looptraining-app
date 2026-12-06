@@ -88,6 +88,10 @@ Aanwezig zetten
  <button onclick="startScanner()">
 📷 QR-code scannen
 </button>  
+
+ <button onclick="nieuweTraining()" class="min">
+🗑 Nieuwe training
+</button> 
     
 </div>
 
@@ -218,6 +222,22 @@ function startScanner() {
     ).catch(err => {
         alert("Scanner fout: " + err);
     });
+
+}
+    
+function nieuweTraining() {
+
+    if (confirm("Alle aanwezigheden en rondjes wissen?")) {
+
+        deelnemers = [];
+
+        localStorage.removeItem("deelnemers");
+
+        toonLijst();
+
+        alert("Nieuwe training gestart");
+
+    }
 
 }
     
