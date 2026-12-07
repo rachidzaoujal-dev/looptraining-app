@@ -192,7 +192,22 @@ opslaan();
 }
 
 }
+    
+function verwijderLoper(index){
 
+    if(confirm(
+        deelnemers[index].naam + " verwijderen?"
+    )){
+
+        deelnemers.splice(index, 1);
+
+        toonLijst();
+        opslaan();
+
+    }
+
+}
+    
 function toonLijst(){
 
 let html="";
@@ -213,6 +228,11 @@ onclick="min(${i})">-</button>
 
 <button
 onclick="plus(${i})">+</button>
+
+<button class="min"
+onclick="verwijderLoper(${i})">
+❌
+</button>
 
 </div>
 `;
