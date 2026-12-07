@@ -259,12 +259,18 @@ function toonKlassement() {
 
     gesorteerd.forEach((d,i) => {
 
-        html += `
-        <div class="loper">
-            ${i+1}. <b>${d.naam}</b>
-            - ${d.rondjes} rondjes
-        </div>
-        `;
+ let plaats = (i + 1);
+
+if(plaats === 1) plaats = "🥇";
+else if(plaats === 2) plaats = "🥈";
+else if(plaats === 3) plaats = "🥉";
+
+html += `
+<div class="loper">
+    ${plaats} <b>${d.naam}</b>
+    - ${d.rondjes} rondjes
+</div>
+`;      
 
     });
 
