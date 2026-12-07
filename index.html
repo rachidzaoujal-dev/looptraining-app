@@ -152,6 +152,14 @@ Aanwezig zetten
      
 <div class="card">
 
+<h3>⭐ Persoonlijke Records</h3>
+
+<div id="records"></div>
+
+</div>
+     
+<div class="card">
+
 <h3>📅 Historiek</h3>
 
 <div id="historiek"></div>
@@ -407,7 +415,59 @@ function toonDeelnames() {
 
     document.getElementById("deelnames").innerHTML = html;
 
-} 
+}
+    
+function toonRecords() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let records = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(
+                !records[d.naam] ||
+                d.rondjes > records[d.naam]
+            ){
+                records[d.naam] = d.rondjes;
+            }
+
+        });
+
+    });
+
+    let lijst =
+    Object.entries(records);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            ⭐ ${item[1]} rondjes
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "records"
+    ).innerHTML = html;
+
+}
     
 let html5QrCode;
 
@@ -553,6 +613,7 @@ toonHistoriek();
 toonStatistieken();
 toonAlgemeenKlassement();
 toonDeelnames();
+toonRecords();
     
 function bewaarTraining() {
 
@@ -576,6 +637,7 @@ function bewaarTraining() {
     toonStatistieken();
     toonAlgemeenKlassement();
     toonDeelnames();
+    toonRecords();
     
     alert("Training opgeslagen");
 
