@@ -45,6 +45,19 @@ margin-top:10px;
 padding:12px;
 border-bottom:1px solid #ddd;
 }
+    
+.goud{
+background:#fff3cd;
+}
+
+.zilver{
+background:#e9ecef;
+}
+
+.brons{
+background:#f8d7da;
+}
+    
 </style>
 </head>
 
@@ -265,12 +278,18 @@ if(plaats === 1) plaats = "🥇";
 else if(plaats === 2) plaats = "🥈";
 else if(plaats === 3) plaats = "🥉";
 
+let kleur = "loper";
+
+if(i === 0) kleur += " goud";
+else if(i === 1) kleur += " zilver";
+else if(i === 2) kleur += " brons";
+
 html += `
-<div class="loper">
+<div class="${kleur}">
     ${plaats} <b>${d.naam}</b>
     - ${d.rondjes} rondjes
 </div>
-`;      
+`;
 
     });
 
