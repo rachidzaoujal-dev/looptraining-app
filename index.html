@@ -369,10 +369,12 @@ function toonStatistieken() {
 
 }
     
+ document.getElementById("datum").valueAsDate = new Date();
+    
 toonLijst();
 toonHistoriek();
 toonStatistieken();
-
+        
 function bewaarTraining() {
 
     let datum =
