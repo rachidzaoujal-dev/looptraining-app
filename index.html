@@ -93,6 +93,10 @@ Aanwezig zetten
 🗑 Nieuwe training
 </button>
     
+<button onclick="wisHistoriek()" class="min">
+🗑 Wis historiek
+</button>
+    
 <button onclick="exporteerCSV()">
 📊 Export Excel
 </button>
@@ -313,6 +317,22 @@ function nieuweTraining() {
         toonLijst();
 
         alert("Nieuwe training gestart");
+
+    }
+
+}
+ function wisHistoriek(){
+
+    if(confirm(
+        "Alle opgeslagen trainingen verwijderen?"
+    )){
+
+        localStorage.removeItem("historiek");
+
+        toonHistoriek();
+        toonStatistieken();
+
+        alert("Historiek gewist");
 
     }
 
