@@ -623,6 +623,14 @@ function bewaarTraining() {
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
+    let bestaat =
+    historiek.find(h => h.datum === datum);
+
+    if(bestaat){
+        alert("Voor deze datum bestaat al een training");
+        return;
+    }
+
     historiek.push({
         datum: datum,
         deelnemers: [...deelnemers]
@@ -632,16 +640,17 @@ function bewaarTraining() {
         "historiek",
         JSON.stringify(historiek)
     );
-    
+
     toonHistoriek();
     toonStatistieken();
     toonAlgemeenKlassement();
     toonDeelnames();
     toonRecords();
-    
+
     alert("Training opgeslagen");
 
 }
+    
 </script>
 
 <div id="scannerPagina" style="display:none;">
