@@ -601,8 +601,26 @@ function toonStatistieken() {
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
-    document.getElementById("statistieken").innerHTML =
-    "Aantal trainingen: " + historiek.length;
+    let totaalTrainingen = historiek.length;
+    let totaalDeelnames = 0;
+    let totaalRondjes = 0;
+
+    historiek.forEach(training => {
+
+        totaalDeelnames += training.deelnemers.length;
+
+        training.deelnemers.forEach(d => {
+            totaalRondjes += d.rondjes;
+        });
+
+    });
+
+    document.getElementById("statistieken").innerHTML = `
+        📅 Trainingen: ${totaalTrainingen}<br>
+        👥 Deelnames: ${totaalDeelnames}<br>
+        🏃 Rondjes totaal: ${totaalRondjes}<br>
+        📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km
+    `;
 
 }
     
