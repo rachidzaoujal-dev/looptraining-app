@@ -1284,13 +1284,10 @@ function bewaarTraining() {
     let datum =
     document.getElementById("datum").value;
 
-    let historiek =
-    JSON.parse(localStorage.getItem("historiek")) || [];
-    
-    if(deelnemers.length === 0){
-        alert("Geen deelnemers aanwezig");
-        return;
-    }
+ if(deelnemers.length === 0){
+    alert("Geen deelnemers aanwezig");
+    return;
+}
     
     let bestaat =
     historiek.find(h => h.datum === datum);
