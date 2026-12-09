@@ -1330,33 +1330,7 @@ function bewaarTraining() {
 
 </body>
 </html>
-    let bestaat =
-    historiek.find(h => h.datum === datum);
 
-    if(bestaat){
-        alert("Voor deze datum bestaat al een training");
-        return;
-    }
-
-    historiek.push({
-        datum: datum,
-        deelnemers: [...deelnemers]
-    });
-
-    localStorage.setItem(
-        "historiek",
-        JSON.stringify(historiek)
-    );
-
-    toonHistoriek();
-    toonStatistieken();
-    toonAlgemeenKlassement();
-    toonDeelnames();
-    toonRecords();
-
-    alert("Training opgeslagen");
-
-}
     
 </script>
 
