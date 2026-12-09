@@ -960,8 +960,9 @@ else if(i === 2) kleur += " brons";
 
 html += `
 <div class="${kleur}">
-    ${plaats} <b>${d.naam}</b>
-    - ${d.rondjes} rondjes
+ ${plaats} <b>${d.naam}</b>
+- ${d.rondjes} rondjes
+(${(d.rondjes * 0.62).toFixed(2)} km)  
 </div>
 `;
 
