@@ -1263,6 +1263,12 @@ if(totaalTrainingen > 0){
     gemiddeldRondjes =
     (totaalRondjes / totaalTrainingen).toFixed(1);
 }
+ let gemiddeldeAfstand = 0;
+
+if(totaalTrainingen > 0){
+    gemiddeldeAfstand =
+    ((totaalRondjes * 0.62) / totaalTrainingen).toFixed(2);
+}   
     historiek.forEach(training => {
 
         totaalDeelnames += training.deelnemers.length;
@@ -1279,6 +1285,8 @@ if(totaalTrainingen > 0){
         🏃 Rondjes totaal: ${totaalRondjes}<br>
         📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km
         📊 Gemiddeld rondjes per training: ${gemiddeldRondjes}<br>
+        📏 Gemiddelde afstand per training:
+${gemiddeldeAfstand} km<br>
     `;
 
 }
