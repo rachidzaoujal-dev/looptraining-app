@@ -1257,7 +1257,12 @@ function toonStatistieken() {
     let totaalTrainingen = historiek.length;
     let totaalDeelnames = 0;
     let totaalRondjes = 0;
+let gemiddeldRondjes = 0;
 
+if(totaalTrainingen > 0){
+    gemiddeldRondjes =
+    (totaalRondjes / totaalTrainingen).toFixed(1);
+}
     historiek.forEach(training => {
 
         totaalDeelnames += training.deelnemers.length;
@@ -1273,6 +1278,7 @@ function toonStatistieken() {
         👥 Deelnames: ${totaalDeelnames}<br>
         🏃 Rondjes totaal: ${totaalRondjes}<br>
         📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km
+        📊 Gemiddeld rondjes per training: ${gemiddeldRondjes}<br>
     `;
 
 }
