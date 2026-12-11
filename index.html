@@ -1320,6 +1320,8 @@ function toonStatistieken() {
     let totaalTrainingen = historiek.length;
     let totaalDeelnames = 0;
     let totaalRondjes = 0;
+    let totaalGewandeld = 0;
+    let totaalPauzes = 0;
     let gemiddeldRondjes = 0;
     let besteTraining = 0;
     
@@ -1342,7 +1344,8 @@ if(totaalTrainingen > 0){
     training.deelnemers.forEach(d => {
 
         totaalRondjes += d.rondjes;
-
+        totaalGewandeld += (d.gewandeld || 0);
+        totaalPauzes += (d.pauzes || 0);
         trainingRondjes += d.rondjes;
 
     });
@@ -1359,7 +1362,9 @@ if(totaalTrainingen > 0){
         📅 Trainingen: ${totaalTrainingen}<br>
         👥 Deelnames: ${totaalDeelnames}<br>
         🏃 Rondjes totaal: ${totaalRondjes}<br>
-        📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km
+        🚶 Gewandelde rondjes totaal: ${totaalGewandeld}<br>
+       ☕ Totaal pauzes: ${totaalPauzes}<br>
+       📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km
         📊 Gemiddeld rondjes per training: ${gemiddeldRondjes}<br>
         📏 Gemiddelde afstand per training:${gemiddeldeAfstand} km<br>
         🥇 Beste training ooit: ${besteTraining} rondjes (${(besteTraining * 0.62).toFixed(2)} km)<br>
