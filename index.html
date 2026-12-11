@@ -1248,7 +1248,7 @@ function nieuweTraining() {
     
 function exporteerCSV() {
 
-    let csv = "Datum;Naam;Rondjes\n";
+    let csv = "Datum;Naam;Rondjes;Gewandeld;Pauzes\n";
     
 let datum =
 document.getElementById("datum").value;
@@ -1258,6 +1258,9 @@ document.getElementById("datum").value;
      csv += datum + ";" +
             d.naam + ";" +
             d.rondjes + "\n";
+            (d.gewandeld || 0) + ";" +
+            (d.pauzes || 0) +
+            "\n";
         
     });
 
