@@ -868,7 +868,51 @@ toonLijst();
 opslaan();
     
 }
+    
+function gewandeld(index){
+    deelnemers[index].gewandeld =
+        (deelnemers[index].gewandeld || 0) + 1;
 
+    toonLijst();
+    opslaan();
+}
+
+function pauze(index){
+    deelnemers[index].pauzes =
+        (deelnemers[index].pauzes || 0) + 1;
+
+    toonLijst();
+    opslaan();
+}
+
+function min(index){
+
+if(deelnemers[index].rondjes>0){
+
+deelnemers[index].rondjes--;
+
+toonLijst();
+opslaan();
+    
+}
+
+}
+    
+function verwijderLoper(index){
+
+    if(confirm(
+        deelnemers[index].naam + " verwijderen?"
+    )){
+
+        deelnemers.splice(index, 1);
+
+        toonLijst();
+        opslaan();
+
+    }
+
+}
+    
 function min(index){
 
 if(deelnemers[index].rondjes>0){
@@ -919,6 +963,16 @@ onclick="min(${i})">-</button>
 
 <button
 onclick="plus(${i})">+</button>
+
+<button
+onclick="gewandeld(${i})">
+🚶 ${d.gewandeld || 0}
+</button>
+
+<button
+onclick="pauze(${i})">
+☕ ${d.pauzes || 0}
+</button>
 
 <button class="min"
 onclick="verwijderLoper(${i})">
