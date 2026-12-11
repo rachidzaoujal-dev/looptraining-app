@@ -1296,7 +1296,9 @@ function toonHistoriek() {
         training.deelnemers.forEach(d => {
 
             html += `
-            ${d.naam} - ${d.rondjes} rondjes<br>
+          ${d.naam} - ${d.rondjes} rondjes
+        | 🚶 ${d.gewandeld || 0}
+        | ☕ ${d.pauzes || 0}<br> 
             `;
 
         });
