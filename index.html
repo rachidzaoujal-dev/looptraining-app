@@ -1035,6 +1035,66 @@ function toonAanwezigheidsReeks() {
 
 }
     
+function toonMijlpalen() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let html = "";
+
+    Object.entries(totaal).forEach(item => {
+
+        let naam = item[0];
+        let km = item[1];
+
+        let mijlpaal = "";
+
+        if(km >= 1000)
+            mijlpaal = "👑 1000 km Club";
+        else if(km >= 500)
+            mijlpaal = "🥇 500 km Club";
+        else if(km >= 250)
+            mijlpaal = "🥈 250 km Club";
+        else if(km >= 100)
+            mijlpaal = "🥉 100 km Club";
+
+        if(mijlpaal !== "") {
+
+            html += `
+            <div class="loper">
+                <b>${naam}</b><br>
+                ${mijlpaal}
+            </div>
+            `;
+
+        }
+
+    });
+
+    if(html === "") {
+        html = "Nog geen behaalde mijlpalen.";
+    }
+
+    document.getElementById("mijlpalen").innerHTML = html;
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
