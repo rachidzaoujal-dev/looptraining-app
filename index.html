@@ -1180,6 +1180,23 @@ function toonLopersProfiel() {
 
     let kilometers =
     (totaalRondjes * 0.62).toFixed(2);
+ let kmWaarde = totaalRondjes * 0.62;
+
+let doel = 100;
+
+if(kmWaarde >= 100) doel = 250;
+if(kmWaarde >= 250) doel = 500;
+if(kmWaarde >= 500) doel = 1000;
+
+let percentage =
+Math.min(100,
+    ((kmWaarde / doel) * 100).toFixed(0)
+);
+
+let resterend =
+Math.max(0,
+    (doel - kmWaarde).toFixed(2)
+);   
     
 let gemiddeld = 0;
 
@@ -1225,7 +1242,29 @@ document.getElementById("lopersProfiel").innerHTML = `
     👥 Deelnames: ${deelnames}<br>
     📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
     ⭐ Persoonlijk record: ${record} rondjes<br>
-    🏆 Positie algemeen klassement: ${positie}
+    🏆 Positie algemeen klassement: ${positie}<br><br>
+
+🎯 Doel: ${doel} km<br>
+📈 Voortgang: ${percentage}%<br>
+
+<div style="
+background:#ddd;
+height:20px;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+">
+
+<div style="
+width:${percentage}%;
+height:20px;
+background:#28a745;
+">
+</div>
+
+</div>
+
+Nog ${resterend} km te gaan
     
 `;
     
