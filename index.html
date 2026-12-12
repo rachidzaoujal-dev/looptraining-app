@@ -631,6 +631,54 @@ document.getElementById("kmclubs").innerHTML = html;
     
 }
     
+function toonNaar100Km() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.slice(0,5).forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1].toFixed(2)} km
+            (nog ${(100 - item[1]).toFixed(2)} km)
+        </div>
+        `;
+    });
+
+    document.getElementById("naar100km").innerHTML = html;
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
@@ -833,6 +881,7 @@ toonDeelnames();
 toonRecords();    
 toonKilometers(); 
 toonKmClubs(); 
+toonNaar100Km();
     
 function bewaarTraining() {
 
@@ -872,6 +921,7 @@ function bewaarTraining() {
     toonRecords();
     toonKilometers();
     toonKmClubs();
+    toonNaar100Km();
     
     alert("Training opgeslagen");
 
