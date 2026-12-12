@@ -568,6 +568,57 @@ function toonKilometers() {
 
 }
     
+function toonKmClubs() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let html = "";
+
+    Object.keys(totaal).forEach(naam => {
+
+        let km = totaal[naam];
+
+        let badges = [];
+
+        if(km >= 100) badges.push("🥉 100 km Club");
+        if(km >= 250) badges.push("🥈 250 km Club");
+        if(km >= 500) badges.push("🥇 500 km Club");
+        if(km >= 1000) badges.push("👑 1000 km Club");
+
+        if(badges.length > 0) {
+
+            html += `
+            <div class="loper">
+                <b>${naam}</b><br>
+                ${badges.join("<br>")}
+            </div>
+            `;
+
+        }
+
+    });
+
+    document.getElementById("kmclubs").innerHTML = html;
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
