@@ -481,38 +481,7 @@ function toonDeelnames() {
 }
     
 function toonRecords() {
-
-        let badges = [];
-
-        if(deelnemersAantal[naam] >= 1)
-            badges.push("🎖 Eerste training");
-
-        if(deelnemersAantal[naam] >= 10)
-            badges.push("🥉 10 deelnames");
-
-        if(deelnemersAantal[naam] >= 25)
-            badges.push("🥈 25 deelnames");
-
-        if(deelnemersAantal[naam] >= 50)
-            badges.push("🥇 50 deelnames");
-
-        if(rondjesTotaal[naam] >= 100)
-            badges.push("🔥 100 rondjes");
-
-        if(rondjesTotaal[naam] >= 500)
-            badges.push("🚀 500 rondjes");
-
-        html += `
-        <div class="loper">
-            <b>${naam}</b><br>
-            ${badges.join("<br>")}
-        </div>
-        `;
-    });
-
-    document.getElementById("badges").innerHTML = html;
-
-}
+      
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
