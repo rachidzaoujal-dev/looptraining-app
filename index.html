@@ -669,8 +669,9 @@ function toonNaar100Km() {
         html += `
         <div class="loper">
             ${plaats} <b>${item[0]}</b>
-            - ${item[1].toFixed(2)} km
-            (nog ${(100 - item[1]).toFixed(2)} km)
+            - ${item[1].toFixed(2)} km 
+            (${Math.max(0, (100 - item[1])).toFixed(2)} km te gaan)
+            )
         </div>
         `;
     });
