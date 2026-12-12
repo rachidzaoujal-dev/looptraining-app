@@ -517,8 +517,18 @@ function toonBadges() {
     
     alert("Aantal lopers: " + Object.keys(deelnemersAantal).length);
     
-    Object.keys(deelnemersAantal).forEach(naam => {
+ for (let naam in deelnemersAantal) {
 
+    html += `
+    <div class="loper">
+        <b>${naam}</b>
+    </div>
+    `;
+
+}
+    
+document.getElementById("badges").innerHTML = html;
+    
         let badges = [];
 
         if(deelnemersAantal[naam] >= 1)
