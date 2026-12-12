@@ -607,12 +607,12 @@ document.getElementById("datum").value;
     
     deelnemers.forEach(d => {
         
-     csv += datum + ";" +
-            d.naam + ";" +
-            d.rondjes + "\n";
-            (d.gewandeld || 0) + ";" +
-            (d.pauzes || 0) +
-            "\n";
+ csv += datum + ";" +
+       d.naam + ";" +
+       d.rondjes + ";" +
+       (d.gewandeld || 0) + ";" +
+       (d.pauzes || 0) +
+       "\n";   
         
     });
 
