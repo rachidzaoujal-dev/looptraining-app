@@ -247,7 +247,7 @@ Aanwezig zetten
 
 <h3>👤 Lopersprofiel</h3>
 
-<select id="profielLoper">
+<select id="profielLoper" onchange="toonLopersProfiel()">
 </select>
 
 <div id="lopersProfiel"></div>
@@ -1141,6 +1141,50 @@ function vulLopersProfiel() {
 
     document.getElementById("profielLoper").innerHTML = html;
 
+}
+    
+function toonLopersProfiel() {
+
+    let naam =
+    document.getElementById("profielLoper").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaalRondjes = 0;
+    let deelnames = 0;
+    let record = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(d.naam === naam) {
+
+                deelnames++;
+
+                totaalRondjes += d.rondjes;
+
+                if(d.rondjes > record) {
+                    record = d.rondjes;
+                }
+
+            }
+
+        });
+
+    });
+
+    let kilometers =
+    (totaalRondjes * 0.62).toFixed(2);
+
+    document.getElementById("lopersProfiel").innerHTML = `
+        <b>${naam}</b><br><br>
+        📏 Totaal kilometers: ${kilometers} km<br>
+        🏃 Totaal rondjes: ${totaalRondjes}<br>
+        👥 Deelnames: ${deelnames}<br>
+        ⭐ Persoonlijk record: ${record} rondjes
+    `;
 }
     
 let html5QrCode;
