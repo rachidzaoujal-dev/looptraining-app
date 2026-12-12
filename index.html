@@ -689,6 +689,59 @@ document.getElementById("naar100km").innerHTML = html;
 
 }
     
+function toonGrafiek() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let namen = Object.keys(totaal);
+    let kilometers = Object.values(totaal);
+
+    const ctx =
+    document.getElementById("kmGrafiek");
+
+    if(window.kmChart){
+        window.kmChart.destroy();
+    }
+
+    window.kmChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: namen,
+            datasets: [{
+                label: 'Totaal km',
+                data: kilometers,
+                backgroundColor: '#0078D4'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
