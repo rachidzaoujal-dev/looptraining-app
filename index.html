@@ -800,6 +800,58 @@ function toonDeelnemersGrafiek() {
 
 }
     
+function toonTrainingKmGrafiek() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let kilometers = [];
+
+    historiek.forEach(training => {
+
+        let totaalKm = 0;
+
+        training.deelnemers.forEach(d => {
+
+            totaalKm += d.rondjes * 0.62;
+
+        });
+
+        datums.push(training.datum);
+        kilometers.push(totaalKm);
+
+    });
+
+    const ctx =
+    document.getElementById("trainingKmGrafiek");
+
+    if(window.trainingKmChart){
+        window.trainingKmChart.destroy();
+    }
+
+    window.trainingKmChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: 'Kilometers per training',
+                data: kilometers,
+                backgroundColor: '#ff9800'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
