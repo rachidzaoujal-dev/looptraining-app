@@ -159,7 +159,15 @@ Aanwezig zetten
 <div id="records"></div>
 
 </div>
-     
+    
+ <div class="card">
+
+<h3>🏅 Badges & Medailles</h3>
+
+<div id="badges"></div>
+
+</div>
+    
 <div class="card">
 
 <h3>📅 Historiek</h3>
@@ -481,7 +489,63 @@ function toonDeelnames() {
 }
     
 function toonRecords() {
+function toonBadges() {
 
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let deelnemersAantal = {};
+    let rondjesTotaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            deelnemersAantal[d.naam] =
+                (deelnemersAantal[d.naam] || 0) + 1;
+
+            rondjesTotaal[d.naam] =
+                (rondjesTotaal[d.naam] || 0) + d.rondjes;
+
+        });
+
+    });
+
+    let html = "";
+
+    Object.keys(deelnemersAantal).forEach(naam => {
+
+        let badges = [];
+
+        if(deelnemersAantal[naam] >= 1)
+            badges.push("🎖 Eerste training");
+
+        if(deelnemersAantal[naam] >= 10)
+            badges.push("🥉 10 deelnames");
+
+        if(deelnemersAantal[naam] >= 25)
+            badges.push("🥈 25 deelnames");
+
+        if(deelnemersAantal[naam] >= 50)
+            badges.push("🥇 50 deelnames");
+
+        if(rondjesTotaal[naam] >= 100)
+            badges.push("🔥 100 rondjes");
+
+        if(rondjesTotaal[naam] >= 500)
+            badges.push("🚀 500 rondjes");
+
+        html += `
+        <div class="loper">
+            <b>${naam}</b><br>
+            ${badges.join("<br>")}
+        </div>
+        `;
+    });
+
+    document.getElementById("badges").innerHTML = html;
+
+}
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
