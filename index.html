@@ -1229,6 +1229,61 @@ document.getElementById("lopersProfiel").innerHTML = `
     
 `;
     
+ toonProfielGrafiek(); 
+    
+}
+    
+function toonProfielGrafiek() {
+
+    let naam =
+    document.getElementById("profielLoper").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let rondjes = [];
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(d.naam === naam) {
+
+                datums.push(training.datum);
+                rondjes.push(d.rondjes);
+
+            }
+
+        });
+
+    });
+
+    const ctx =
+    document.getElementById("profielGrafiek");
+
+    if(window.profielChart){
+        window.profielChart.destroy();
+    }
+
+    window.profielChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: naam,
+                data: rondjes,
+                borderColor: '#ff5722',
+                backgroundColor: '#ff5722',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
 }
     
 let html5QrCode;
