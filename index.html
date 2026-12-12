@@ -267,34 +267,6 @@ function verwijderLoper(index){
 
 }
     
-function min(index){
-
-if(deelnemers[index].rondjes>0){
-
-deelnemers[index].rondjes--;
-
-toonLijst();
-opslaan();
-    
-}
-
-}
-    
-function verwijderLoper(index){
-
-    if(confirm(
-        deelnemers[index].naam + " verwijderen?"
-    )){
-
-        deelnemers.splice(index, 1);
-
-        toonLijst();
-        opslaan();
-
-    }
-
-}
-    
 function toonLijst(){
 
 let html="";
