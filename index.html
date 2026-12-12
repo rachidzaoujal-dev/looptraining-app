@@ -1178,14 +1178,22 @@ function toonLopersProfiel() {
 
     let kilometers =
     (totaalRondjes * 0.62).toFixed(2);
+let gemiddeld = 0;
 
-    document.getElementById("lopersProfiel").innerHTML = `
-        <b>${naam}</b><br><br>
-        📏 Totaal kilometers: ${kilometers} km<br>
-        🏃 Totaal rondjes: ${totaalRondjes}<br>
-        👥 Deelnames: ${deelnames}<br>
-        ⭐ Persoonlijk record: ${record} rondjes
-    `;
+if(deelnames > 0) {
+    gemiddeld =
+    (totaalRondjes / deelnames).toFixed(1);
+}
+
+document.getElementById("lopersProfiel").innerHTML = `
+    <b>${naam}</b><br><br>
+    📏 Totaal kilometers: ${kilometers} km<br>
+    🏃 Totaal rondjes: ${totaalRondjes}<br>
+    👥 Deelnames: ${deelnames}<br>
+    📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
+    ⭐ Persoonlijk record: ${record} rondjes
+`;
+    
 }
     
 let html5QrCode;
