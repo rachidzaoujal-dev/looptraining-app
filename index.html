@@ -1178,11 +1178,43 @@ function toonLopersProfiel() {
 
     let kilometers =
     (totaalRondjes * 0.62).toFixed(2);
+    
 let gemiddeld = 0;
 
 if(deelnames > 0) {
     gemiddeld =
     (totaalRondjes / deelnames).toFixed(1);
+    
+let klassement = {};
+
+historiek.forEach(training => {
+
+    training.deelnemers.forEach(d => {
+
+        if(!klassement[d.naam]) {
+            klassement[d.naam] = 0;
+        }
+
+        klassement[d.naam] += d.rondjes;
+
+    });
+
+});
+
+let ranglijst = Object.entries(klassement);
+
+ranglijst.sort((a,b) => b[1] - a[1]);
+
+let positie = "-";
+
+ranglijst.forEach((item,index) => {
+
+    if(item[0] === naam) {
+        positie = index + 1;
+    }
+
+})
+    
 }
 
 document.getElementById("lopersProfiel").innerHTML = `
@@ -1192,6 +1224,8 @@ document.getElementById("lopersProfiel").innerHTML = `
     👥 Deelnames: ${deelnames}<br>
     📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
     ⭐ Persoonlijk record: ${record} rondjes
+    🏆 Positie algemeen klassement: ${positie}
+    
 `;
     
 }
