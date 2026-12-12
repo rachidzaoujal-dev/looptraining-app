@@ -750,6 +750,48 @@ function toonGrafiek() {
 
 }
     
+function toonDeelnemersGrafiek() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let deelnemers = [];
+
+    historiek.forEach(training => {
+
+        datums.push(training.datum);
+        deelnemers.push(training.deelnemers.length);
+
+    });
+
+    const ctx =
+    document.getElementById("deelnemersGrafiek");
+
+    if(window.deelnemersChart){
+        window.deelnemersChart.destroy();
+    }
+
+    window.deelnemersChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: 'Aantal deelnemers',
+                data: deelnemers,
+                borderColor: '#28a745',
+                backgroundColor: '#28a745',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
