@@ -1106,6 +1106,43 @@ function toonMijlpalen() {
 
 }
     
+function vulLopersProfiel() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let lopers = [];
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!lopers.includes(d.naam)) {
+                lopers.push(d.naam);
+            }
+
+        });
+
+    });
+
+    lopers.sort();
+
+    let html = "";
+
+    lopers.forEach(naam => {
+
+        html += `
+        <option value="${naam}">
+            ${naam}
+        </option>
+        `;
+
+    });
+
+    document.getElementById("profielLoper").innerHTML = html;
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
