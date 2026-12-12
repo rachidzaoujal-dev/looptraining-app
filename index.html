@@ -615,8 +615,12 @@ function toonKmClubs() {
 
     });
 
-    document.getElementById("kmclubs").innerHTML = html;
+if(html === "") {
+    html = "Nog geen lopers met 100 km of meer.";
+}
 
+document.getElementById("kmclubs").innerHTML = html;
+    
 }
     
 let html5QrCode;
