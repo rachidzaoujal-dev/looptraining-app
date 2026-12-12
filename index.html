@@ -921,6 +921,52 @@ function toonTop5Lopers() {
 
 }
     
+function toonLoperVanDeMaand() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    if(lijst.length > 0) {
+
+        html = `
+        🏆 <b>${lijst[0][0]}</b><br>
+        📏 ${lijst[0][1].toFixed(2)} km totaal
+        `;
+
+    } else {
+
+        html = "Nog geen gegevens beschikbaar.";
+
+    }
+
+    document.getElementById(
+        "loperVanDeMaand"
+    ).innerHTML = html;
+
+}
+    
 let html5QrCode;
 
 function startScanner() {
