@@ -159,15 +159,7 @@ Aanwezig zetten
 <div id="records"></div>
 
 </div>
-    
- <div class="card">
-
-<h3>🏅 Badges & Medailles</h3>
-
-<div id="badges"></div>
-
-</div>
-    
+        
 <div class="card">
 
 <h3>📅 Historiek</h3>
@@ -489,47 +481,7 @@ function toonDeelnames() {
 }
     
 function toonRecords() {
-function toonBadges() {
 
-    let historiek =
-    JSON.parse(localStorage.getItem("historiek")) || [];
-
-    console.log(historiek);
-
-    let deelnemersAantal = {};
-    let rondjesTotaal = {};
-
-    historiek.forEach(training => {
-
-        training.deelnemers.forEach(d => {
-
-            deelnemersAantal[d.naam] =
-                (deelnemersAantal[d.naam] || 0) + 1;
-
-            rondjesTotaal[d.naam] =
-                (rondjesTotaal[d.naam] || 0) + d.rondjes;
-
-        });
-
-    });
-
- let html = "";
-    
- alert("Aantal lopers: " + Object.keys(deelnemersAantal).length);
-    
- for (let naam in deelnemersAantal) {
-
-    html += `
-    <div class="loper">
-        <b>${naam}</b>
-    </div>
-    `;
-
-}
-    
-document.getElementById("badges").innerHTML = html;
-    
-    
         let badges = [];
 
         if(deelnemersAantal[naam] >= 1)
@@ -810,8 +762,7 @@ toonHistoriek();
 toonStatistieken();
 toonAlgemeenKlassement();
 toonDeelnames();
-toonRecords();
-toonBadges();    
+toonRecords();    
     
 function bewaarTraining() {
 
@@ -849,7 +800,6 @@ function bewaarTraining() {
     toonAlgemeenKlassement();
     toonDeelnames();
     toonRecords();
-    toonBadges();
 
     alert("Training opgeslagen");
 
