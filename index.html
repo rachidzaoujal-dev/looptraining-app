@@ -270,6 +270,11 @@ Aanwezig zetten
 </div>
     
 <div class="card">
+<h3>📅 Trainingskalender</h3>
+<div id="trainingsKalender"></div>
+</div>
+    
+<div class="card">
 
 <h3>📈 Statistieken</h3>
 
@@ -1669,7 +1674,52 @@ function toonHistoriek() {
     html;
 
 }
+    
+function toonTrainingsKalender() {
 
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
+    let trainingenMaand = historiek.filter(training => {
+
+        let datum = new Date(training.datum);
+
+        return (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        );
+
+    });
+
+    trainingenMaand.sort((a, b) =>
+        a.datum.localeCompare(b.datum)
+    );
+
+    let html = "";
+
+    trainingenMaand.forEach(training => {
+
+        let datum =
+        training.datum.split("-").reverse().join("/");
+
+        html += `✅ ${datum}<br>`;
+    });
+
+    if(html === ""){
+        html =
+        "Nog geen trainingen deze maand.";
+    }
+
+    html += `<br><br>📊 Totaal: ${trainingenMaand.length} trainingen`;
+
+    document.getElementById(
+        "trainingsKalender"
+    ).innerHTML = html;
+}
+    
 function toonStatistieken() {
 
     let historiek =
@@ -1734,6 +1784,7 @@ if(totaalTrainingen > 0){
     
 toonLijst();
 toonHistoriek();
+toonTrainingsKalender();   
 toonStatistieken();
 toonAlgemeenKlassement();
 toonDeelnames();
@@ -1783,6 +1834,7 @@ function bewaarTraining() {
     );
 
     toonHistoriek();
+    toonTrainingsKalender();
     toonStatistieken();
     toonAlgemeenKlassement();
     toonDeelnames();
