@@ -316,8 +316,8 @@ style="width:100%;padding:10px;margin-top:10px;">
 
 </div>
     
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>    
+<script src="https://unpkg.com/html5-qrcode"></script>
     
 <script>
 
@@ -1294,8 +1294,6 @@ function toonLopersProfiel() {
     let deelnames = 0;
     let record = 0;
 
-    let blessureHistoriek = "";
-    
     historiek.forEach(training => {
 
         training.deelnemers.forEach(d => {
@@ -1373,21 +1371,6 @@ ranglijst.forEach((item,index) => {
 
 });
     
-let blessureHistoriek = "";
-    
-ongevallen.forEach(o => {
-
-    if(o.naam === naam){
-
-        blessureHistoriek +=
-        "📅 " + o.datum +
-        " - 🚑 " + o.type +
-        "<br>";
-
-    }
-
-});
-    
 document.getElementById("lopersProfiel").innerHTML = `
     <b>${naam}</b><br><br>
     📏 Totaal kilometers: ${kilometers} km<br>
@@ -1421,20 +1404,12 @@ Nog ${resterend} km te gaan
     
 `;
     
- alert("Training opgeslagen");
-
+ toonProfielGrafiek(); 
+    
 }
     
-</script>
+function toonProfielGrafiek() {
 
-<div id="scannerPagina" style="display:none;">
-    <h3>QR Scanner</h3>
-    <div id="reader"></div>
-    <p id="scanResultaat"></p>
-</div>
-
-</body>
-</html>
     let naam =
     document.getElementById("profielLoper").value;
 
