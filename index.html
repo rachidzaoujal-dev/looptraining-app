@@ -1768,8 +1768,86 @@ toonLoperVanDeMaand();
 toonAanwezighedenMaand();   
 toonAanwezigheidsReeks();
 toonMijlpalen();
-// vulOngevalLopers();
+
+vulLopersProfiel();
+vulOngevalLopers();
     
+function vulOngevalLopers() {
+
+    let html = "";
+
+    deelnemers.forEach(d => {
+
+        html += `
+        <option value="${d.naam}">
+            ${d.naam}
+        </option>
+        `;
+
+    });
+
+    document.getElementById(
+        "ongevalLoper"
+    ).innerHTML = html;
+}
+
+function voegOngevalToe() {
+
+    let naam =
+    document.getElementById("ongevalLoper").value;
+
+    let type =
+    document.getElementById("ongevalType").value;
+
+    let beschrijving =
+    document.getElementById("ongevalBeschrijving").value;
+
+    let datum =
+    document.getElementById("datum").value;
+
+    if(type === "" || beschrijving === "") {
+        alert("Vul type en beschrijving in.");
+        return;
+    }
+
+    ongevallen.push({
+        datum: datum,
+        naam: naam,
+        type: type,
+        beschrijving: beschrijving
+    });
+
+    localStorage.setItem(
+        "ongevallen",
+        JSON.stringify(ongevallen)
+    );
+
+    document.getElementById("ongevalType").value = "";
+    document.getElementById("ongevalBeschrijving").value = "";
+
+    toonOngevallen();
+
+    alert("Ongeval geregistreerd");
+}
+    
+function vulOngevalLopers() {
+
+    let html = "";
+
+    deelnemers.forEach(d => {
+
+        html += `
+        <option value="${d.naam}">
+            ${d.naam}
+        </option>
+        `;
+
+    });
+
+    document.getElementById(
+        "ongevalLoper"
+    ).innerHTML = html;
+}    
 function bewaarTraining() {
 
     let datum =
@@ -1824,64 +1902,6 @@ function bewaarTraining() {
 
 }
     
-function voegOngevalToe() {
-
-    let naam =
-    document.getElementById("ongevalLoper").value;
-
-    let type =
-    document.getElementById("ongevalType").value;
-
-    let beschrijving =
-    document.getElementById("ongevalBeschrijving").value;
-
-    let datum =
-    document.getElementById("datum").value;
-
-    if(type === "" || beschrijving === "") {
-        alert("Vul type en beschrijving in.");
-        return;
-    }
-
-    ongevallen.push({
-        datum: datum,
-        naam: naam,
-        type: type,
-        beschrijving: beschrijving
-    });
-
-    localStorage.setItem(
-        "ongevallen",
-        JSON.stringify(ongevallen)
-    );
-
-    document.getElementById("ongevalType").value = "";
-    document.getElementById("ongevalBeschrijving").value = "";
-
-    toonOngevallen();
-
-    alert("Ongeval geregistreerd");
-}
-
-function vulOngevalLopers() {
-
-    let html = "";
-
-    deelnemers.forEach(d => {
-
-        html += `
-        <option value="${d.naam}">
-            ${d.naam}
-        </option>
-        `;
-
-    });
-
-    document.getElementById(
-        "ongevalLoper"
-    ).innerHTML = html;
-}
-
 </script>
 
 <div id="scannerPagina" style="display:none;">
