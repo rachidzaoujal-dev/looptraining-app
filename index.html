@@ -1279,7 +1279,7 @@ function vulLopersProfiel() {
 
     document.getElementById("profielLoper").innerHTML = html;
     
-    toonLopersProfiel();
+     toonLopersProfiel();
 }
     
 function toonLopersProfiel() {
@@ -1371,6 +1371,27 @@ ranglijst.forEach((item,index) => {
 
 });
     
+ let blessureHistoriek = "";
+
+ongevallen.forEach(o => {
+
+    if(o.naam === naam){
+
+        blessureHistoriek += `
+        📅 ${o.datum}<br>
+        🚑 ${o.type}<br>
+        📝 ${o.beschrijving}<br><br>
+        `;
+
+    }
+
+});
+
+if(blessureHistoriek === ""){
+    blessureHistoriek =
+    "Geen geregistreerde ongevallen.";
+}
+   
 document.getElementById("lopersProfiel").innerHTML = `
     <b>${naam}</b><br><br>
     📏 Totaal kilometers: ${kilometers} km<br>
