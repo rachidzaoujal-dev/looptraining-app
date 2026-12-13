@@ -297,7 +297,10 @@ Aanwezig zetten
 
 let deelnemers =
 JSON.parse(localStorage.getItem("deelnemers")) || [];
-
+    
+let ongevallen =
+JSON.parse(localStorage.getItem("ongevallen")) || [];
+    
 function opslaan() {
     localStorage.setItem(
         "deelnemers",
@@ -1562,6 +1565,31 @@ function toonHistoriek() {
 
 }
     
+function toonOngevallen() {
+
+    let html = "";
+
+    ongevallen.forEach(o => {
+
+        html += `
+        <div class="loper">
+            <b>${o.datum}</b><br>
+            👤 ${o.naam}<br>
+            🚑 ${o.type}<br>
+            📝 ${o.beschrijving}
+        </div>
+        `;
+    });
+
+    if(html === ""){
+        html = "Nog geen ongevallen geregistreerd.";
+    }
+
+    document.getElementById(
+        "ongevallen"
+    ).innerHTML = html;
+}
+    
 function toonTrainingsKalender() {
 
     let historiek =
@@ -1697,6 +1725,7 @@ if(totaalTrainingen > 0){
     
 toonLijst();
 toonHistoriek();
+toonOngevallen();  
 toonTrainingsKalender();   
 toonStatistieken();
 toonAlgemeenKlassement();
