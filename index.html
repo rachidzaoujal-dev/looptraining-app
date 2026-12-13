@@ -355,6 +355,7 @@ pauzes: 0
 });
 
 toonLijst();
+vulOngevalLopers();
 opslaan();
 }
 
@@ -1829,25 +1830,7 @@ function voegOngevalToe() {
 
     alert("Ongeval geregistreerd");
 }
-    
-function vulOngevalLopers() {
-
-    let html = "";
-
-    deelnemers.forEach(d => {
-
-        html += `
-        <option value="${d.naam}">
-            ${d.naam}
-        </option>
-        `;
-
-    });
-
-    document.getElementById(
-        "ongevalLoper"
-    ).innerHTML = html;
-}    
+        
 function bewaarTraining() {
 
     let datum =
