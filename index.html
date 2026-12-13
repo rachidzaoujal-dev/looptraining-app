@@ -317,7 +317,7 @@ style="width:100%;padding:10px;margin-top:10px;">
 </div>
     
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://unpkg.com/html5-qrcode"></script
     
 <script>
 
@@ -1421,12 +1421,20 @@ Nog ${resterend} km te gaan
     
 `;
     
- toonProfielGrafiek(); 
-    
+ alert("Training opgeslagen");
+
 }
     
-function toonProfielGrafiek() {
+</script>
 
+<div id="scannerPagina" style="display:none;">
+    <h3>QR Scanner</h3>
+    <div id="reader"></div>
+    <p id="scanResultaat"></p>
+</div>
+
+</body>
+</html>
     let naam =
     document.getElementById("profielLoper").value;
 
