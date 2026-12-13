@@ -1373,6 +1373,19 @@ ranglijst.forEach((item,index) => {
 
 });
     
+ongevallen.forEach(o => {
+
+    if(o.naam === naam){
+
+        blessureHistoriek +=
+        "📅 " + o.datum +
+        " - 🚑 " + o.type +
+        "<br>";
+
+    }
+
+});
+    
 document.getElementById("lopersProfiel").innerHTML = `
     <b>${naam}</b><br><br>
     📏 Totaal kilometers: ${kilometers} km<br>
