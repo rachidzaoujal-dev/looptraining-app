@@ -1022,6 +1022,73 @@ function toonLoperVanDeMaand() {
     ).innerHTML = html;
 }
     
+function toonAanwezighedenMaand() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        let datum = new Date(training.datum);
+
+        if (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        ) {
+
+            training.deelnemers.forEach(d => {
+
+                if (!totaal[d.naam]) {
+                    totaal[d.naam] = 0;
+                }
+
+                totaal[d.naam]++;
+
+            });
+
+        }
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a, b) => b[1] - a[1]);
+
+    let html = "";
+
+    if (lijst.length > 0) {
+
+        lijst.slice(0, 10).forEach((loper, index) => {
+
+            let medaille = "";
+
+            if (index === 0) medaille = "🥇";
+            else if (index === 1) medaille = "🥈";
+            else if (index === 2) medaille = "🥉";
+            else medaille = (index + 1) + ".";
+
+            html += `
+                ${medaille} ${loper[0]}
+                - ${loper[1]} trainingen<br>
+            `;
+        });
+
+    } else {
+
+        html = "Nog geen gegevens voor deze maand.";
+
+    }
+
+    document.getElementById(
+        "aanwezighedenMaand"
+    ).innerHTML = html;
+}
+    
 function toonAanwezigheidsReeks() {
 
     let historiek =
@@ -1559,6 +1626,7 @@ toonDeelnemersGrafiek();
 toonTrainingKmGrafiek();
 toonTop5Lopers();
 toonLoperVanDeMaand();
+toonAanwezighedenMaand();   
 toonAanwezigheidsReeks();
 toonMijlpalen();
 vulLopersProfiel();
