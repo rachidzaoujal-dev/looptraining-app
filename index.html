@@ -1421,13 +1421,12 @@ background:#28a745;
 
 </div>
 
-Nog ${resterend} km te gaan
-    
-`;
-    
- toonProfielGrafiek(); 
-    
+if(blessureHistoriek === ""){
+    blessureHistoriek =
+    "Geen geregistreerde ongevallen.";
 }
+   
+document.getElementById("lopersProfiel").innerHTML = `
     
 function toonProfielGrafiek() {
 
