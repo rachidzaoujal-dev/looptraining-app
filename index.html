@@ -271,32 +271,6 @@ Aanwezig zetten
     
 <div class="card">
 
-<h3>🚑 Ongeval registreren</h3>
-
-<select id="ongevalLoper">
-</select>
-
-<input
-type="text"
-id="ongevalType"
-placeholder="Type ongeval">
-
-<textarea
-id="ongevalBeschrijving"
-placeholder="Beschrijving"
-style="width:100%;padding:10px;margin-top:10px;">
-</textarea>
-
-<br><br>
-
-<button onclick="voegOngevalToe()">
-🚑 Ongeval registreren
-</button>
-
-</div>
-    
-<div class="card">
-
 <h3>🚑 Ongevallen</h3>
 
 <div id="ongevallen"></div>
@@ -355,7 +329,6 @@ pauzes: 0
 });
 
 toonLijst();
-vulOngevalLopers();
 opslaan();
 }
 
@@ -405,9 +378,8 @@ function verwijderLoper(index){
 
         deelnemers.splice(index, 1);
 
-      toonLijst();
-      vulOngevalLopers();
-      opslaan();  
+        toonLijst();
+        opslaan();
 
     }
 
@@ -1770,68 +1742,8 @@ toonLoperVanDeMaand();
 toonAanwezighedenMaand();   
 toonAanwezigheidsReeks();
 toonMijlpalen();
-
 vulLopersProfiel();
-vulOngevalLopers();
     
-function vulOngevalLopers() {
-
-    let html = "";
-
-    deelnemers.forEach(d => {
-
-        html += `
-        <option value="${d.naam}">
-            ${d.naam}
-        </option>
-        `;
-
-    });
-
-    document.getElementById(
-        "ongevalLoper"
-    ).innerHTML = html;
-}
-
-function voegOngevalToe() {
-
-    let naam =
-    document.getElementById("ongevalLoper").value;
-
-    let type =
-    document.getElementById("ongevalType").value;
-
-    let beschrijving =
-    document.getElementById("ongevalBeschrijving").value;
-
-    let datum =
-    document.getElementById("datum").value;
-
-    if(type === "" || beschrijving === "") {
-        alert("Vul type en beschrijving in.");
-        return;
-    }
-
-    ongevallen.push({
-        datum: datum,
-        naam: naam,
-        type: type,
-        beschrijving: beschrijving
-    });
-
-    localStorage.setItem(
-        "ongevallen",
-        JSON.stringify(ongevallen)
-    );
-
-    document.getElementById("ongevalType").value = "";
-    document.getElementById("ongevalBeschrijving").value = "";
-
-    toonOngevallen();
-
-    alert("Ongeval geregistreerd");
-}
-        
 function bewaarTraining() {
 
     let datum =
@@ -1864,7 +1776,6 @@ function bewaarTraining() {
     );
 
     toonHistoriek();
-    toonOngevallen();
     toonTrainingsKalender();
     toonStatistieken();
     toonAlgemeenKlassement();
@@ -1881,6 +1792,7 @@ function bewaarTraining() {
     toonAanwezighedenMaand();
     toonAanwezigheidsReeks();
     toonMijlpalen();
+    vulLopersProfiel();
     
     alert("Training opgeslagen");
 
