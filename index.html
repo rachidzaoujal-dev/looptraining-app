@@ -1426,7 +1426,192 @@ if(blessureHistoriek === ""){
     "Geen geregistreerde ongevallen.";
 }
    
+function toonLopersProfiel() {
+
+    let naam =
+    document.getElementById("profielLoper").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaalRondjes = 0;
+    let deelnames = 0;
+    let record = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(d.naam === naam) {
+
+                deelnames++;
+
+                totaalRondjes += d.rondjes;
+
+                if(d.rondjes > record) {
+                    record = d.rondjes;
+                }
+
+            }
+
+        });
+
+    });
+
+    let kilometers =
+    (totaalRondjes * 0.62).toFixed(2);
+ let kmWaarde = totaalRondjes * 0.62;
+
+let doel = 100;
+
+if(kmWaarde >= 100) doel = 250;
+if(kmWaarde >= 250) doel = 500;
+if(kmWaarde >= 500) doel = 1000;
+
+let percentage =
+Math.min(100,
+    ((kmWaarde / doel) * 100).toFixed(0)
+);
+
+let resterend =
+Math.max(0,
+    (doel - kmWaarde).toFixed(2)
+);   
+    
+let gemiddeld = 0;
+
+if(deelnames > 0) {
+    gemiddeld =
+    (totaalRondjes / deelnames).toFixed(1);
+}
+
+let klassement = {};
+
+historiek.forEach(training => {
+
+    training.deelnemers.forEach(d => {
+
+        if(!klassement[d.naam]) {
+            klassement[d.naam] = 0;
+        }
+
+        klassement[d.naam] += d.rondjes;
+
+    });
+
+});
+
+let ranglijst = Object.entries(klassement);
+
+ranglijst.sort((a,b) => b[1] - a[1]);
+
+let positie = "-";
+
+ranglijst.forEach((item,index) => {
+
+    if(item[0] === naam) {
+        positie = index + 1;
+    }
+
+});
+    
+ let blessureHistoriek = "";
+
+ongevallen.forEach(o => {
+
+    if(o.naam === naam){
+
+        blessureHistoriek += `
+        📅 ${o.datum}<br>
+        🚑 ${o.type}<br>
+        📝 ${o.beschrijving}<br><br>
+        `;
+
+    }
+
+});
+
+if(blessureHistoriek === ""){
+    blessureHistoriek =
+    "Geen geregistreerde ongevallen.";
+}
+   
 document.getElementById("lopersProfiel").innerHTML = `
+    <b>${naam}</b><br><br>
+    📏 Totaal kilometers: ${kilometers} km<br>
+    🏃 Totaal rondjes: ${totaalRondjes}<br>
+    👥 Deelnames: ${deelnames}<br>
+    📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
+    ⭐ Persoonlijk record: ${record} rondjes<br>
+    🏆 Positie algemeen klassement: ${positie}<br><br>
+
+🎯 Doel: ${doel} km<br>
+📈 Voortgang: ${percentage}%<br>
+
+<div style="
+background:#ddd;
+height:20px;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+">
+
+<div style="
+width:${percentage}%;
+height:20px;
+background:#28a745;
+">
+</div>
+
+</div>
+
+if(blessureHistoriek === ""){
+    blessureHistoriek =
+    "Geen geregistreerde ongevallen.";
+}
+   
+document.getElementById("lopersProfiel").innerHTML = `
+    <b>${naam}</b><br><br>
+    📏 Totaal kilometers: ${kilometers} km<br>
+    🏃 Totaal rondjes: ${totaalRondjes}<br>
+    👥 Deelnames: ${deelnames}<br>
+    📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
+    ⭐ Persoonlijk record: ${record} rondjes<br>
+    🏆 Positie algemeen klassement: ${positie}<br><br>
+
+    🎯 Doel: ${doel} km<br>
+    📈 Voortgang: ${percentage}%<br>
+
+    <div style="
+    background:#ddd;
+    height:20px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:5px;
+    ">
+
+    <div style="
+    width:${percentage}%;
+    height:20px;
+    background:#28a745;
+    ">
+    </div>
+
+    </div>
+
+    <br>
+
+    Nog ${resterend} km te gaan
+
+    <br><br>
+
+    <b>🚑 Blessurehistoriek</b><br><br>
+
+    ${blessureHistoriek}
+`;
+
+toonProfielGrafiek();
+}
     
 function toonProfielGrafiek() {
 
