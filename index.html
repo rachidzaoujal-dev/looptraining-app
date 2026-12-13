@@ -1700,13 +1700,26 @@ function toonTrainingsKalender() {
 
     let html = "";
 
+    let totaalDeelnemers = 0;
+    let besteOpkomst = 0;
+
     trainingenMaand.forEach(training => {
 
         let datum =
         training.datum.split("-").reverse().join("/");
 
-     html += `✅ ${datum} (${training.deelnemers.length} deelnemers)<br>`;
-        
+        let aantalDeelnemers =
+        training.deelnemers.length;
+
+        totaalDeelnemers += aantalDeelnemers;
+
+        if(aantalDeelnemers > besteOpkomst){
+            besteOpkomst = aantalDeelnemers;
+        }
+
+        html +=
+        `✅ ${datum} (${aantalDeelnemers} deelnemers)<br>`;
+
     });
 
     if(html === ""){
@@ -1714,7 +1727,19 @@ function toonTrainingsKalender() {
         "Nog geen trainingen deze maand.";
     }
 
-    html += `<br><br>📊 Totaal: ${trainingenMaand.length} trainingen`;
+    let gemiddelde = 0;
+
+    if(trainingenMaand.length > 0){
+        gemiddelde =
+        (totaalDeelnemers / trainingenMaand.length).toFixed(1);
+    }
+
+    html += `
+    <br><br>
+    📊 Totaal: ${trainingenMaand.length} trainingen<br>
+    👥 Gemiddeld: ${gemiddelde} deelnemers<br>
+    🏆 Beste opkomst: ${besteOpkomst} deelnemers
+    `;
 
     document.getElementById(
         "trainingsKalender"
