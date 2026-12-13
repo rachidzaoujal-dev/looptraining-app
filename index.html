@@ -1705,7 +1705,8 @@ function toonTrainingsKalender() {
         let datum =
         training.datum.split("-").reverse().join("/");
 
-        html += `✅ ${datum}<br>`;
+     html += `✅ ${datum} (${training.deelnemers.length} deelnemers)<br>`;
+        
     });
 
     if(html === ""){
