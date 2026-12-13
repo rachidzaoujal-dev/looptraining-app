@@ -955,45 +955,68 @@ function toonLoperVanDeMaand() {
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
     let totaal = {};
 
     historiek.forEach(training => {
 
-        training.deelnemers.forEach(d => {
+        let datum = new Date(training.datum);
 
-            if(!totaal[d.naam]) {
-                totaal[d.naam] = 0;
-            }
+        if (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        ) {
 
-            totaal[d.naam] += d.rondjes * 0.62;
+            training.deelnemers.forEach(d => {
 
-        });
+                if (!totaal[d.naam]) {
+                    totaal[d.naam] = 0;
+                }
+
+                totaal[d.naam] += d.rondjes * 0.62;
+
+            });
+
+        }
 
     });
 
     let lijst = Object.entries(totaal);
 
-    lijst.sort((a,b) => b[1] - a[1]);
+    lijst.sort((a, b) => b[1] - a[1]);
 
     let html = "";
 
-    if(lijst.length > 0) {
+    if (lijst.length > 0) {
 
-        html = `
-        🏆 <b>${lijst[0][0]}</b><br>
-        📏 ${lijst[0][1].toFixed(2)} km totaal
-        `;
+        html += "<h3>🏆 Loper van de Maand</h3>";
+
+        lijst.slice(0, 10).forEach((loper, index) => {
+
+            let medaille = "";
+
+            if (index === 0) medaille = "🥇";
+            else if (index === 1) medaille = "🥈";
+            else if (index === 2) medaille = "🥉";
+            else medaille = (index + 1) + ".";
+
+            html += `
+                ${medaille} ${loper[0]}
+                - ${loper[1].toFixed(2)} km<br>
+            `;
+        });
 
     } else {
 
-        html = "Nog geen gegevens beschikbaar.";
+        html = "Nog geen gegevens voor deze maand.";
 
     }
 
     document.getElementById(
         "loperVanDeMaand"
     ).innerHTML = html;
-
 }
     
 function toonAanwezigheidsReeks() {
