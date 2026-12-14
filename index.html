@@ -2183,7 +2183,11 @@ ${loper}
     });
 
     document.getElementById("qrCodesLijst").innerHTML = html;
-
+    
+new QRCode(
+    document.getElementById("qr_Seppe_Herrygers"),
+    "Seppe Herrygers"
+);
 }
     
 document.getElementById("datum").valueAsDate = new Date();
