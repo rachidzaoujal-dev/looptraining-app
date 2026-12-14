@@ -2239,22 +2239,48 @@ function voegNieuweLoperToe() {
     );
     
 toonQRCodes();
+
+vulVerwijderLopers();
+
+document.getElementById("nieuweLoper").value = "";
+
+alert("Loper toegevoegd");
+
+}
     
- document.getElementById("nieuweLoper").value = "";
-    
-    alert("Loper toegevoegd");
+function vulVerwijderLopers() {
+
+    let html = "";
+
+    lopers.forEach(loper => {
+
+        html += `
+        <option value="${loper}">
+            ${loper}
+        </option>
+        `;
+
+    });
+
+    document.getElementById(
+        "verwijderLoperSelect"
+    ).innerHTML = html;
 
 }
     
 document.getElementById("datum").valueAsDate = new Date();
-    
+
 toonLijst();
 toonHistoriek();
+
+vulVerwijderLopers();
+
 toonOngevallen();
 toonOngevallenStatistieken();
 toonErnstigeOngevallen();
-toonOngevallenGrafiek();    
-toonTrainingsKalender();   
+toonOngevallenGrafiek();
+
+toonTrainingsKalender();    
 toonStatistieken();
 toonAlgemeenKlassement();
 toonDeelnames();
