@@ -2118,15 +2118,15 @@ function maakOngevalPDF() {
     doc.text("EHBO-verlener: " + (o.ehboVerlener || "-"), 20, 100);
     doc.text("Locatie: " + o.locatie, 20, 110);
     
-    let beschrijving =
+let beschrijving =
 doc.splitTextToSize(
     "Beschrijving: " + o.beschrijving,
     170
 );
-
+    
 doc.text(beschrijving, 20, 120);
-
-    doc.save("ongevallenrapport.pdf");
+    
+doc.save("ongevallenrapport.pdf");
 
 }
 
