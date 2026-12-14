@@ -2093,7 +2093,14 @@ if(totaalTrainingen > 0){
 
 function maakOngevalPDF() {
 
-    alert("PDF functie werkt!");
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+
+    doc.text("SAIGEN VZW", 20, 20);
+    doc.text("Ongevallenrapport", 20, 30);
+
+    doc.save("ongevallenrapport.pdf");
 
 }
 
