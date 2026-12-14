@@ -2105,8 +2105,8 @@ function maakOngevalPDF() {
 
     const doc = new jsPDF();
 
-    let o = ongevallen[ongevallen.length - 1];
-
+   let datumBelgisch =
+o.datum.split("-").reverse().join("/");
     doc.text("SAIGEN VZW", 20, 20);
     doc.text("ONGEVALLENRAPPORT", 20, 30);
 
