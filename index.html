@@ -1621,6 +1621,46 @@ function toonOngevallen() {
     ).innerHTML = html;
 }
     
+function registreerOngeval() {
+
+    let naam =
+    document.getElementById("ongevalLoper").value;
+
+    let type =
+    document.getElementById("ongevalType").value;
+
+    let beschrijving =
+    document.getElementById("ongevalBeschrijving").value;
+
+    if(naam === "" || type === ""){
+
+        alert("Vul loper en type ongeval in");
+
+        return;
+
+    }
+
+    ongevallen.push({
+        datum: document.getElementById("datum").value,
+        naam: naam,
+        type: type,
+        beschrijving: beschrijving
+    });
+
+    localStorage.setItem(
+        "ongevallen",
+        JSON.stringify(ongevallen)
+    );
+
+    toonOngevallen();
+
+    document.getElementById("ongevalType").value = "";
+    document.getElementById("ongevalBeschrijving").value = "";
+
+    alert("Ongeval geregistreerd");
+
+}
+    
 function toonTrainingsKalender() {
 
     let historiek =
