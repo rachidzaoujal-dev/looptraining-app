@@ -1730,6 +1730,36 @@ function registreerOngeval() {
 
     }
 
+}
+ function toonOngevallenStatistieken() {
+
+    let totaal = ongevallen.length;
+
+    let licht = 0;
+    let matig = 0;
+    let ernstig = 0;
+    let ehboTotaal = 0;
+
+    ongevallen.forEach(o => {
+
+        if(o.ernst === "Licht") licht++;
+        if(o.ernst === "Matig") matig++;
+        if(o.ernst === "Ernstig") ernstig++;
+
+        if(o.ehbo === "Ja") ehboTotaal++;
+
+    });
+
+    document.getElementById(
+        "ongevallenStatistieken"
+    ).innerHTML = `
+        🚑 Totaal ongevallen: ${totaal}<br>
+        🟢 Licht: ${licht}<br>
+        🟠 Matig: ${matig}<br>
+        🔴 Ernstig: ${ernstig}<br>
+        🩹 EHBO verleend: ${ehboTotaal} keer
+    `;
+
 }   
 function toonTrainingsKalender() {
 
