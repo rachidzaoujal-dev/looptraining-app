@@ -2093,12 +2093,31 @@ if(totaalTrainingen > 0){
 
 function maakOngevalPDF() {
 
+    if(ongevallen.length === 0){
+
+        alert("Geen ongevallen beschikbaar");
+
+        return;
+
+    }
+
     const { jsPDF } = window.jspdf;
 
     const doc = new jsPDF();
 
+    let o = ongevallen[ongevallen.length - 1];
+
     doc.text("SAIGEN VZW", 20, 20);
-    doc.text("Ongevallenrapport", 20, 30);
+    doc.text("ONGEVALLENRAPPORT", 20, 30);
+
+    doc.text("Datum: " + o.datum, 20, 50);
+    doc.text("Loper: " + o.naam, 20, 60);
+    doc.text("Type: " + o.type, 20, 70);
+    doc.text("Ernst: " + o.ernst, 20, 80);
+    doc.text("EHBO: " + o.ehbo, 20, 90);
+    doc.text("EHBO-verlener: " + (o.ehboVerlener || "-"), 20, 100);
+    doc.text("Locatie: " + o.locatie, 20, 110);
+    doc.text("Beschrijving: " + o.beschrijving, 20, 120);
 
     doc.save("ongevallenrapport.pdf");
 
