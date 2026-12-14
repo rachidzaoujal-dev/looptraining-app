@@ -1742,7 +1742,9 @@ function registreerOngeval() {
     let ehboTotaal = 0;
 
     let locaties = {};
-
+     
+    let types = {};
+     
     ongevallen.forEach(o => {
 
         if(o.ernst === "Licht") licht++;
@@ -1760,6 +1762,16 @@ function registreerOngeval() {
     locaties[o.locatie]++;
 
 }
+        
+ if(o.type){
+
+    if(!types[o.type]){
+        types[o.type] = 0;
+    }
+
+    types[o.type]++;
+
+}       
     });
      
 let meestVoorkomendeLocatie = "-";
@@ -1776,6 +1788,20 @@ for(let locatie in locaties){
 
 }
      
+let meestVoorkomendType = "-";
+let hoogsteTypeAantal = 0;
+
+for(let type in types){
+
+    if(types[type] > hoogsteTypeAantal){
+
+        hoogsteTypeAantal = types[type];
+        meestVoorkomendType = type;
+
+    }
+
+}
+     
  document.getElementById(
     "ongevallenStatistieken"
 ).innerHTML = `
@@ -1784,7 +1810,8 @@ for(let locatie in locaties){
     🟠 Matig: ${matig}<br>
     🔴 Ernstig: ${ernstig}<br>
     🩹 EHBO verleend: ${ehboTotaal} keer<br>
-    📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}
+    📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}<br>
+    🚑 Meest voorkomend ongevalstype: ${meestVoorkomendType}
 `;  
 
 }   
