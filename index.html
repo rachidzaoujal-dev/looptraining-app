@@ -1666,24 +1666,14 @@ function toonStatistieken() {
     let historiek =
     JSON.parse(localStorage.getItem("historiek")) || [];
 
-    let totaalTrainingen = historiek.length;
-    let totaalDeelnames = 0;
-    let totaalRondjes = 0;
-    let totaalGewandeld = 0;
-    let totaalPauzes = 0;
-    let gemiddeldRondjes = 0;
-    let besteTraining = 0;
-    
-if(totaalTrainingen > 0){
-    gemiddeldRondjes =
-    (totaalRondjes / totaalTrainingen).toFixed(1);
-}
- let gemiddeldeAfstand = 0;
-
-if(totaalTrainingen > 0){
-    gemiddeldeAfstand =
-    ((totaalRondjes * 0.62) / totaalTrainingen).toFixed(2);
-}   
+  let totaalTrainingen = historiek.length;
+let totaalDeelnames = 0;
+let totaalRondjes = 0;
+let totaalGewandeld = 0;
+let totaalPauzes = 0;
+let gemiddeldRondjes = 0;
+let gemiddeldeAfstand = 0;
+let besteTraining = 0;  
  historiek.forEach(training => {
 
     totaalDeelnames += training.deelnemers.length;
@@ -1705,8 +1695,18 @@ if(totaalTrainingen > 0){
 
     }
 
-}); 
+});
+    
+if(totaalTrainingen > 0){
 
+    gemiddeldRondjes =
+    (totaalRondjes / totaalTrainingen).toFixed(1);
+
+    gemiddeldeAfstand =
+    ((totaalRondjes * 0.62) / totaalTrainingen).toFixed(2);
+
+}
+    
     document.getElementById("statistieken").innerHTML = `
         📅 Trainingen: ${totaalTrainingen}<br>
         👥 Deelnames: ${totaalDeelnames}<br>
