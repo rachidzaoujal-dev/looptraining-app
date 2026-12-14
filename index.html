@@ -389,7 +389,8 @@ placeholder="Locatie ongeval">
 let deelnemers =
 JSON.parse(localStorage.getItem("deelnemers")) || [];
     
-let lopers = [
+let lopers =
+JSON.parse(localStorage.getItem("lopers")) || [
     "Seppe Herrygers",
     "Wassim Zaoujal",
     "Navfal Zaoujal",
