@@ -2214,7 +2214,25 @@ lopers.forEach(loper => {
     
 function voegNieuweLoperToe() {
 
-    alert("Nieuwe loper functie werkt!");
+    let naam =
+    document.getElementById("nieuweLoper").value;
+
+    if(naam === ""){
+
+        alert("Geef een naam in");
+
+        return;
+
+    }
+
+    lopers.push(naam);
+
+    localStorage.setItem(
+        "lopers",
+        JSON.stringify(lopers)
+    );
+
+    alert("Loper toegevoegd");
 
 }
     
