@@ -2237,11 +2237,20 @@ function voegNieuweLoperToe() {
         "lopers",
         JSON.stringify(lopers)
     );
+
+    toonQRCodes();
+
+    vulVerwijderLopers();
     
-toonQRCodes();
+    vulLoperSelecties();
+    
+document.getElementById("nieuweLoper").value = "";
 
-vulVerwijderLopers();
+alert("Loper toegevoegd");
 
+}
+    
+function vulVerwijderLopers() {
 document.getElementById("nieuweLoper").value = "";
 
 alert("Loper toegevoegd");
@@ -2294,6 +2303,30 @@ function verwijderLoperBeheer() {
     toonQRCodes();
 
     alert("Loper verwijderd");
+
+}
+
+function vulLoperSelecties() {
+
+    let html = "";
+
+    lopers.forEach(loper => {
+
+        html += `
+        <option>${loper}</option>
+        `;
+
+    });
+
+    document.getElementById(
+        "loperSelect"
+    ).innerHTML = html;
+
+    document.getElementById(
+        "ongevalLoper"
+    ).innerHTML =
+    '<option value="">Kies een loper</option>' +
+    html;
 
 }
     
