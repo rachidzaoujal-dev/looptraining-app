@@ -1665,7 +1665,22 @@ function registreerOngeval() {
     alert("Ongeval geregistreerd");
 
 }
-    
+ function verwijderOngeval(index){
+
+    if(confirm("Dit ongeval verwijderen?")){
+
+        ongevallen.splice(index, 1);
+
+        localStorage.setItem(
+            "ongevallen",
+            JSON.stringify(ongevallen)
+        );
+
+        toonOngevallen();
+
+    }
+
+}   
 function toonTrainingsKalender() {
 
     let historiek =
