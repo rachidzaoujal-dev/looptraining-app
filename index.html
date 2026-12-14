@@ -1621,9 +1621,13 @@ function toonOngevallen() {
    html += `
 <div class="loper">
     <b>${o.datum}</b><br>
-    👤 ${o.naam}<br>
-    🚑 ${o.type}<br>
-    📝 ${o.beschrijving}<br><br>
+   👤 ${o.naam}<br>
+   🚑 ${o.type}<br>
+       Ernst: ${o.ernst}<br>
+   🩹 EHBO: ${o.ehbo}<br>
+   📍 Locatie: ${o.locatie}<br>
+   📝 ${o.beschrijving}<br><br>
+
 
     <button class="min"
     onclick="verwijderOngeval(${ongevallen.indexOf(o)})">
@@ -1652,6 +1656,15 @@ function registreerOngeval() {
 
     let beschrijving =
     document.getElementById("ongevalBeschrijving").value;
+    
+    let ernst =
+    document.getElementById("ongevalErnst").value;
+
+    let ehbo =
+    document.getElementById("ongevalEhbo").value;
+
+    let locatie =
+    document.getElementById("ongevalLocatie").value;
 
     if(naam === "" || type === ""){
 
@@ -1661,12 +1674,15 @@ function registreerOngeval() {
 
     }
 
-    ongevallen.push({
-        datum: document.getElementById("datum").value,
-        naam: naam,
-        type: type,
-        beschrijving: beschrijving
-    });
+  ongevallen.push({
+    datum: document.getElementById("datum").value,
+    naam: naam,
+    type: type,
+    beschrijving: beschrijving,
+    ernst: ernst,
+    ehbo: ehbo,
+    locatie: locatie
+}); 
 
     localStorage.setItem(
         "ongevallen",
