@@ -297,6 +297,22 @@ placeholder="Type ongeval">
 type="text"
 id="ongevalBeschrijving"
 placeholder="Beschrijving">
+    
+<select id="ongevalErnst">
+<option value="Licht">Licht</option>
+<option value="Matig">Matig</option>
+<option value="Ernstig">Ernstig</option>
+</select>
+
+<select id="ongevalEhbo">
+<option value="Nee">EHBO verleend: Nee</option>
+<option value="Ja">EHBO verleend: Ja</option>
+</select>
+
+<input
+type="text"
+id="ongevalLocatie"
+placeholder="Locatie ongeval">    
 
 <button onclick="registreerOngeval()">
 🚑 Ongeval registreren
