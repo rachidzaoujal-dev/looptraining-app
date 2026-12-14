@@ -1741,6 +1741,8 @@ function registreerOngeval() {
     let ernstig = 0;
     let ehboTotaal = 0;
 
+    let locaties = {};
+
     ongevallen.forEach(o => {
 
         if(o.ernst === "Licht") licht++;
@@ -1748,18 +1750,42 @@ function registreerOngeval() {
         if(o.ernst === "Ernstig") ernstig++;
 
         if(o.ehbo === "Ja") ehboTotaal++;
+        
+        if(o.locatie){
 
+    if(!locaties[o.locatie]){
+        locaties[o.locatie] = 0;
+    }
+
+    locaties[o.locatie]++;
+
+}
     });
+     
+let meestVoorkomendeLocatie = "-";
+let hoogsteAantal = 0;
 
-    document.getElementById(
-        "ongevallenStatistieken"
-    ).innerHTML = `
-        🚑 Totaal ongevallen: ${totaal}<br>
-        🟢 Licht: ${licht}<br>
-        🟠 Matig: ${matig}<br>
-        🔴 Ernstig: ${ernstig}<br>
-        🩹 EHBO verleend: ${ehboTotaal} keer
-    `;
+for(let locatie in locaties){
+
+    if(locaties[locatie] > hoogsteAantal){
+
+        hoogsteAantal = locaties[locatie];
+        meestVoorkomendeLocatie = locatie;
+
+    }
+
+}
+     
+ document.getElementById(
+    "ongevallenStatistieken"
+).innerHTML = `
+    🚑 Totaal ongevallen: ${totaal}<br>
+    🟢 Licht: ${licht}<br>
+    🟠 Matig: ${matig}<br>
+    🔴 Ernstig: ${ernstig}<br>
+    🩹 EHBO verleend: ${ehboTotaal} keer<br>
+    📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}
+`;  
 
 }   
 function toonTrainingsKalender() {
