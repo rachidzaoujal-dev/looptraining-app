@@ -1726,6 +1726,7 @@ function registreerOngeval() {
     toonOngevallen();
     toonOngevallenStatistieken();
     toonErnstigeOngevallen();
+    toonOngevallenGrafiek();
     
     document.getElementById("ongevalType").value = "";
     document.getElementById("ongevalBeschrijving").value = "";
@@ -1747,6 +1748,7 @@ function registreerOngeval() {
         toonOngevallen();
         toonOngevallenStatistieken();
         toonErnstigeOngevallen();
+        toonOngevallenGrafiek();
     }
 
 }
@@ -1894,6 +1896,62 @@ function toonErnstigeOngevallen() {
 
 }
     
+function toonOngevallenGrafiek() {
+
+    let maanden = {};
+    
+    ongevallen.forEach(o => {
+
+        let datum = new Date(o.datum);
+
+        let maand =
+        datum.toLocaleString("nl-BE", {
+            month: "short"
+        });
+
+        if(!maanden[maand]){
+            maanden[maand] = 0;
+        }
+
+        maanden[maand]++;
+
+    });
+
+    let labels =
+    Object.keys(maanden);
+
+    let aantallen =
+    Object.values(maanden);
+    
+    const ctx =
+document.getElementById("ongevallenGrafiek");
+
+if(window.ongevallenChart){
+    window.ongevallenChart.destroy();
+}
+
+window.ongevallenChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Ongevallen',
+            data: aantallen,
+            backgroundColor: '#d9534f'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+    
+}
+    
 function toonTrainingsKalender() {
 
     let historiek =
@@ -2031,7 +2089,8 @@ toonLijst();
 toonHistoriek();
 toonOngevallen();
 toonOngevallenStatistieken();
-toonErnstigeOngevallen();   
+toonErnstigeOngevallen();
+toonOngevallenGrafiek();    
 toonTrainingsKalender();   
 toonStatistieken();
 toonAlgemeenKlassement();
