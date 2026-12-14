@@ -1602,14 +1602,19 @@ function toonOngevallen() {
 
     ongevallen.forEach(o => {
 
-        html += `
-        <div class="loper">
-            <b>${o.datum}</b><br>
-            👤 ${o.naam}<br>
-            🚑 ${o.type}<br>
-            📝 ${o.beschrijving}
-        </div>
-        `;
+   html += `
+<div class="loper">
+    <b>${o.datum}</b><br>
+    👤 ${o.naam}<br>
+    🚑 ${o.type}<br>
+    📝 ${o.beschrijving}<br><br>
+
+    <button class="min"
+    onclick="verwijderOngeval(${ongevallen.indexOf(o)})">
+    ❌ Verwijderen
+    </button>
+</div>
+`;   
     });
 
     if(html === ""){
