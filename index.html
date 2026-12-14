@@ -2182,12 +2182,18 @@ ${loper}
 
     });
 
-    document.getElementById("qrCodesLijst").innerHTML = html;
-    
-new QRCode(
-    document.getElementById("qr_Seppe_Herrygers"),
-    "Seppe Herrygers"
-);
+document.getElementById("qrCodesLijst").innerHTML = html;
+
+lopers.forEach(loper => {
+
+    new QRCode(
+        document.getElementById(
+            "qr_" + loper.replace(/ /g,'_')
+        ),
+        loper
+    );
+
+});
 }
     
 document.getElementById("datum").valueAsDate = new Date();
