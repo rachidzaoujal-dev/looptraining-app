@@ -1628,10 +1628,11 @@ function toonOngevallen() {
     <b>${o.datum}</b><br>
    👤 ${o.naam}<br>
    🚑 ${o.type}<br>
-       Ernst: ${o.ernst}<br>
+   📊 Ernst: ${o.ernst}<br>
    🩹 EHBO: ${o.ehbo}<br>
+   👨‍⚕️ EHBO-verlener: ${o.ehboVerlener || "-"}<br>
    📍 Locatie: ${o.locatie}<br>
-   📝 ${o.beschrijving}<br><br>
+   📝 ${o.beschrijving}<br><br>  
 
 
     <button class="min"
@@ -1670,6 +1671,9 @@ function registreerOngeval() {
 
     let locatie =
     document.getElementById("ongevalLocatie").value;
+    
+    let ehboVerlener =
+    document.getElementById("ehboVerlener").value;
 
     if(naam === "" || type === ""){
 
@@ -1679,15 +1683,16 @@ function registreerOngeval() {
 
     }
 
-  ongevallen.push({
+ ongevallen.push({
     datum: document.getElementById("datum").value,
     naam: naam,
     type: type,
     beschrijving: beschrijving,
     ernst: ernst,
     ehbo: ehbo,
-    locatie: locatie
-}); 
+    locatie: locatie,
+    ehboVerlener: ehboVerlener
+});
 
     localStorage.setItem(
         "ongevallen",
