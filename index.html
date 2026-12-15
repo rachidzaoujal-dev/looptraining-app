@@ -118,6 +118,19 @@ placeholder="Naam nieuwe loper">
 🗑 Loper verwijderen
 </button>
     
+ <br><br>
+
+<select id="wijzigLoperSelect"></select>
+
+<input
+type="text"
+id="nieuweNaamLoper"
+placeholder="Nieuwe naam">
+
+<button onclick="wijzigLoperNaam()">
+✏️ Naam wijzigen
+</button>
+    
 </div>
     
 <div class="card">
@@ -2335,7 +2348,44 @@ function verwijderLoperBeheer() {
     alert("Loper verwijderd");
 
 }
+    
+function wijzigLoperNaam() {
 
+    let oudeNaam =
+        document.getElementById(
+            "wijzigLoperSelect"
+        ).value;
+
+    let nieuweNaam =
+        document.getElementById(
+            "nieuweNaamLoper"
+        ).value.trim();
+
+    if (!nieuweNaam) {
+        alert("Geef een nieuwe naam in");
+        return;
+    }
+
+    let index =
+        lopers.indexOf(oudeNaam);
+
+    if (index === -1) {
+        return;
+    }
+
+    lopers[index] = nieuweNaam;
+
+    localStorage.setItem(
+        "lopers",
+        JSON.stringify(lopers)
+    );
+
+    vulLoperSelecties();
+
+    alert("Naam gewijzigd");
+
+}
+    
 function vulLoperSelecties() {
 
     let html = "";
@@ -2357,6 +2407,10 @@ function vulLoperSelecties() {
     ).innerHTML =
     '<option value="">Kies een loper</option>' +
     html;
+
+    document.getElementById(
+        "wijzigLoperSelect"
+    ).innerHTML = html;
 
 }
     
