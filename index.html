@@ -2474,13 +2474,42 @@ function toonMaandRapport() {
             "rapportJaar"
         ).value;
 
-    document.getElementById(
-        "rapportResultaat"
-    ).innerHTML = `
-        <h4>${loper}</h4>
-        <p>Periode: ${maand}/${jaar}</p>
-    `;
+ let historiek =
+JSON.parse(localStorage.getItem("historiek")) || [];
 
+let trainingen = 0;
+
+historiek.forEach(training => {
+
+    if (
+        training.datum &&
+        training.datum.startsWith(
+            jaar + "-" + maand
+        )
+    ) {
+
+        training.deelnemers.forEach(d => {
+
+            if (d.naam === loper) {
+
+                trainingen++;
+
+            }
+
+        });
+
+    }
+
+});
+
+document.getElementById(
+    "rapportResultaat"
+).innerHTML = `
+    <h4>${loper}</h4>
+    <p>Periode: ${maand}/${jaar}</p>
+    <p>Aantal trainingen: ${trainingen}</p>
+`;
+    
 }
     
 function bewaarTraining() {
