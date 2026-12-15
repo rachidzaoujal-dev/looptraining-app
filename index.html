@@ -61,6 +61,13 @@ background:#e9ecef;
 background:#f8d7da;
 }
     
+#printGrid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+gap:20px;
+text-align:center;
+}
+    
 @media print {
 
 body * {
@@ -2208,7 +2215,7 @@ doc.save("ongevallenrapport.pdf");
     
 function toonQRCodes() {
 
-    let html = "";
+   let html = '<div id="printGrid">'; 
 
     lopers.forEach(loper => {
 
@@ -2221,7 +2228,7 @@ ${loper}
 
     });
 
-document.getElementById("qrCodesLijst").innerHTML = html;
+document.getElementById("qrCodesLijst").innerHTML = html + "</div>";
 
 lopers.forEach(loper => {
 
