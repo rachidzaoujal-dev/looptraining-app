@@ -2457,9 +2457,29 @@ vulLopersProfiel();
     vulLoperSelecties();
 }, 500);
     
- function toonMaandRapport() {
+function toonMaandRapport() {
 
-    alert("Rapportfunctie in opbouw");
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let maand =
+        document.getElementById(
+            "rapportMaand"
+        ).value;
+
+    let jaar =
+        document.getElementById(
+            "rapportJaar"
+        ).value;
+
+    document.getElementById(
+        "rapportResultaat"
+    ).innerHTML = `
+        <h4>${loper}</h4>
+        <p>Periode: ${maand}/${jaar}</p>
+    `;
 
 }
     
