@@ -2412,9 +2412,14 @@ function vulLoperSelecties() {
         "wijzigLoperSelect"
     ).innerHTML = html;
     
+  if (document.getElementById("rapportLoper")) {
+
     document.getElementById(
         "rapportLoper"
     ).innerHTML = html;
+      
+}
+    
 }
     
 document.getElementById("datum").valueAsDate = new Date();
