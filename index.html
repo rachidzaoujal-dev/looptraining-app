@@ -2413,7 +2413,7 @@ function vulLoperSelecties() {
     ).innerHTML = html;
     
   if (document.getElementById("rapportLoper")) {
-
+      
     document.getElementById(
         "rapportLoper"
     ).innerHTML = html;
@@ -2453,6 +2453,9 @@ toonAanwezighedenMaand();
 toonAanwezigheidsReeks();
 toonMijlpalen();
 vulLopersProfiel();
+ setTimeout(() => {
+    vulLoperSelecties();
+}, 500);
     
 function bewaarTraining() {
 
@@ -2514,7 +2517,9 @@ function bewaarTraining() {
 
 <h3>📄 Rapporten</h3>
 
-<select id="rapportLoper"></select>
+<select id="rapportLoper">
+<option>TEST</option>
+</select>
 
 <select id="rapportMaand">
 <option value="01">Januari</option>
