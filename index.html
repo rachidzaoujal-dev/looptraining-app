@@ -2474,41 +2474,35 @@ function toonMaandRapport() {
             "rapportJaar"
         ).value;
 
- let historiek =
-JSON.parse(localStorage.getItem("historiek")) || [];
+    let historiek =
+        JSON.parse(localStorage.getItem("historiek")) || [];
 
-let trainingen = 0;
+    let trainingen = 0;
 
-historiek.forEach(training => {
+    historiek.forEach(training => {
 
-    if (
-        training.datum &&
-        training.datum.startsWith(
-            jaar + "-" + maand
-        )
-    ) {
+        if (
+            training.datum &&
+            training.datum.startsWith(
+                jaar + "-" + maand
+            )
+        ) {
 
-        training.deelnemers.forEach(d => {
+            trainingen++;
 
-                trainingen++;
+        }
 
-            }
+    });
 
-        });
+    document.getElementById(
+        "rapportResultaat"
+    ).innerHTML = `
+        <h4>${loper}</h4>
+        <p>Periode: ${maand}/${jaar}</p>
+        <p>Aantal trainingen: ${trainingen}</p>
+        <p>Totaal trainingen in historiek: ${historiek.length}</p>
+    `;
 
-    }
-
-});
-
-document.getElementById(
-    "rapportResultaat"
-).innerHTML = `
-    <h4>${loper}</h4>
-    <p>Periode: ${maand}/${jaar}</p>
-    <p>Aantal trainingen: ${trainingen}</p>
-    <p>Totaal trainingen in historiek: ${historiek.length}</p>
-`;
-    
 }
     
 function bewaarTraining() {
