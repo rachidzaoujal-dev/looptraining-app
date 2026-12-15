@@ -2501,7 +2501,42 @@ function bewaarTraining() {
 }
     
 </script>
+    
+<div class="card">
 
+<h3>📄 Rapporten</h3>
+
+<select id="rapportLoper"></select>
+
+<select id="rapportMaand">
+<option value="01">Januari</option>
+<option value="02">Februari</option>
+<option value="03">Maart</option>
+<option value="04">April</option>
+<option value="05">Mei</option>
+<option value="06">Juni</option>
+<option value="07">Juli</option>
+<option value="08">Augustus</option>
+<option value="09">September</option>
+<option value="10">Oktober</option>
+<option value="11">November</option>
+<option value="12">December</option>
+</select>
+
+<input
+type="number"
+id="rapportJaar"
+value="2026"
+placeholder="Jaar">
+
+<button onclick="toonMaandRapport()">
+📄 Toon maandrapport
+</button>
+
+<div id="rapportResultaat"></div>
+
+</div>
+    
 <div id="scannerPagina" style="display:none;">
     <h3>QR Scanner</h3>
     <div id="reader"></div>
