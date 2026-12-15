@@ -1650,24 +1650,10 @@ function nieuweTraining() {
 
 }
     
-function exporteerCSV() {
-
-   let csv = "Datum;Naam;Rondjes;Afstand(m);Gewandeld;Pauzes\n"; 
-    
-let datum =
-document.getElementById("datum").value;
-    
-    deelnemers.forEach(d => {
-        
-csv += datum + ";" +
-       d.naam + ";" +
-       d.rondjes + ";" +
-       (d.rondjes * 620) + ";" +
-       (d.gewandeld || 0) + ";" +
-       (d.pauzes || 0) +
-       "\n";
-        
-    });
+d.rondjes + ";" +
+(d.rondjes * 620) + ";" +
+((d.rondjes * 620) / 1000).toFixed(2).replace(".", ",") + ";" +
+(d.gewandeld || 0) + ";" +
 
     const blob = new Blob([csv], {
         type: "text/csv;charset=utf-8;"
