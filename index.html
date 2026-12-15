@@ -2498,9 +2498,11 @@ function toonMaandRapport() {
         "rapportResultaat"
     ).innerHTML = `
         <h4>${loper}</h4>
-        <p>Periode: ${maand}/${jaar}</p>
-        <p>Aantal trainingen: ${trainingen}</p>
-        <p>Totaal trainingen in historiek: ${historiek.length}</p>
+    <p>Gekozen maand: ${maand}</p>
+<p>Gekozen jaar: ${jaar}</p>
+<p>Eerste training datum: ${historiek[0]?.datum}</p>
+<p>Aantal trainingen: ${trainingen}</p>
+<p>Totaal trainingen in historiek: ${historiek.length}</p>    
     `;
 
 }
