@@ -2232,17 +2232,16 @@ document.getElementById("qrCodesLijst").innerHTML = html + "</div>";
 
 lopers.forEach(loper => {
 
-    new QRCode(
-        document.getElementById(
-            "qr_" + loper.replace(/ /g,'_')
-        ),
-        loper
-    );
-
-});
-}
-    
-function voegNieuweLoperToe() {
+new QRCode(
+    document.getElementById(
+        "qr_" + loper.replace(/ /g,'_')
+    ),
+    {
+        text: loper,
+        width: 120,
+        height: 120
+    }
+);
 
     let naam =
     document.getElementById("nieuweLoper").value;
