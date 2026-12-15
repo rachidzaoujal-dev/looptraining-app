@@ -1650,10 +1650,25 @@ function nieuweTraining() {
 
 }
     
-d.rondjes + ";" +
-(d.rondjes * 620) + ";" +
-((d.rondjes * 620) / 1000).toFixed(2).replace(".", ",") + ";" +
-(d.gewandeld || 0) + ";" +
+function exporteerCSV() {
+
+    let csv = "Datum;Naam;Rondjes;Afstand(m);Afstand(km);Gewandeld;Pauzes\n";
+
+    let datum =
+    document.getElementById("datum").value;
+
+    deelnemers.forEach(d => {
+
+        csv += datum + ";" +
+        d.naam + ";" +
+        d.rondjes + ";" +
+        (d.rondjes * 620) + ";" +
+        ((d.rondjes * 620) / 1000).toFixed(2).replace(".", ",") + ";" +
+        (d.gewandeld || 0) + ";" +
+        (d.pauzes || 0) +
+        "\n";
+
+    });
 
     const blob = new Blob([csv], {
         type: "text/csv;charset=utf-8;"
@@ -1663,8 +1678,8 @@ d.rondjes + ";" +
 
     link.href = URL.createObjectURL(blob);
 
-  link.download =
-  "looptraining-" + datum + ".csv";  
+    link.download =
+    "looptraining-" + datum + ".csv";
 
     link.click();
 
