@@ -2482,6 +2482,7 @@ function toonMaandRapport() {
     let gewandeld = 0;
     let pauzes = 0;
     let kilometers = 0;
+    let aantalOngevallen = 0;
     
     historiek.forEach(training => {
 
@@ -2515,7 +2516,26 @@ let deelnemer =
 }   
 
     });
+    
+let ongevallen =
+    JSON.parse(
+        localStorage.getItem("ongevallen")
+    ) || [];
 
+ongevallen.forEach(ongeval => {
+
+    if (
+        ongeval.naam === loper &&
+        ongeval.datum &&
+        ongeval.datum.startsWith(
+            jaar + "-" + maand
+        )
+    ) {
+        aantalOngevallen++;
+    }
+
+});
+    
   document.getElementById(
     "rapportResultaat"
 ).innerHTML = `
@@ -2525,8 +2545,8 @@ let deelnemer =
     <p>Totaal rondjes: ${rondjes}</p>
     <p>Totaal gewandeld: ${gewandeld}</p>
     <p>Aantal pauzes: ${pauzes}</p>
+    <p>Aantal ongevallen: ${aantalOngevallen}</p>
     <p>Totaal kilometers: ${kilometers.toFixed(2)} km</p>
-    <p>Totaal trainingen in historiek: ${historiek.length}</p>
 `;
 
 }
