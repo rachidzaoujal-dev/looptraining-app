@@ -2527,13 +2527,15 @@ ongevallen.forEach(ongeval => {
         ongeval.datum === training.datum
     ) {
 
-        ongevalInfo += `
-        <br><b>⚠ Ongeval</b><br>
-        Type: ${ongeval.type}<br>
-        Ernst: ${ongeval.ernst}<br>
-        EHBO: ${ongeval.ehbo}<br>
-        Locatie: ${ongeval.locatie}<br>
-        `;
+   ongevalInfo += `
+<br><b>⚠ Ongeval</b><br>
+Type: ${ongeval.type}<br>
+Ernst: ${ongeval.ernst}<br>
+EHBO: ${ongeval.ehbo}<br>
+EHBO-verlener: ${ongeval.ehboVerlener}<br>
+Locatie: ${ongeval.locatie}<br>
+Beschrijving: ${ongeval.beschrijving}<br>
+`;    
 
     }
 
