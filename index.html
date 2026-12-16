@@ -2481,6 +2481,7 @@ function toonMaandRapport() {
     let rondjes = 0;
     let gewandeld = 0;
     let pauzes = 0;
+    let kilometers = 0;
     
     historiek.forEach(training => {
 
@@ -2502,11 +2503,14 @@ let deelnemer =
         d => d.naam === loper
     );
 
-if (deelnemer) {
+  if (deelnemer) {
     rondjes += deelnemer.rondjes || 0;
     gewandeld += deelnemer.gewandeld || 0;
     pauzes += deelnemer.pauzes || 0;
-}   
+
+    kilometers +=
+        ((deelnemer.rondjes || 0) * 620) / 1000;
+} 
 
 }   
 
@@ -2521,6 +2525,7 @@ if (deelnemer) {
     <p>Totaal rondjes: ${rondjes}</p>
     <p>Totaal gewandeld: ${gewandeld}</p>
     <p>Aantal pauzes: ${pauzes}</p>
+    <p>Totaal kilometers: ${kilometers.toFixed(2)} km</p>
     <p>Totaal trainingen in historiek: ${historiek.length}</p>
 `;
 
