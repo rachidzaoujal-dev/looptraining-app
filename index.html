@@ -2485,6 +2485,11 @@ function toonMaandRapport() {
     let aantalOngevallen = 0;
     let details = "";
     
+    let ongevallen =
+    JSON.parse(
+        localStorage.getItem("ongevallen")
+    ) || [];
+    
     historiek.forEach(training => {
 
   if (
@@ -2513,6 +2518,27 @@ let deelnemer =
     kilometers +=
         ((deelnemer.rondjes || 0) * 620) / 1000;
       
+let ongevalInfo = "";
+
+ongevallen.forEach(ongeval => {
+
+    if (
+        ongeval.naam === loper &&
+        ongeval.datum === training.datum
+    ) {
+
+        ongevalInfo += `
+        <br><b>⚠ Ongeval</b><br>
+        Type: ${ongeval.type}<br>
+        Ernst: ${ongeval.ernst}<br>
+        EHBO: ${ongeval.ehbo}<br>
+        Locatie: ${ongeval.locatie}<br>
+        `;
+
+    }
+
+});
+
 details += `
 <hr>
 <b>Training ${training.datum}</b><br>
@@ -2520,6 +2546,7 @@ Rondjes: ${deelnemer.rondjes || 0}<br>
 Gewandeld: ${deelnemer.gewandeld || 0}<br>
 Pauzes: ${deelnemer.pauzes || 0}<br>
 Kilometers: ${(((deelnemer.rondjes || 0) * 620) / 1000).toFixed(2)} km<br>
+${ongevalInfo}
 `;
 } 
 
@@ -2527,10 +2554,7 @@ Kilometers: ${(((deelnemer.rondjes || 0) * 620) / 1000).toFixed(2)} km<br>
 
     });
     
-let ongevallen =
-    JSON.parse(
-        localStorage.getItem("ongevallen")
-    ) || [];
+
 
 ongevallen.forEach(ongeval => {
 
