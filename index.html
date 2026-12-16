@@ -3041,6 +3041,66 @@ function mailRapport() {
     }, 500);
 }
     
+ function printRapportAlleLopers() {
+
+    let rapport =
+        document.getElementById(
+            "rapportAlleLopersResultaat"
+        ).innerHTML;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport van alle lopers.");
+        return;
+    }
+
+    let printVenster =
+        window.open("", "_blank");
+
+    if (!printVenster) {
+        alert("Het afdrukvenster kon niet worden geopend.");
+        return;
+    }
+
+    printVenster.document.write(`
+        <html>
+        <head>
+            <title>Maandrapport alle lopers</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                    font-size: 12px;
+                }
+
+                h3, h4 {
+                    color: #1565c0;
+                }
+
+                @media print {
+                    body {
+                        padding: 5px;
+                    }
+
+                    h4 {
+                        break-after: avoid;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            ${rapport}
+        </body>
+        </html>
+    `);
+
+    printVenster.document.close();
+
+    setTimeout(() => {
+        printVenster.print();
+    }, 500);
+
+}
+    
 </script>
     
 <div class="card">
