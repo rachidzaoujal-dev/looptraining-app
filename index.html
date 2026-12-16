@@ -2609,7 +2609,7 @@ function exporteerMaandRapportCSV() {
         ).value;
 
     let csv =
-        "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers\n";
+    "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers;Ongevallen;Type Ongeval\n";
 
     let historiek =
         JSON.parse(
@@ -2630,20 +2630,44 @@ function exporteerMaandRapportCSV() {
                     d => d.naam === loper
                 );
 
-            if (deelnemer) {
+     if (deelnemer) {
 
-                csv +=
-                    training.datum + ";" +
-                    loper + ";" +
-                    (deelnemer.rondjes || 0) + ";" +
-                    (deelnemer.gewandeld || 0) + ";" +
-                    (deelnemer.pauzes || 0) + ";" +
-                    (((deelnemer.rondjes || 0) * 620) / 1000)
-                    .toFixed(2)
-                    .replace(".", ",") +
-                    "\n";
+    let aantalOngevallen = 0;
+    let typeOngeval = "";
 
+    ongevallen.forEach(ongeval => {
+
+        if (
+            ongeval.naam === loper &&
+            ongeval.datum === training.datum
+        ) {
+
+            aantalOngevallen++;
+
+            if (typeOngeval === "") {
+                typeOngeval = ongeval.type;
+            } else {
+                typeOngeval += ", " + ongeval.type;
             }
+
+        }
+
+    });
+
+    csv +=
+        training.datum + ";" +
+        loper + ";" +
+        (deelnemer.rondjes || 0) + ";" +
+        (deelnemer.gewandeld || 0) + ";" +
+        (deelnemer.pauzes || 0) + ";" +
+        (((deelnemer.rondjes || 0) * 620) / 1000)
+        .toFixed(2)
+        .replace(".", ",") + ";" +
+        aantalOngevallen + ";" +
+        typeOngeval +
+        "\n";
+
+}      
 
         }
 
