@@ -2610,7 +2610,14 @@ function exporteerMaandRapportCSV() {
 
     let csv =
     "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers;Ongevallen;Type Ongeval\n";
-
+    
+    let totaalTrainingen = 0;
+    let totaalRondjes = 0;
+    let totaalGewandeld = 0;
+    let totaalPauzes = 0;
+    let totaalKilometers = 0;
+    let totaalOngevallen = 0;
+    
     let historiek =
         JSON.parse(
             localStorage.getItem("historiek")
@@ -2653,7 +2660,23 @@ function exporteerMaandRapportCSV() {
         }
 
     });
+         
+totaalTrainingen++;
 
+totaalRondjes +=
+    (deelnemer.rondjes || 0);
+
+totaalGewandeld +=
+    (deelnemer.gewandeld || 0);
+
+totaalPauzes +=
+    (deelnemer.pauzes || 0);
+
+totaalKilometers +=
+    ((deelnemer.rondjes || 0) * 620) / 1000;
+
+totaalOngevallen +=
+    aantalOngevallen;
     csv +=
         training.datum + ";" +
         loper + ";" +
@@ -2672,6 +2695,21 @@ function exporteerMaandRapportCSV() {
         }
 
     });
+    
+csv += "\n";
+csv += "SAMENVATTING\n";
+csv += "Totaal trainingen;" +
+    totaalTrainingen + "\n";
+csv += "Totaal rondjes;" +
+    totaalRondjes + "\n";
+csv += "Totaal gewandeld;" +
+    totaalGewandeld + "\n";
+csv += "Totaal pauzes;" +
+    totaalPauzes + "\n";
+csv += "Totaal kilometers;" +
+    totaalKilometers.toFixed(2).replace(".", ",") + "\n";
+csv += "Totaal ongevallen;" +
+    totaalOngevallen + "\n";
 
     const blob = new Blob(
         [csv],
