@@ -2671,7 +2671,47 @@ function mailRapport() {
         encodeURIComponent(rapport);
 
     window.location.href = link;
-}    
+}
+    
+ function printRapport() {
+
+    let rapport =
+        document.getElementById(
+            "rapportResultaat"
+        ).innerHTML;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport.");
+        return;
+    }
+
+    let printVenster =
+        window.open("", "_blank");
+
+    printVenster.document.write(`
+        <html>
+        <head>
+            <title>Maandrapport</title>
+            <style>
+                body{
+                    font-family: Arial, sans-serif;
+                    padding:20px;
+                }
+            </style>
+        </head>
+        <body>
+            ${rapport}
+        </body>
+        </html>
+    `);
+
+    printVenster.document.close();
+
+    setTimeout(() => {
+        printVenster.print();
+    }, 500);
+}
+    
 </script>
     
 <div class="card">
@@ -2705,7 +2745,7 @@ placeholder="Jaar">
 📄 Toon maandrapport
 </button>
     
-<button onclick="window.print()">
+<button onclick="printRapport()">
 🖨️ Rapport afdrukken
 </button>
     
