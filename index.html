@@ -2590,9 +2590,82 @@ ongevallen.forEach(ongeval => {
 `;
 
 }
- function exporteerMaandRapportCSV() {
+    
+function exporteerMaandRapportCSV() {
 
-    alert("Exportfunctie gestart");
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let maand =
+        document.getElementById(
+            "rapportMaand"
+        ).value;
+
+    let jaar =
+        document.getElementById(
+            "rapportJaar"
+        ).value;
+
+    let csv =
+        "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers\n";
+
+    let historiek =
+        JSON.parse(
+            localStorage.getItem("historiek")
+        ) || [];
+
+    historiek.forEach(training => {
+
+        if (
+            training.datum &&
+            training.datum.startsWith(
+                jaar + "-" + maand
+            )
+        ) {
+
+            let deelnemer =
+                training.deelnemers.find(
+                    d => d.naam === loper
+                );
+
+            if (deelnemer) {
+
+                csv +=
+                    training.datum + ";" +
+                    loper + ";" +
+                    (deelnemer.rondjes || 0) + ";" +
+                    (deelnemer.gewandeld || 0) + ";" +
+                    (deelnemer.pauzes || 0) + ";" +
+                    (((deelnemer.rondjes || 0) * 620) / 1000)
+                    .toFixed(2)
+                    .replace(".", ",") +
+                    "\n";
+
+            }
+
+        }
+
+    });
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "maandrapport-" +
+        loper.replaceAll(" ", "-") +
+        ".csv";
+
+    link.click();
 
 }
     
