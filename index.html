@@ -2973,6 +2973,7 @@ function bewaarTraining() {
     alert("Training opgeslagen");
 
 }
+    
 function mailRapport() {
 
     let rapport =
@@ -3000,6 +3001,38 @@ function mailRapport() {
         encodeURIComponent(rapport);
 
     window.location.href = link;
+}
+    
+ function mailRapportAlleLopers() {
+
+    let rapport =
+        document.getElementById(
+            "rapportAlleLopersResultaat"
+        ).innerText;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport van alle lopers.");
+        return;
+    }
+
+    let maand =
+        document.getElementById("rapportMaand").value;
+
+    let jaar =
+        document.getElementById("rapportJaar").value;
+
+    let onderwerp =
+        "Maandrapport alle lopers Saigen - " +
+        maand + "/" + jaar;
+
+    let link =
+        "mailto:?subject=" +
+        encodeURIComponent(onderwerp) +
+        "&body=" +
+        encodeURIComponent(rapport);
+
+    window.location.href = link;
+
 }
     
  function printRapport() {
