@@ -2481,16 +2481,18 @@ function toonMaandRapport() {
 
     historiek.forEach(training => {
 
-        if (
-            training.datum &&
-            training.datum.startsWith(
-                jaar + "-" + maand
-            )
-        ) {
+    if (
+    training.datum &&
+    training.datum.startsWith(
+        jaar + "-" + maand
+    ) &&
+    training.deelnemers &&
+    training.deelnemers.includes(loper)
+) {
 
-            trainingen++;
+    trainingen++;
 
-        }
+}   
 
     });
 
