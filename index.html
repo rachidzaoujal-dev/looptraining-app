@@ -2644,7 +2644,34 @@ function bewaarTraining() {
     alert("Training opgeslagen");
 
 }
-    
+function mailRapport() {
+
+    let rapport =
+        document.getElementById(
+            "rapportResultaat"
+        ).innerText;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport.");
+        return;
+    }
+
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let onderwerp =
+        "Maandrapport Saigen - " + loper;
+
+    let link =
+        "mailto:?subject=" +
+        encodeURIComponent(onderwerp) +
+        "&body=" +
+        encodeURIComponent(rapport);
+
+    window.location.href = link;
+}    
 </script>
     
 <div class="card">
