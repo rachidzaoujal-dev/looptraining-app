@@ -2731,6 +2731,99 @@ csv += "Totaal ongevallen;" +
 
 }
     
+ function exporteerAlleLopersCSV() {
+
+    let csv =
+    "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers;Ongevallen;Type Ongeval\n";
+
+    let historiek =
+    JSON.parse(
+        localStorage.getItem("historiek")
+    ) || [];
+
+    let totaalTrainingen = 0;
+    let totaalRondjes = 0;
+    let totaalKilometers = 0;
+    let totaalOngevallen = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(deelnemer => {
+
+            let aantalOngevallen = 0;
+            let typeOngeval = "";
+
+            ongevallen.forEach(ongeval => {
+
+                if (
+                    ongeval.naam === deelnemer.naam &&
+                    ongeval.datum === training.datum
+                ) {
+
+                    aantalOngevallen++;
+
+                    if (typeOngeval === "") {
+                        typeOngeval = ongeval.type;
+                    } else {
+                        typeOngeval += ", " + ongeval.type;
+                    }
+
+                }
+
+            });
+
+            totaalTrainingen++;
+            totaalRondjes += deelnemer.rondjes || 0;
+            totaalKilometers +=
+                ((deelnemer.rondjes || 0) * 620) / 1000;
+            totaalOngevallen += aantalOngevallen;
+
+            csv +=
+                training.datum + ";" +
+                deelnemer.naam + ";" +
+                (deelnemer.rondjes || 0) + ";" +
+                (deelnemer.gewandeld || 0) + ";" +
+                (deelnemer.pauzes || 0) + ";" +
+                (((deelnemer.rondjes || 0) * 620) / 1000)
+                .toFixed(2)
+                .replace(".", ",") + ";" +
+                aantalOngevallen + ";" +
+                typeOngeval +
+                "\n";
+
+        });
+
+    });
+
+    csv += "\n";
+    csv += "SAMENVATTING SAIGEN\n";
+    csv += "Totaal registraties;" +
+        totaalTrainingen + "\n";
+    csv += "Totaal rondjes;" +
+        totaalRondjes + "\n";
+    csv += "Totaal kilometers;" +
+        totaalKilometers.toFixed(2).replace(".", ",") + "\n";
+    csv += "Totaal ongevallen;" +
+        totaalOngevallen + "\n";
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "saigen-alle-lopers.csv";
+
+    link.click();
+
+}
+    
 function bewaarTraining() {
 
     let datum =
@@ -2897,6 +2990,10 @@ placeholder="Jaar">
 📊 Exporteer maandrapport
 </button>
     
+ <button onclick="exporteerAlleLopersCSV()">
+📊 Export alle lopers
+</button>
+   
 <div id="rapportResultaat"></div>
 
 </div>
