@@ -2478,7 +2478,10 @@ function toonMaandRapport() {
         JSON.parse(localStorage.getItem("historiek")) || [];
 
     let trainingen = 0;
-
+    let rondjes = 0;
+    let gewandeld = 0;
+    let pauzes = 0;
+    
     historiek.forEach(training => {
 
   if (
@@ -2492,7 +2495,18 @@ function toonMaandRapport() {
     )
 ) {
 
-    trainingen++;
+ trainingen++;
+
+let deelnemer =
+    training.deelnemers.find(
+        d => d.naam === loper
+    );
+
+if (deelnemer) {
+    rondjes += deelnemer.rondjes || 0;
+    gewandeld += deelnemer.gewandeld || 0;
+    pauzes += deelnemer.pauzes || 0;
+}   
 
 }   
 
@@ -2504,6 +2518,9 @@ function toonMaandRapport() {
     <h4>${loper}</h4>
     <p>Periode: ${maand}/${jaar}</p>
     <p>Aantal trainingen: ${trainingen}</p>
+    <p>Totaal rondjes: ${rondjes}</p>
+    <p>Totaal gewandeld: ${gewandeld}</p>
+    <p>Aantal pauzes: ${pauzes}</p>
     <p>Totaal trainingen in historiek: ${historiek.length}</p>
 `;
 
