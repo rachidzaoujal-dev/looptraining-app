@@ -2496,14 +2496,15 @@ function toonMaandRapport() {
 
     });
 
-    document.getElementById(
-        "rapportResultaat"
-    ).innerHTML = `
-        <h4>${loper}</h4>
-        <p>Periode: ${maand}/${jaar}</p>
-        <p>Aantal trainingen: ${trainingen}</p>
-        <p>Totaal trainingen in historiek: ${historiek.length}</p>  
-    `;
+  document.getElementById(
+    "rapportResultaat"
+).innerHTML = `
+    <h4>${loper}</h4>
+    <p>Periode: ${maand}/${jaar}</p>
+    <p>Aantal trainingen: ${trainingen}</p>
+    <p>Totaal trainingen in historiek: ${historiek.length}</p>
+    <pre>${JSON.stringify(historiek[0], null, 2)}</pre>
+`;
 
 }
     
