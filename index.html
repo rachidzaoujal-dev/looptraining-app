@@ -2673,7 +2673,33 @@ if (maanden[maandNummer]) {
         }
 
     });
+    
+let maandNamen = [
+    "Januari", "Februari", "Maart",
+    "April", "Mei", "Juni",
+    "Juli", "Augustus", "September",
+    "Oktober", "November", "December"
+];
 
+let maandOverzicht = "<h4>📊 Overzicht per maand</h4>";
+
+for (let m = 1; m <= 12; m++) {
+
+    let nummer = String(m).padStart(2, "0");
+    let gegevens = maanden[nummer];
+
+    if (gegevens.trainingen > 0) {
+
+        maandOverzicht += `
+            <hr>
+            <b>${maandNamen[m - 1]}</b><br>
+            Trainingen: ${gegevens.trainingen}<br>
+            Rondjes: ${gegevens.rondjes}<br>
+            Kilometers: ${gegevens.kilometers.toFixed(2)} km<br>
+        `;
+    }
+}
+    
     document.getElementById("rapportResultaat").innerHTML = `
         <h3>📅 Jaarrapport ${jaar}</h3>
         <h4>${loper}</h4>
@@ -2681,7 +2707,9 @@ if (maanden[maandNummer]) {
         ${details}
 
         <hr>
-
+        
+        ${maandOverzicht}
+        
         <h4>📊 Jaaroverzicht</h4>
 
         <p>Jaar: ${jaar}</p>
