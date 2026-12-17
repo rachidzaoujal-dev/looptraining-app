@@ -2606,7 +2606,15 @@ function toonJaarRapport() {
     let kilometers = 0;
     let aantalOngevallen = 0;
     let details = "";
+    let maanden = {};
 
+    for (let m = 1; m <= 12; m++) {
+        maanden[String(m).padStart(2, "0")] = {
+        trainingen: 0,
+        rondjes: 0,
+        kilometers: 0
+    };
+}
     historiek.forEach(training => {
 
         if (
