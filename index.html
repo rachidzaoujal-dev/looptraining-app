@@ -2590,6 +2590,95 @@ ongevallen.forEach(ongeval => {
 `;
 
 }
+
+function toonJaarRapport() {
+
+    let loper = document.getElementById("rapportLoper").value;
+    let jaar = document.getElementById("rapportJaar").value;
+
+    let historiek = JSON.parse(localStorage.getItem("historiek")) || [];
+    let ongevallen = JSON.parse(localStorage.getItem("ongevallen")) || [];
+
+    let trainingen = 0;
+    let rondjes = 0;
+    let gewandeld = 0;
+    let pauzes = 0;
+    let kilometers = 0;
+    let aantalOngevallen = 0;
+    let details = "";
+
+    historiek.forEach(training => {
+
+        if (
+            training.datum &&
+            training.datum.startsWith(jaar + "-") &&
+            training.deelnemers &&
+            training.deelnemers.some(d => d.naam === loper)
+        ) {
+
+            trainingen++;
+
+            let deelnemer = training.deelnemers.find(
+                d => d.naam === loper
+            );
+
+            if (deelnemer) {
+
+                let r = Number(deelnemer.rondjes) || 0;
+                let g = Number(deelnemer.gewandeld) || 0;
+                let p = Number(deelnemer.pauzes) || 0;
+
+                rondjes += r;
+                gewandeld += g;
+                pauzes += p;
+
+                let km = (r * 620) / 1000;
+                kilometers += km;
+
+                details += `
+                    <hr>
+                    <b>Training ${training.datum}</b><br>
+                    Rondjes: ${r}<br>
+                    Gewandeld: ${g}<br>
+                    Pauzes: ${p}<br>
+                    Kilometers: ${km.toFixed(2)} km<br>
+                `;
+            }
+        }
+    });
+
+    ongevallen.forEach(ongeval => {
+
+        if (
+            ongeval.naam === loper &&
+            ongeval.datum &&
+            ongeval.datum.startsWith(jaar + "-")
+        ) {
+            aantalOngevallen++;
+        }
+
+    });
+
+    document.getElementById("rapportResultaat").innerHTML = `
+        <h3>📅 Jaarrapport ${jaar}</h3>
+        <h4>${loper}</h4>
+
+        ${details}
+
+        <hr>
+
+        <h4>📊 Jaaroverzicht</h4>
+
+        <p>Jaar: ${jaar}</p>
+        <p>Aantal trainingen: ${trainingen}</p>
+        <p>Totaal rondjes: ${rondjes}</p>
+        <p>Totaal gewandeld: ${gewandeld}</p>
+        <p>Aantal pauzes: ${pauzes}</p>
+        <p>Aantal ongevallen: ${aantalOngevallen}</p>
+        <p>Totaal kilometers: ${kilometers.toFixed(2)} km</p>
+    `;
+
+}
     
 function toonMaandRapportAlleLopers() {
 
