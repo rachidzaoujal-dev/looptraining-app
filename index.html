@@ -2897,6 +2897,52 @@ trainingenPerMaand[maandNummer].push({
             }
         });
 
+    let maandNamen = [
+    "Januari", "Februari", "Maart",
+    "April", "Mei", "Juni",
+    "Juli", "Augustus", "September",
+    "Oktober", "November", "December"
+];
+
+details = "";
+
+Object.keys(trainingenPerMaand).sort().forEach(maand => {
+
+    let lijst = trainingenPerMaand[maand];
+
+    let maandRondjes = 0;
+    let maandKilometers = 0;
+
+    details += `
+        <h4>📅 ${maandNamen[Number(maand) - 1]} ${jaar}</h4>
+    `;
+
+    lijst.sort((a, b) => a.datum.localeCompare(b.datum));
+
+    lijst.forEach(training => {
+
+        maandRondjes += training.rondjes;
+        maandKilometers += training.kilometers;
+
+        details += `
+            <p>
+                <b>Training ${training.datum}</b><br>
+                Rondjes: ${training.rondjes}<br>
+                Gewandeld: ${training.gewandeld}<br>
+                Pauzes: ${training.pauzes}<br>
+                Afstand: ${training.kilometers.toFixed(2)} km
+            </p>
+        `;
+    });
+
+    details += `
+        <p><b>Totaal ${maandNamen[Number(maand) - 1]}</b></p>
+        <p>Trainingen: ${lijst.length}</p>
+        <p>Rondjes: ${maandRondjes}</p>
+        <p>Afstand: ${maandKilometers.toFixed(2)} km</p>
+        <hr>
+    `;
+});    
         let km = rondjes * 620 / 1000;
 
         let aantalOngevallen = ongevallen.filter(o =>
