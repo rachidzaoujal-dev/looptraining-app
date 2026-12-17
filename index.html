@@ -2928,6 +2928,32 @@ let ongevallenTraining = ongevallen.filter(ongeval =>
     ongeval.naam === loper &&
     ongeval.datum === training.datum
 );
+    lijst.sort((a, b) => a.datum.localeCompare(b.datum));
+
+    lijst.forEach(training => {
+
+        maandRondjes += training.rondjes;
+        maandKilometers += training.kilometers;
+        
+let ongevallenTraining = ongevallen.filter(ongeval =>
+    ongeval.naam === loper &&
+    ongeval.datum === training.datum
+);
+        
+  let ongevalInfo = "";
+
+ongevallenTraining.forEach(ongeval => {
+    ongevalInfo += `
+        <br>
+        <b>⚠️ Ongeval geregistreerd</b><br>
+        Type: ${ongeval.type || "-"}<br>
+        Ernst: ${ongeval.ernst || "-"}<br>
+        EHBO: ${ongeval.ehbo || "-"}<br>
+        EHBO-verlener: ${ongeval.ehboVerlener || "-"}<br>
+        Locatie: ${ongeval.locatie || "-"}<br>
+        Beschrijving: ${ongeval.beschrijving || "-"}<br>
+    `;
+});      
         details += `
             <p>
                 <b>Training ${training.datum}</b><br>
@@ -2944,9 +2970,11 @@ let ongevallenTraining = ongevallen.filter(ongeval =>
         <p>Trainingen: ${lijst.length}</p>
         <p>Rondjes: ${maandRondjes}</p>
         <p>Afstand: ${maandKilometers.toFixed(2)} km</p>
+        
         <hr>
     `;
 });    
+      
         let km = rondjes * 620 / 1000;
 
         let aantalOngevallen = ongevallen.filter(o =>
