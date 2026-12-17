@@ -3175,7 +3175,7 @@ function mailRapport() {
         ).innerHTML;
 
     if (rapport.trim() === "") {
-        alert("Maak eerst een maandrapport.");
+       alert("Maak eerst een maandrapport of jaarrapport.")
         return;
     }
 
@@ -3185,7 +3185,7 @@ function mailRapport() {
     printVenster.document.write(`
         <html>
         <head>
-            <title>Maandrapport</title>
+         <title>Looptraining Saigen - Rapport</title>   
             <style>
                 body{
                     font-family: Arial, sans-serif;
