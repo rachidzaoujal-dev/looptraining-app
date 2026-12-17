@@ -2872,7 +2872,21 @@ function toonJaarRapportAlleLopers() {
                     rondjes += r;
                     gewandeld += g;
                     pauzes += p;
+                    
+let maandNummer = training.datum.substring(5, 7);
 
+if (!trainingenPerMaand[maandNummer]) {
+    trainingenPerMaand[maandNummer] = [];
+}
+
+trainingenPerMaand[maandNummer].push({
+    datum: training.datum,
+    rondjes: r,
+    gewandeld: g,
+    pauzes: p,
+    kilometers: (r * 620) / 1000
+});
+                    
                     details += `
                         <p>
                         ${training.datum}:
