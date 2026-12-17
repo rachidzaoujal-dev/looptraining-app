@@ -2923,7 +2923,11 @@ Object.keys(trainingenPerMaand).sort().forEach(maand => {
 
         maandRondjes += training.rondjes;
         maandKilometers += training.kilometers;
-
+        
+let ongevallenTraining = ongevallen.filter(ongeval =>
+    ongeval.naam === loper &&
+    ongeval.datum === training.datum
+);
         details += `
             <p>
                 <b>Training ${training.datum}</b><br>
