@@ -2819,6 +2819,115 @@ function toonMaandRapportAlleLopers() {
 
 }
     
+function toonJaarRapportAlleLopers() {
+
+    let jaar = document.getElementById("rapportJaar").value;
+
+    let historiek =
+        JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let ongevallen =
+        JSON.parse(localStorage.getItem("ongevallen")) || [];
+
+    let html = `
+        <h3>CLUB SAIGEN VZW</h3>
+        <h4>📅 Jaarrapport alle lopers</h4>
+        <p>Jaar: ${jaar}</p>
+    `;
+
+    let totaalRondjes = 0;
+    let totaalKm = 0;
+    let totaalTrainingen = 0;
+    let totaalOngevallen = 0;
+
+    lopers.forEach(loper => {
+
+        let trainingen = 0;
+        let rondjes = 0;
+        let gewandeld = 0;
+        let pauzes = 0;
+        let details = "";
+
+        historiek.forEach(training => {
+
+            if (
+                training.datum &&
+                training.datum.startsWith(jaar + "-") &&
+                training.deelnemers
+            ) {
+
+                let deelnemer = training.deelnemers.find(
+                    d => d.naam === loper
+                );
+
+                if (deelnemer) {
+
+                    trainingen++;
+
+                    let r = Number(deelnemer.rondjes) || 0;
+                    let g = Number(deelnemer.gewandeld) || 0;
+                    let p = Number(deelnemer.pauzes) || 0;
+
+                    rondjes += r;
+                    gewandeld += g;
+                    pauzes += p;
+
+                    details += `
+                        <p>
+                        ${training.datum}:
+                        ${r} rondjes
+                        </p>
+                    `;
+                }
+            }
+        });
+
+        let km = rondjes * 620 / 1000;
+
+        let aantalOngevallen = ongevallen.filter(o =>
+            o.naam === loper &&
+            o.datum &&
+            o.datum.startsWith(jaar + "-")
+        ).length;
+
+        totaalTrainingen += trainingen;
+        totaalRondjes += rondjes;
+        totaalKm += km;
+        totaalOngevallen += aantalOngevallen;
+
+        html += `
+            <hr>
+            <h4>🏃 ${loper}</h4>
+
+            ${details}
+
+            <p>Trainingen: ${trainingen}</p>
+            <p>Totaal rondjes: ${rondjes}</p>
+            <p>Gewandeld: ${gewandeld}</p>
+            <p>Pauzes: ${pauzes}</p>
+            <p>Afstand: ${km.toFixed(2)} km</p>
+            <p>Ongevallen: ${aantalOngevallen}</p>
+        `;
+    });
+
+    html += `
+        <hr>
+        <h3>📊 Algemeen jaaroverzicht</h3>
+
+        <p>Jaar: ${jaar}</p>
+        <p>Aantal lopers: ${lopers.length}</p>
+        <p>Totaal deelnames aan trainingen: ${totaalTrainingen}</p>
+        <p>Totaal rondjes: ${totaalRondjes}</p>
+        <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
+        <p>Totaal ongevallen: ${totaalOngevallen}</p>
+    `;
+
+    document.getElementById(
+        "rapportAlleLopersResultaat"
+    ).innerHTML = html;
+
+}
+    
 function exporteerMaandRapportCSV() {
 
     let loper =
