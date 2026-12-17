@@ -2642,7 +2642,14 @@ function toonJaarRapport() {
 
                 let km = (r * 620) / 1000;
                 kilometers += km;
+let maandNummer = training.datum.substring(5, 7);
 
+if (maanden[maandNummer]) {
+    maanden[maandNummer].trainingen++;
+    maanden[maandNummer].rondjes += r;
+    maanden[maandNummer].kilometers += km;
+}
+                
                 details += `
                     <hr>
                     <b>Training ${training.datum}</b><br>
