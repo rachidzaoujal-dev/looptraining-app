@@ -2928,17 +2928,6 @@ let ongevallenTraining = ongevallen.filter(ongeval =>
     ongeval.naam === loper &&
     ongeval.datum === training.datum
 );
-    lijst.sort((a, b) => a.datum.localeCompare(b.datum));
-
-    lijst.forEach(training => {
-
-        maandRondjes += training.rondjes;
-        maandKilometers += training.kilometers;
-        
-let ongevallenTraining = ongevallen.filter(ongeval =>
-    ongeval.naam === loper &&
-    ongeval.datum === training.datum
-);
         
   let ongevalInfo = "";
 
@@ -2962,6 +2951,8 @@ ongevallenTraining.forEach(ongeval => {
                 Pauzes: ${training.pauzes}<br>
                 Afstand: ${training.kilometers.toFixed(2)} km
             </p>
+            
+            ${ongevalInfo}
         `;
     });
 
