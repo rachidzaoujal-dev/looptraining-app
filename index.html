@@ -3407,7 +3407,7 @@ function mailRapport() {
         ).innerHTML;
 
     if (rapport.trim() === "") {
-        alert("Maak eerst een maandrapport van alle lopers.");
+       alert("Maak eerst een maandrapport of jaarrapport van alle lopers."); 
         return;
     }
 
@@ -3422,7 +3422,7 @@ function mailRapport() {
     printVenster.document.write(`
         <html>
         <head>
-            <title>Maandrapport alle lopers</title>
+          <title>Club Saigen VZW - Trainingsrapport</title>  
             <style>
                 body {
                     font-family: Arial, sans-serif;
