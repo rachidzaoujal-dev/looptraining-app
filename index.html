@@ -2981,7 +2981,7 @@ ongevallenTraining.forEach(ongeval => {
 
         html += `
             <hr>
-            <h4>🏃 ${loper}</h4>
+            <h4 style="${lopers.indexOf(loper) === 0 ? '' : 'break-before: page; page-break-before: always;'}">🏃 ${loper}</h4>
 
             ${details}
 
