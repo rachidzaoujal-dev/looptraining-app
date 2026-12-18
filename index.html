@@ -388,7 +388,11 @@ id="ongevalUurMelding">
 <label>
 <input
 type="checkbox"
-id="geenGetuigen">
+id="geenGetuigen"
+onchange="document.querySelectorAll('.getuigeCheckbox').forEach(vakje => {
+    vakje.checked = false;
+    vakje.disabled = this.checked;
+})">
 Geen getuigen
 </label>
 <select id="ongevalErnst">
