@@ -1824,18 +1824,9 @@ if (document.getElementById("geenGetuigen").checked) {
     ).map(vakje => vakje.value);
 }
     
-    let ernst =
-    document.getElementById("ongevalErnst").value;
-
-    let ehbo =
-    document.getElementById("ongevalEhbo").value;
-
     let locatie =
     document.getElementById("ongevalLocatie").value;
     
-    let ehboVerlener =
-    document.getElementById("ehboVerlener").value;
-
     if(naam === "" || type === ""){
 
         alert("Vul loper en type ongeval in");
@@ -1852,11 +1843,8 @@ if (document.getElementById("geenGetuigen").checked) {
     uurOngeval: uurOngeval,
     naamMelder: naamMelder,
     uurMelding: uurMelding,
-    getuigen: getuigen, 
-    ernst: ernst,
-    ehbo: ehbo,
-    locatie: locatie,
-    ehboVerlener: ehboVerlener
+    getuigen: getuigen,
+    locatie: locatie
 });
 
     localStorage.setItem(
