@@ -2524,9 +2524,14 @@ ongevallen.forEach(ongeval => {
    ongevalInfo += `
 <br><b>⚠ Ongeval</b><br>
 Type: ${ongeval.type}<br>
-Ernst: ${ongeval.ernst}<br>
-EHBO: ${ongeval.ehbo}<br>
-EHBO-verlener: ${ongeval.ehboVerlener}<br>
+Uur ongeval: ${ongeval.uurOngeval || "-"}<br>
+Naam melder: ${ongeval.naamMelder || "-"}<br>
+Uur melding: ${ongeval.uurMelding || "-"}<br>
+Getuigen: ${
+    Array.isArray(ongeval.getuigen) && ongeval.getuigen.length
+    ? ongeval.getuigen.join(", ")
+    : "-"
+}<br>
 Locatie: ${ongeval.locatie}<br>
 Beschrijving: ${ongeval.beschrijving}<br>
 `;    
