@@ -2835,10 +2835,11 @@ function toonJaarRapportAlleLopers() {
         <p>Jaar: ${jaar}</p>
     `;
 
-    let totaalRondjes = 0;
-    let totaalKm = 0;
-    let totaalTrainingen = 0;
-    let totaalOngevallen = 0;
+       let totaalRondjes = 0;
+       let totaalGewandeld = 0;
+       let totaalKm = 0;
+       let totaalTrainingen = 0;
+       let totaalOngevallen = 0;
 
     lopers.forEach(loper => {
 
@@ -2974,10 +2975,11 @@ ongevallenTraining.forEach(ongeval => {
             o.datum.startsWith(jaar + "-")
         ).length;
 
-        totaalTrainingen += trainingen;
-        totaalRondjes += rondjes;
-        totaalKm += km;
-        totaalOngevallen += aantalOngevallen;
+            totaalTrainingen += trainingen;
+            totaalRondjes += rondjes;
+            totaalGewandeld += gewandeld;
+            totaalKm += km;
+            totaalOngevallen += aantalOngevallen;
 
         html += `
             <hr>
@@ -3004,6 +3006,7 @@ ongevallenTraining.forEach(ongeval => {
     <p>Aantal lopers: ${lopers.length}</p>
     <p>Totaal deelnames aan trainingen: ${totaalTrainingen}</p>
     <p>Totaal rondjes: ${totaalRondjes}</p>
+    <p>Totaal gewandelde rondjes: ${totaalGewandeld}</p>
     <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
     <p>Totaal ongevallen: ${totaalOngevallen}</p>
 
