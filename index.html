@@ -395,21 +395,6 @@ onchange="document.querySelectorAll('.getuigeCheckbox').forEach(vakje => {
 })">
 Geen getuigen
 </label>
-<select id="ongevalErnst">
-<option value="Licht">Licht</option>
-<option value="Matig">Matig</option>
-<option value="Ernstig">Ernstig</option>
-</select>
-
-<select id="ongevalEhbo">
-<option value="Nee">EHBO verleend: Nee</option>
-<option value="Ja">EHBO verleend: Ja</option>
-</select>
-
-<input
-type="text"
-id="ehboVerlener"
-placeholder="Naam EHBO-verlener">
 
 <input
 type="text"
@@ -1879,116 +1864,63 @@ if (document.getElementById("geenGetuigen").checked) {
     }
 
 }
+
  function toonOngevallenStatistieken() {
 
     let totaal = ongevallen.length;
 
-    let licht = 0;
-    let matig = 0;
-    let ernstig = 0;
-    let ehboTotaal = 0;
-
     let locaties = {};
-     
     let types = {};
-     
-    let ehboVerleners = {}; 
-     
+
     ongevallen.forEach(o => {
 
-        if(o.ernst === "Licht") licht++;
-        if(o.ernst === "Matig") matig++;
-        if(o.ernst === "Ernstig") ernstig++;
+        if (o.locatie) {
+            if (!locaties[o.locatie]) {
+                locaties[o.locatie] = 0;
+            }
 
-        if(o.ehbo === "Ja") ehboTotaal++;
-        
-        if(o.locatie){
+            locaties[o.locatie]++;
+        }
 
-    if(!locaties[o.locatie]){
-        locaties[o.locatie] = 0;
-    }
+        if (o.type) {
+            if (!types[o.type]) {
+                types[o.type] = 0;
+            }
 
-    locaties[o.locatie]++;
+            types[o.type]++;
+        }
 
-}
-        
- if(o.type){
-
-    if(!types[o.type]){
-        types[o.type] = 0;
-    }
-
-    types[o.type]++;
-
-}
-        
-if(o.ehboVerlener){
-
-    if(!ehboVerleners[o.ehboVerlener]){
-        ehboVerleners[o.ehboVerlener] = 0;
-    }
-
-    ehboVerleners[o.ehboVerlener]++;
-
-}        
     });
-     
-let meestVoorkomendeLocatie = "-";
-let hoogsteAantal = 0;
 
-for(let locatie in locaties){
+    let meestVoorkomendeLocatie = "-";
+    let hoogsteAantal = 0;
 
-    if(locaties[locatie] > hoogsteAantal){
-
-        hoogsteAantal = locaties[locatie];
-        meestVoorkomendeLocatie = locatie;
-
+    for (let locatie in locaties) {
+        if (locaties[locatie] > hoogsteAantal) {
+            hoogsteAantal = locaties[locatie];
+            meestVoorkomendeLocatie = locatie;
+        }
     }
 
-}
-     
-let meestVoorkomendType = "-";
-let hoogsteTypeAantal = 0;
+    let meestVoorkomendType = "-";
+    let hoogsteTypeAantal = 0;
 
-for(let type in types){
-
-    if(types[type] > hoogsteTypeAantal){
-
-        hoogsteTypeAantal = types[type];
-        meestVoorkomendType = type;
-
+    for (let type in types) {
+        if (types[type] > hoogsteTypeAantal) {
+            hoogsteTypeAantal = types[type];
+            meestVoorkomendType = type;
+        }
     }
 
-}
-     
-let meestActieveEhboVerlener = "-";
-let hoogsteEhboAantal = 0;
- 
-for(let verlener in ehboVerleners){
- 
-    if(ehboVerleners[verlener] > hoogsteEhboAantal){
- 
-        hoogsteEhboAantal = ehboVerleners[verlener];
-        meestActieveEhboVerlener = verlener;
- 
-    }
- 
-}
-     
- document.getElementById(
-    "ongevallenStatistieken"
-).innerHTML = `
-    🚑 Totaal ongevallen: ${totaal}<br>
-    🟢 Licht: ${licht}<br>
-    🟠 Matig: ${matig}<br>
-    🔴 Ernstig: ${ernstig}<br>
-    🩹 EHBO verleend: ${ehboTotaal} keer<br>
-    📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}<br>
-    🚑 Meest voorkomend ongevalstype: ${meestVoorkomendType}
-    👨‍⚕️ Meest actieve EHBO-verlener: ${meestActieveEhboVerlener}
-`;  
+    document.getElementById(
+        "ongevallenStatistieken"
+    ).innerHTML = `
+        🚑 Totaal ongevallen: ${totaal}<br>
+        📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}<br>
+        🚑 Meest voorkomend ongevalstype: ${meestVoorkomendType}
+    `;
 
-}
+}   
     
 function toonOngevallenGrafiek() {
 
@@ -2202,9 +2134,9 @@ o.datum.split("-").reverse().join("/");
     doc.text("Datum: " + datumBelgisch, 20, 50);
     doc.text("Loper: " + o.naam, 20, 60);
     doc.text("Type: " + o.type, 20, 70);
-    doc.text("Ernst: " + o.ernst, 20, 80);
-    doc.text("EHBO: " + o.ehbo, 20, 90);
-    doc.text("EHBO-verlener: " + (o.ehboVerlener || "-"), 20, 100);
+    doc.text("Uur ongeval: " + (o.uurOngeval || "-"), 20, 80);
+    doc.text("Naam melder: " + (o.naamMelder || "-"), 20, 90);
+    doc.text("Uur melding: " + (o.uurMelding || "-"), 20, 100);
     doc.text("Locatie: " + o.locatie, 20, 110);
     doc.text("Verantwoordelijke: Saigen vzw", 20, 120);
     
