@@ -2411,6 +2411,31 @@ function vulLoperSelecties() {
     
 }
     
+let getuigenVak =
+    document.getElementById("ongevalGetuigen");
+
+getuigenVak.innerHTML = "";
+
+lopers.forEach(loper => {
+
+    let label = document.createElement("label");
+    label.style.display = "block";
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = loper;
+    checkbox.className = "getuigeCheckbox";
+    checkbox.style.width = "auto";
+
+    label.appendChild(checkbox);
+    label.appendChild(
+        document.createTextNode(" " + loper)
+    );
+
+    getuigenVak.appendChild(label);
+
+});
+    
 document.getElementById("datum").valueAsDate = new Date();
 
 toonLijst();
