@@ -1765,9 +1765,14 @@ function toonOngevallen() {
     <b>${o.datum}</b><br>
    👤 ${o.naam}<br>
    🚑 ${o.type}<br>
-   📊 Ernst: ${o.ernst}<br>
-   🩹 EHBO: ${o.ehbo}<br>
-   👨‍⚕️ EHBO-verlener: ${o.ehboVerlener || "-"}<br>
+   🕒 Uur ongeval: ${o.uurOngeval || "-"}<br>
+   👤 Naam melder: ${o.naamMelder || "-"}<br>
+   🕒 Uur melding: ${o.uurMelding || "-"}<br>
+   👥 Getuigen: ${
+    Array.isArray(o.getuigen) && o.getuigen.length
+    ? o.getuigen.join(", ")
+    : "-"
+}<br>
    📍 Locatie: ${o.locatie}<br>
    📝 ${o.beschrijving}<br><br>  
 
@@ -1809,6 +1814,16 @@ function registreerOngeval() {
     let uurMelding =
     document.getElementById("ongevalUurMelding").value;
     
+    let getuigen = [];
+
+if (document.getElementById("geenGetuigen").checked) {
+    getuigen = ["Geen"];
+} else {
+    getuigen = Array.from(
+        document.querySelectorAll(".getuigeCheckbox:checked")
+    ).map(vakje => vakje.value);
+}
+    
     let ernst =
     document.getElementById("ongevalErnst").value;
 
@@ -1837,6 +1852,7 @@ function registreerOngeval() {
     uurOngeval: uurOngeval,
     naamMelder: naamMelder,
     uurMelding: uurMelding,
+    getuigen: getuigen, 
     ernst: ernst,
     ehbo: ehbo,
     locatie: locatie,
