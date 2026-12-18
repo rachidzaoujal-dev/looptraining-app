@@ -367,7 +367,18 @@ placeholder="Beschrijving">
 
 <input
 type="time"
-id="ongevalUur">    
+id="ongevalUur">
+ <label for="ongevalMelder">👤 Naam melder</label>
+
+<input
+type="text"
+id="ongevalMelder"
+placeholder="Naam van de melder">
+<label for="ongevalUurMelding">🕒 Uur melding</label>
+
+<input
+type="time"
+id="ongevalUurMelding">    
 <select id="ongevalErnst">
 <option value="Licht">Licht</option>
 <option value="Matig">Matig</option>
@@ -1772,6 +1783,12 @@ function registreerOngeval() {
 
     let beschrijving =
     document.getElementById("ongevalBeschrijving").value;
+
+    let uurOngeval =
+    document.getElementById("ongevalUur").value;
+    
+    let naamMelder =
+    document.getElementById("ongevalMelder").value;
     
     let ernst =
     document.getElementById("ongevalErnst").value;
@@ -1798,6 +1815,8 @@ function registreerOngeval() {
     naam: naam,
     type: type,
     beschrijving: beschrijving,
+    uurOngeval: uurOngeval,
+    naamMelder: naamMelder, 
     ernst: ernst,
     ehbo: ehbo,
     locatie: locatie,
