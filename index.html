@@ -194,9 +194,18 @@ Aanwezig zetten
 </button>
 <br><br>
 
-<button type="button" disabled>
+<button type="button"
+onclick="document.getElementById('herstelBestand').click()">
 📂 Back-up terugzetten
 </button>
+
+<input
+type="file"
+id="herstelBestand"
+accept=".json"
+style="display:none"
+onchange="controleerHerstelBestand(this.files[0]); this.value='';">
+
     
 </div>
 
