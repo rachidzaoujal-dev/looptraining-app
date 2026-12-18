@@ -2153,7 +2153,11 @@ let getuigenRegels = doc.splitTextToSize(
     20,
     110 + getuigenRegels.length * 6 + 5
 );
-    doc.text("Verantwoordelijke: Saigen vzw", 20, 120);
+ doc.text(
+    "Verantwoordelijke: Saigen vzw",
+    20,
+    110 + getuigenRegels.length * 6 + 15
+);   
     
 let beschrijving =
 doc.splitTextToSize(
@@ -2161,18 +2165,33 @@ doc.splitTextToSize(
     170
 );
     
-doc.text(beschrijving, 20, 130);
- doc.text(
+doc.text(
+    beschrijving,
+    20,
+    110 + getuigenRegels.length * 6 + 25
+);
+let handtekeningY = Math.max(
+    180,
+    145 + getuigenRegels.length * 6
+        + beschrijving.length * 6
+);
+
+if (handtekeningY > 270) {
+    doc.addPage();
+    handtekeningY = 30;
+}
+
+doc.text(
     "Handtekening verantwoordelijke:",
     20,
-    180
+    handtekeningY
 );
 
 doc.line(
     20,
-    190,
+    handtekeningY + 10,
     100,
-    190
+    handtekeningY + 10
 );
     
 doc.save("ongevallenrapport.pdf");
