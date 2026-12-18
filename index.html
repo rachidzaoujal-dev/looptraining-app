@@ -2137,6 +2137,17 @@ o.datum.split("-").reverse().join("/");
     doc.text("Uur ongeval: " + (o.uurOngeval || "-"), 20, 80);
     doc.text("Naam melder: " + (o.naamMelder || "-"), 20, 90);
     doc.text("Uur melding: " + (o.uurMelding || "-"), 20, 100);
+    let getuigenTekst =
+    Array.isArray(o.getuigen) && o.getuigen.length
+    ? o.getuigen.join(", ")
+    : "-";
+
+let getuigenRegels = doc.splitTextToSize(
+    "Getuigen: " + getuigenTekst,
+    170
+);
+
+doc.text(getuigenRegels, 20, 110);
     doc.text("Locatie: " + o.locatie, 20, 110);
     doc.text("Verantwoordelijke: Saigen vzw", 20, 120);
     
