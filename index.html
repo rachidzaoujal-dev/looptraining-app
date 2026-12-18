@@ -363,7 +363,11 @@ placeholder="Type ongeval">
 type="text"
 id="ongevalBeschrijving"
 placeholder="Beschrijving">
-    
+<label for="ongevalUur">🕒 Uur ongeval</label>
+
+<input
+type="time"
+id="ongevalUur">    
 <select id="ongevalErnst">
 <option value="Licht">Licht</option>
 <option value="Matig">Matig</option>
@@ -406,15 +410,7 @@ placeholder="Locatie ongeval">
 <div id="ongevallenStatistieken"></div>
 
 </div>
-    
-<div class="card">
-
-<h3>🚨 Ernstige ongevallen</h3>
-
-<div id="ernstigeOngevallen"></div>
-
-</div>
-    
+        
 <div class="card">
 
 <h3>📈 Ongevallen per maand</h3>
@@ -1815,7 +1811,6 @@ function registreerOngeval() {
 
     toonOngevallen();
     toonOngevallenStatistieken();
-    toonErnstigeOngevallen();
     toonOngevallenGrafiek();
     
     document.getElementById("ongevalType").value = "";
@@ -1837,7 +1832,6 @@ function registreerOngeval() {
 
         toonOngevallen();
         toonOngevallenStatistieken();
-        toonErnstigeOngevallen();
         toonOngevallenGrafiek();
     }
 
@@ -1950,39 +1944,6 @@ for(let verlener in ehboVerleners){
     🚑 Meest voorkomend ongevalstype: ${meestVoorkomendType}
     👨‍⚕️ Meest actieve EHBO-verlener: ${meestActieveEhboVerlener}
 `;  
-
-}
-    
-function toonErnstigeOngevallen() {
-
-    let html = "";
-
-    ongevallen.forEach(o => {
-
-        if(o.ernst === "Ernstig"){
-
-            html += `
-            <div class="loper">
-                <b>${o.datum}</b><br>
-                👤 ${o.naam}<br>
-                🚑 ${o.type}<br>
-                📍 ${o.locatie}<br>
-                🩹 EHBO: ${o.ehbo}
-            </div>
-            `;
-        }
-
-    });
-
-    if(html === ""){
-
-        html = "Geen ernstige ongevallen geregistreerd.";
-
-    }
-
-    document.getElementById(
-        "ernstigeOngevallen"
-    ).innerHTML = html;
 
 }
     
@@ -2292,14 +2253,7 @@ document.getElementById("nieuweLoper").value = "";
 alert("Loper toegevoegd");
 
 }
-    
-function vulVerwijderLopers() {
-document.getElementById("nieuweLoper").value = "";
-
-alert("Loper toegevoegd");
-
-}
-    
+        
 function vulVerwijderLopers() {
 
     let html = "";
@@ -2433,7 +2387,6 @@ vulLoperSelecties();
     
 toonOngevallen();
 toonOngevallenStatistieken();
-toonErnstigeOngevallen();
 toonOngevallenGrafiek();
 
 toonTrainingsKalender();    
