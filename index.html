@@ -3807,6 +3807,15 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
      
+    document.getElementById("googleLoginKnop").addEventListener("click", async () => {
+    try {
+        await signInWithPopup(auth, provider);
+        alert("Google-aanmelding gelukt!");
+    } catch (error) {
+        alert("Aanmelden mislukt: " + error.code);
+    }
+});
+     
 </script>
 </body>
 </html>
