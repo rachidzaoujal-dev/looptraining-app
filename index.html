@@ -483,6 +483,57 @@ JSON.parse(localStorage.getItem("lopers")) || [
 let ongevallen =
 JSON.parse(localStorage.getItem("ongevallen")) || [];
     
+ function maakVolledigeBackup() {
+
+    try {
+
+        const backup = {
+            versie: 1,
+            datumBackup: new Date().toISOString(),
+
+            gegevens: {
+                deelnemers: JSON.parse(
+                    localStorage.getItem("deelnemers") || "null"
+                ),
+                lopers: JSON.parse(
+                    localStorage.getItem("lopers") || "null"
+                ),
+                historiek: JSON.parse(
+                    localStorage.getItem("historiek") || "null"
+                ),
+                ongevallen: JSON.parse(
+                    localStorage.getItem("ongevallen") || "null"
+                )
+            }
+        };
+
+        const bestand = new Blob(
+            [JSON.stringify(backup, null, 2)],
+            { type: "application/json" }
+        );
+
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(bestand);
+
+        link.href = url;
+        link.download =
+            "Saigen_Backup_" +
+            new Date().toISOString().slice(0, 10) +
+            ".json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function() {
+            URL.revokeObjectURL(url);
+        }, 60000);
+
+    } catch (fout) {
+        alert("Back-up mislukt: " + fout.message);
+    }
+}
+    
 function opslaan() {
     localStorage.setItem(
         "deelnemers",
