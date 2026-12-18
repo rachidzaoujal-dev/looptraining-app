@@ -539,6 +539,60 @@ JSON.parse(localStorage.getItem("ongevallen")) || [];
     }
 }
     
+function controleerHerstelBestand(bestand) {
+
+    if (!bestand) {
+        return;
+    }
+
+    const lezer = new FileReader();
+
+    lezer.onload = function() {
+
+        try {
+
+            const backup = JSON.parse(lezer.result);
+
+            const namen = [
+                "deelnemers",
+                "lopers",
+                "historiek",
+                "ongevallen"
+            ];
+
+            if (
+                backup.versie !== 1 ||
+                !backup.gegevens ||
+                !namen.every(naam =>
+                    Array.isArray(backup.gegevens[naam])
+                )
+            ) {
+                alert("Ongeldig of onvolledig back-upbestand.");
+                return;
+            }
+
+            alert(
+                "✅ Back-upbestand gecontroleerd!\n" +
+                "Alle vier opslagonderdelen zijn aanwezig.\n" +
+                "Er zijn geen gegevens gewijzigd."
+            );
+
+        } catch (fout) {
+
+            alert("Het back-upbestand kan niet worden gelezen.");
+
+        }
+
+    };
+
+    lezer.onerror = function() {
+        alert("Fout bij het lezen van het bestand.");
+    };
+
+    lezer.readAsText(bestand);
+
+}
+    
 function opslaan() {
     localStorage.setItem(
         "deelnemers",
