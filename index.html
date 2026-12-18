@@ -2994,17 +2994,22 @@ ongevallenTraining.forEach(ongeval => {
         `;
     });
 
-    html += `
-        <hr>
-        <h3>📊 Algemeen jaaroverzicht</h3>
+  html = html.replace(
+    `<p>Jaar: ${jaar}</p>`,
+    `
+    <p>Jaar: ${jaar}</p>
 
-        <p>Jaar: ${jaar}</p>
-        <p>Aantal lopers: ${lopers.length}</p>
-        <p>Totaal deelnames aan trainingen: ${totaalTrainingen}</p>
-        <p>Totaal rondjes: ${totaalRondjes}</p>
-        <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
-        <p>Totaal ongevallen: ${totaalOngevallen}</p>
-    `;
+    <h3>📊 Algemeen jaaroverzicht</h3>
+
+    <p>Aantal lopers: ${lopers.length}</p>
+    <p>Totaal deelnames aan trainingen: ${totaalTrainingen}</p>
+    <p>Totaal rondjes: ${totaalRondjes}</p>
+    <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
+    <p>Totaal ongevallen: ${totaalOngevallen}</p>
+
+    <hr>
+    `
+);
 
     document.getElementById(
         "rapportAlleLopersResultaat"
