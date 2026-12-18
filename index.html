@@ -368,17 +368,29 @@ placeholder="Beschrijving">
 <input
 type="time"
 id="ongevalUur">
+    
  <label for="ongevalMelder">👤 Naam melder</label>
 
 <input
 type="text"
 id="ongevalMelder"
 placeholder="Naam van de melder">
-<label for="ongevalUurMelding">🕒 Uur melding</label>
+    
+ <label for="ongevalUurMelding">🕒 Uur melding</label>
 
 <input
 type="time"
-id="ongevalUurMelding">    
+id="ongevalUurMelding">   
+<label>👥 Getuigen van het ongeval</label>
+
+<div id="ongevalGetuigen"></div>
+
+<label>
+<input
+type="checkbox"
+id="geenGetuigen">
+Geen getuigen
+</label>
 <select id="ongevalErnst">
 <option value="Licht">Licht</option>
 <option value="Matig">Matig</option>
@@ -1790,6 +1802,9 @@ function registreerOngeval() {
     let naamMelder =
     document.getElementById("ongevalMelder").value;
     
+    let uurMelding =
+    document.getElementById("ongevalUurMelding").value;
+    
     let ernst =
     document.getElementById("ongevalErnst").value;
 
@@ -1816,7 +1831,8 @@ function registreerOngeval() {
     type: type,
     beschrijving: beschrijving,
     uurOngeval: uurOngeval,
-    naamMelder: naamMelder, 
+    naamMelder: naamMelder,
+    uurMelding: uurMelding,
     ernst: ernst,
     ehbo: ehbo,
     locatie: locatie,
