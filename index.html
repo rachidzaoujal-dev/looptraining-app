@@ -2147,8 +2147,12 @@ let getuigenRegels = doc.splitTextToSize(
     170
 );
 
-doc.text(getuigenRegels, 20, 110);
-    doc.text("Locatie: " + o.locatie, 20, 110);
+    doc.text(getuigenRegels, 20, 110);
+    doc.text(
+    "Locatie: " + (o.locatie || "-"),
+    20,
+    110 + getuigenRegels.length * 6 + 5
+);
     doc.text("Verantwoordelijke: Saigen vzw", 20, 120);
     
 let beschrijving =
