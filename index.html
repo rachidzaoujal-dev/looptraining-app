@@ -602,6 +602,78 @@ function controleerHerstelBestand(bestand) {
 
 }
     
+function herstelVolledigeBackup(backup) {
+
+    const namen = [
+        "deelnemers",
+        "lopers",
+        "historiek",
+        "ongevallen"
+    ];
+
+    if (
+        !backup ||
+        backup.versie !== 1 ||
+        !backup.gegevens ||
+        !namen.every(naam =>
+            Array.isArray(backup.gegevens[naam])
+        )
+    ) {
+        alert("Ongeldig back-upbestand.");
+        return;
+    }
+
+    if (!confirm(
+        "LET OP!\n\n" +
+        "Alle huidige gegevens worden vervangen.\n\n" +
+        "Wil je de back-up echt herstellen?"
+    )) {
+        return;
+    }
+
+    const oudeGegevens = {};
+
+    try {
+
+        namen.forEach(naam => {
+            oudeGegevens[naam] =
+                localStorage.getItem(naam);
+        });
+
+        namen.forEach(naam => {
+            localStorage.setItem(
+                naam,
+                JSON.stringify(backup.gegevens[naam])
+            );
+        });
+
+    } catch (fout) {
+
+        try {
+            namen.forEach(naam => {
+                if (oudeGegevens[naam] === null) {
+                    localStorage.removeItem(naam);
+                } else {
+                    localStorage.setItem(
+                        naam,
+                        oudeGegevens[naam]
+                    );
+                }
+            });
+        } catch (herstelfout) {
+            alert("Controleer je gegevens en gebruik je veiligheidskopie.");
+            return;
+        }
+
+        alert("Herstellen mislukt. De oude opslag is teruggezet.");
+        return;
+    }
+
+    alert("Back-up hersteld! De app wordt opnieuw geladen.");
+
+    location.reload();
+}
+    
 function opslaan() {
     localStorage.setItem(
         "deelnemers",
