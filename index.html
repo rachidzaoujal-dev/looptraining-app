@@ -2153,11 +2153,12 @@ let getuigenRegels = doc.splitTextToSize(
     20,
     110 + getuigenRegels.length * 6 + 5
 );
- doc.text(
+    
+doc.text(
     "Verantwoordelijke: Saigen vzw",
     20,
-    110 + getuigenRegels.length * 6 + 15
-);   
+    110 + getuigenRegels.length * 6 + 25
+);
     
 let beschrijving =
 doc.splitTextToSize(
@@ -2168,8 +2169,10 @@ doc.splitTextToSize(
 doc.text(
     beschrijving,
     20,
-    110 + getuigenRegels.length * 6 + 25
+    110 + getuigenRegels.length * 6 + 40
 );
+    
+
 let handtekeningY = Math.max(
     180,
     145 + getuigenRegels.length * 6
