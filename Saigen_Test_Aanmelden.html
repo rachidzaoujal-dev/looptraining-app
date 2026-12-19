@@ -19,6 +19,8 @@
 </form>
 <input id="testNaam" type="text" placeholder="Naam fictieve testloper" maxlength="80">
 <button id="bewaarTest" type="button" disabled>💾 Testloper opslaan</button>
+<button id="bewaarTrainingTest" type="button" disabled>💾 Testtraining opslaan</button>
+<button id="haalTrainingTest" type="button" disabled>📂 Testtraining ophalen</button> 
 <button id="haalOp" type="button" disabled>🏃 Testloper ophalen</button>
 <button id="logout" type="button" disabled>Afmelden</button>
 <p id="status" role="status" aria-live="polite">Nog niet aangemeld.</p>
@@ -33,6 +35,8 @@ const pin=document.getElementById('pin');
 const login=document.getElementById('login');
 const haalOp=document.getElementById('haalOp');
 const bewaarTest=document.getElementById('bewaarTest');
+const bewaarTrainingTest=document.getElementById('bewaarTrainingTest');
+const haalTrainingTest=document.getElementById('haalTrainingTest');
 const testNaam=document.getElementById('testNaam'); 
 const logout=document.getElementById('logout');
 const status=document.getElementById('status');
@@ -41,6 +45,8 @@ const bericht=(s)=>{status.textContent=s;};
 const ingelogd=(v)=>{
   haalOp.disabled=!v;
   bewaarTest.disabled=!v;
+  bewaarTrainingTest.disabled=!v;
+  haalTrainingTest.disabled=!v;
   logout.disabled=!v;
 };
 async function aanvraag(path, options){
@@ -90,6 +96,64 @@ bewaarTest.addEventListener('click', async () => {
     bewaarTest.disabled = !token;
   }
 });
+ bewaarTrainingTest.addEventListener('click', async () => {
+  if (!token) return;
+
+  bewaarTrainingTest.disabled = true;
+
+  try {
+    await aanvraag('/testgegevens', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      },
+      body: JSON.stringify({
+        onderdeel: 'test-training',
+        gegevens: [{
+          datum: '2026-12-19',
+          naam: 'Fictieve Testloper',
+          rondjes: 5
+        }]
+      })
+    });
+
+    bericht('✅ Testtraining online opgeslagen');
+  } catch (err) {
+    bericht('❌ Opslaan mislukt: ' + err.message);
+  } finally {
+    bewaarTrainingTest.disabled = !token;
+  }
+});
+ haalTrainingTest.addEventListener('click', async () => {
+  if (!token) return;
+
+  haalTrainingTest.disabled = true;
+
+  try {
+    const resultaat = await aanvraag('/testgegevens', {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token
+      }
+    });
+
+    const trainingen = resultaat.gegevens;
+
+    if (!Array.isArray(trainingen) || trainingen.length === 0) {
+      bericht('Nog geen testtraining opgeslagen.');
+      return;
+    }
+
+    bericht('✅ Testtraining opgehaald: ' +
+      trainingen[0].naam + ', ' +
+      trainingen[0].rondjes + ' rondjes');
+  } catch (err) {
+    bericht('❌ Ophalen mislukt: ' + err.message);
+  } finally {
+    haalTrainingTest.disabled = !token;
+  }
+}); 
  haalOp.addEventListener('click',async()=>{
  if(!token)return;
  haalOp.disabled=true;
