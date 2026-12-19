@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saigen - Testaanmelding</title>
+<style>
+:root{font-family:Arial,sans-serif;color-scheme:light dark}body{max-width:440px;margin:35px auto;padding:16px;background:#f2f5f9;color:#172334}.kaart{background:white;border-radius:14px;padding:24px;box-shadow:0 3px 14px #0002}h1{font-size:1.4rem;color:#075caa}label{display:block;margin:18px 0 6px;font-weight:bold}input{box-sizing:border-box;width:100%;padding:13px;font-size:20px;border:1px solid #697586;border-radius:8px}button{padding:12px 16px;border:0;border-radius:8px;background:#0769bb;color:white;font-size:16px;margin:12px 5px 0 0;cursor:pointer}button:disabled{opacity:.5;cursor:default}#status{margin-top:18px;line-height:1.5;overflow-wrap:anywhere}.opmerking{font-size:.88rem;color:#4a5361;line-height:1.5}@media(prefers-color-scheme:dark){body{background:#141a24;color:#e9eef6}.kaart{background:#242d3b}h1{color:#8bc6ff}input{background:#121b29;color:white;border-color:#9aa8bb}.opmerking{color:#b9c6d6}}
+</style>
+</head>
+<body>
+<main class="kaart">
+<h1>🏃 Saigen - Testaanmelding</h1>
+<p class="opmerking">Dit scherm is alleen bedoeld voor de afzonderlijke Cloudflare-testomgeving. Gebruik nog geen echte trainingsgegevens.</p>
+<form id="loginForm">
+<label for="pin">Pincode (6 cijfers)</label>
+<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required>
+<button id="login" type="submit">🔐 Aanmelden</button>
+</form>
+<button id="haalOp" type="button" disabled>🏃 Testloper ophalen</button>
+<button id="logout" type="button" disabled>Afmelden</button>
+<p id="status" role="status" aria-live="polite">Nog niet aangemeld.</p>
+<p class="opmerking">De sessiecode wordt uitsluitend in het geheugen van deze pagina bewaard. Bij het sluiten of verversen van de pagina meld je opnieuw aan.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const api='https://saigen-test-api.rachid-zaoujal.workers.dev';
+const form=document.getElementById('loginForm');
+const pin=document.getElementById('pin');
+const login=document.getElementById('login');
+const haalOp=document.getElementById('haalOp');
+const logout=document.getElementById('logout');
+const status=document.getElementById('status');
+let token='';
+const bericht=(s)=>{status.textContent=s;};
+const ingelogd=(v)=>{haalOp.disabled=!v;logout.disabled=!v;};
+async function aanvraag(path, options){
+ const antwoord=await fetch(api+path,{cache:'no-store',...options});
+ const gegevens=await antwoord.json();
+ if(!antwoord.ok)throw new Error(gegevens.fout||'Aanvraag mislukt');
+ return gegevens;
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!/^[0-9]{6}$/.test(pin.value)){bericht('Vul precies 6 cijfers in.');return;}
+ login.disabled=true;bericht('Aanmelden wordt gecontroleerd...');
+ try{
+  const gegevens=await aanvraag('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pin.value})});
+  if(!gegevens.aangemeld||typeof gegevens.token!=='string')throw new Error('Onverwacht antwoord');
+  token=gegevens.token;ingelogd(true);bericht('✅ Aanmelden gelukt. Je kunt nu de fictieve testloper ophalen.');
+ }catch(err){token='';ingelogd(false);bericht('❌ '+(err instanceof TypeError?'Verbinding mislukt. Open dit testbestand via de GitHub-website, niet als lokaal bestand.':err.message));}
+ finally{pin.value='';login.disabled=false;}
+});
+haalOp.addEventListener('click',async()=>{
+ if(!token)return;
+ haalOp.disabled=true;
+ try{
+  const gegevens=await aanvraag('/test-lopers',{headers:{Authorization:'Bearer '+token}});
+  const namen=Array.isArray(gegevens.lopers)?gegevens.lopers.map(x=>String(x.naam)).join(', '):'';
+  bericht('✅ Testgegevens: '+(namen||'Geen testlopers gevonden'));
+ }catch(err){bericht('❌ '+err.message);if(/sessie|toegang/i.test(err.message)){token='';ingelogd(false);}}
+ finally{if(token)haalOp.disabled=false;}
+});
+logout.addEventListener('click',async()=>{
+ if(!token)return;
+ const oud=token;token='';ingelogd(false);
+ try{await aanvraag('/logout',{method:'POST',headers:{Authorization:'Bearer '+oud}});bericht('✅ Afgemeld.');}
+ catch(err){bericht('Sessie lokaal beëindigd. Serverafmelding kon niet worden bevestigd.');}
+});
+})();
+</script>
+</body>
+</html>
