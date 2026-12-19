@@ -17,6 +17,8 @@
 <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required>
 <button id="login" type="submit">🔐 Aanmelden</button>
 </form>
+<input id="testNaam" type="text" placeholder="Naam fictieve testloper" maxlength="80">
+<button id="bewaarTest" type="button" disabled>💾 Testloper opslaan</button>
 <button id="haalOp" type="button" disabled>🏃 Testloper ophalen</button>
 <button id="logout" type="button" disabled>Afmelden</button>
 <p id="status" role="status" aria-live="polite">Nog niet aangemeld.</p>
@@ -30,11 +32,17 @@ const form=document.getElementById('loginForm');
 const pin=document.getElementById('pin');
 const login=document.getElementById('login');
 const haalOp=document.getElementById('haalOp');
+const bewaarTest=document.getElementById('bewaarTest');
+const testNaam=document.getElementById('testNaam'); 
 const logout=document.getElementById('logout');
 const status=document.getElementById('status');
 let token='';
 const bericht=(s)=>{status.textContent=s;};
-const ingelogd=(v)=>{haalOp.disabled=!v;logout.disabled=!v;};
+const ingelogd=(v)=>{
+  haalOp.disabled=!v;
+  bewaarTest.disabled=!v;
+  logout.disabled=!v;
+};
 async function aanvraag(path, options){
  const antwoord=await fetch(api+path,{cache:'no-store',...options});
  const gegevens=await antwoord.json();
@@ -52,7 +60,37 @@ form.addEventListener('submit',async e=>{
  }catch(err){token='';ingelogd(false);bericht('❌ '+(err instanceof TypeError?'Verbinding mislukt. Open dit testbestand via de GitHub-website, niet als lokaal bestand.':err.message));}
  finally{pin.value='';login.disabled=false;}
 });
-haalOp.addEventListener('click',async()=>{
+bewaarTest.addEventListener('click', async () => {
+  if (!token) return;
+
+  const naam = testNaam.value.trim();
+
+  if (naam.length < 2 || naam.length > 80) {
+    bericht('Vul een testnaam van 2 tot 80 tekens in.');
+    return;
+  }
+
+  bewaarTest.disabled = true;
+
+  try {
+    await aanvraag('/test-lopers', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      },
+      body: JSON.stringify({ naam })
+    });
+
+    bericht('✅ Testloper opgeslagen: ' + naam);
+    testNaam.value = '';
+  } catch (err) {
+    bericht('❌ Opslaan mislukt: ' + err.message);
+  } finally {
+    bewaarTest.disabled = !token;
+  }
+});
+ haalOp.addEventListener('click',async()=>{
  if(!token)return;
  haalOp.disabled=true;
  try{
