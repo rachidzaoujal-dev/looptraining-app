@@ -41,6 +41,7 @@ const testNaam=document.getElementById('testNaam');
 const logout=document.getElementById('logout');
 const status=document.getElementById('status');
 let token='';
+let huidigeVersie = null;  
 const bericht=(s)=>{status.textContent=s;};
 const ingelogd=(v)=>{
   haalOp.disabled=!v;
@@ -58,6 +59,7 @@ async function aanvraag(path, options){
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!/^[0-9]{6}$/.test(pin.value)){bericht('Vul precies 6 cijfers in.');return;}
+huidigeVersie = null;
  login.disabled=true;bericht('Aanmelden wordt gecontroleerd...');
  try{
   const gegevens=await aanvraag('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pin.value})});
@@ -98,11 +100,15 @@ bewaarTest.addEventListener('click', async () => {
 });
  bewaarTrainingTest.addEventListener('click', async () => {
   if (!token) return;
-
+   
+  if (huidigeVersie === null) {
+   bericht('Haal eerst de testtraining op voordat je opslaat.');
+  return;
+}
   bewaarTrainingTest.disabled = true;
 
   try {
-    await aanvraag('/testgegevens', {
+    const opslagAntwoord = await aanvraag('/testgegevens', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -110,6 +116,7 @@ bewaarTest.addEventListener('click', async () => {
       },
       body: JSON.stringify({
         onderdeel: 'test-training',
+        versie: huidigeVersie,
         gegevens: [{
           datum: '2026-12-19',
           naam: 'Fictieve Testloper',
@@ -117,7 +124,8 @@ bewaarTest.addEventListener('click', async () => {
         }]
       })
     });
-
+    
+huidigeVersie = opslagAntwoord.versie;
     bericht('✅ Testtraining online opgeslagen');
   } catch (err) {
     bericht('❌ Opslaan mislukt: ' + err.message);
@@ -139,6 +147,8 @@ bewaarTest.addEventListener('click', async () => {
     });
 
     const trainingen = resultaat.gegevens;
+    huidigeVersie = resultaat.versie;
+    bericht('Ontvangen versienummer: ' + JSON.stringify(resultaat.versie));
 
     if (!Array.isArray(trainingen) || trainingen.length === 0) {
       bericht('Nog geen testtraining opgeslagen.');
@@ -166,7 +176,7 @@ bewaarTest.addEventListener('click', async () => {
 });
 logout.addEventListener('click',async()=>{
  if(!token)return;
- const oud=token;token='';ingelogd(false);
+const oud=token;token='';huidigeVersie=null;ingelogd(false);
  try{await aanvraag('/logout',{method:'POST',headers:{Authorization:'Bearer '+oud}});bericht('✅ Afgemeld.');}
  catch(err){bericht('Sessie lokaal beëindigd. Serverafmelding kon niet worden bevestigd.');}
 });
