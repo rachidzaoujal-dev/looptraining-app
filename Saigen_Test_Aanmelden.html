@@ -155,9 +155,10 @@ huidigeVersie = opslagAntwoord.versie;
       return;
     }
 
-    bericht('✅ Testtraining opgehaald: ' +
-      trainingen[0].naam + ', ' +
-      trainingen[0].rondjes + ' rondjes');
+   bericht('✅ Testtraining opgehaald: ' +
+  trainingen[0].naam + ', ' +
+  trainingen[0].rondjes + ' rondjes. Versie: ' +
+  JSON.stringify(huidigeVersie)); 
   } catch (err) {
     bericht('❌ Ophalen mislukt: ' + err.message);
   } finally {
