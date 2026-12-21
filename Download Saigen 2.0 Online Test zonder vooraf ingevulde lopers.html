@@ -1,0 +1,3799 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saigen 2.0 - Online test</title>
+    
+<!-- Testpagina: geen manifest vereist -->
+<meta name="theme-color" content="#0078D4">
+    
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:20px;
+background:#f2f2f2;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 2px 5px rgba(0,0,0,.2);
+}
+
+button{
+padding:10px 15px;
+font-size:18px;
+margin:3px;
+border:none;
+border-radius:6px;
+background:#0078D4;
+color:white;
+}
+
+button.min{
+background:#d9534f;
+}
+
+select,input{
+padding:10px;
+font-size:18px;
+width:100%;
+margin-top:10px;
+}
+
+.loper{
+padding:12px;
+border-bottom:1px solid #ddd;
+}
+    
+.goud{
+background:#fff3cd;
+}
+
+.zilver{
+background:#e9ecef;
+}
+
+.brons{
+background:#f8d7da;
+}
+    
+#printGrid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+gap:30px;
+text-align:center;
+}
+    
+@media print {
+
+body * {
+display:none;
+}
+
+#qrCodesLijst,
+#qrCodesLijst * {
+display:block;
+}
+
+}
+    
+</style>
+
+<script    
+src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+<style id="saigen-modern">body{background:#eaf0f6;color:#152b45;font-family:system-ui,Arial,sans-serif;max-width:1180px;margin:18px auto;padding:0 12px}.card{background:#fff;border:1px solid #dbe4ee;border-radius:14px;box-shadow:0 4px 18px #132e5012;padding:22px}h2,h3{color:#102e52}button{background:#153e70;border-radius:9px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffbf47}button:hover{background:#235d9e}button.min{background:#a92f45}input,select{box-sizing:border-box;max-width:100%}#saigenCloud{border:2px solid #aac4df;background:#f8fbff}#saigenCloudStatus{font-weight:700}</style></head>
+
+<body><div class="card" id="saigenCloud"><h2>☁️ Saigen 2.0 synchronisatie (ONLINE TEST)</h2><p>Alle oorspronkelijke functies blijven in deze ene app. De gegevens blijven lokaal beschikbaar. Gebruik voor online synchronisatie uitsluitend een afzonderlijke test-Worker en testdatabase.</p><label>Adres van de nieuwe test-API</label><input id="saigenCloudUrl" value="https://saigen-2-api.rachid-zaoujal.workers.dev" placeholder="https://...workers.dev" autocomplete="off"><label>Pincode</label><input id="saigenCloudPin" type="password" inputmode="numeric" maxlength="6"><button id="saigenCloudLogin" type="button">Aanmelden</button><button id="saigenCloudPull" type="button">Online ophalen</button><button id="saigenCloudPush" type="button">Online opslaan</button><button id="saigenCloudLogout" type="button">Afmelden</button><p id="saigenCloudStatus" role="status" aria-live="polite">Lokale modus. Online synchronisatie niet geactiveerd.</p></div>
+
+<div class="card">
+
+<h2>🏃 Looptraining Saigen</h2>
+
+<label>Datum</label>
+<input type="date" id="datum">
+
+</div>
+    
+<div class="card">
+
+<h3>👥 Loperbeheer</h3>
+
+<input
+type="text"
+id="nieuweLoper"
+placeholder="Naam nieuwe loper">
+
+<button onclick="voegNieuweLoperToe()">
+➕ Nieuwe loper
+</button>
+    
+<select id="verwijderLoperSelect"></select>
+
+<button onclick="verwijderLoperBeheer()">
+🗑 Loper verwijderen
+</button>
+    
+ <br><br>
+
+<select id="wijzigLoperSelect"></select>
+
+<input
+type="text"
+id="nieuweNaamLoper"
+placeholder="Nieuwe naam">
+
+<button onclick="wijzigLoperNaam()">
+✏️ Naam wijzigen
+</button>
+    
+</div>
+    
+<div class="card">
+
+<h3>Loper aanmelden</h3>
+
+<select id="loperSelect">
+
+
+
+
+
+
+
+
+
+
+
+
+
+</select>
+
+<br><br>
+
+<button onclick="voegLoperToe()">
+Aanwezig zetten
+</button>
+    
+ <button onclick="startScanner()">
+📷 QR-code scannen
+</button>
+    
+<button onclick="toonQRCodes()">
+📋 QR-codes
+</button>
+    
+<button onclick="window.print()">
+🖨️ QR-codes afdrukken
+</button>
+    
+ <button onclick="nieuweTraining()" class="min">
+🗑 Nieuwe training
+</button>
+    
+<button onclick="wisHistoriek()" class="min">
+🗑 Wis historiek
+</button>
+    
+<button onclick="exporteerCSV()">
+📊 Export Excel
+</button>
+    
+<button onclick="bewaarTraining()">
+💾 Bewaar training
+</button>
+    
+<br><br>
+
+<button type="button" onclick="maakVolledigeBackup()">
+💾 Volledige back-up maken
+</button>
+<br><br>
+
+<button type="button"
+onclick="document.getElementById('herstelBestand').click()">
+📂 Back-up terugzetten
+</button>
+
+<input
+type="file"
+id="herstelBestand"
+accept=".json"
+style="display:none"
+onchange="controleerHerstelBestand(this.files[0]); this.value='';">
+
+    
+</div>
+
+<div class="card">
+
+<h3>Aanwezigheden</h3>
+
+<div id="lijst"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🏆 Klassement</h3>
+
+<div id="klassement"></div>
+
+</div>
+
+<div class="card">
+
+<h3>🏅 Algemeen Klassement</h3>
+
+<div id="algemeenKlassement"></div>
+
+</div>
+     
+<div class="card">
+
+<h3>👥 Meeste Deelnames</h3>
+
+<div id="deelnames"></div>
+
+</div>
+     
+<div class="card">
+
+<h3>⭐ Persoonlijke Records</h3>
+
+<div id="records"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🏃 Totaal Kilometers</h3>
+
+<div id="kilometers"></div>
+
+</div>
+    
+ <div class="card">
+
+<h3>🏅 Kilometer Clubs</h3>
+
+<div id="kmclubs"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🎯 Op Weg Naar 100 km</h3>
+
+<div id="naar100km"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>📈 Kilometers per Loper</h3>
+
+<canvas id="kmGrafiek"></canvas>
+
+</div>
+    
+<div class="card">
+
+<h3>👥 Deelnemers per Training</h3>
+
+<canvas id="deelnemersGrafiek"></canvas>
+
+</div>
+    
+<div class="card">
+
+<h3>📅 Kilometers per Training</h3>
+
+<canvas id="trainingKmGrafiek"></canvas>
+
+</div>
+    
+<div class="card">
+
+<h3>🏆 Top 5 Lopers</h3>
+
+<div id="top5lopers"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🥇 Loper van de Maand</h3>
+
+<div id="loperVanDeMaand"></div>
+
+</div>
+    
+<div class="card">
+<h3>🏅 Meeste Aanwezigheden Deze Maand</h3>
+<div id="aanwezighedenMaand"></div>
+</div>
+    
+<div class="card">
+
+<h3>🔥 Actiefste Lopers</h3>
+
+<div id="aanwezigheidsReeks"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🏅 Nieuwe Mijlpalen</h3>
+
+<div id="mijlpalen"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>👤 Lopersprofiel</h3>
+
+<select id="profielLoper" onchange="toonLopersProfiel()">
+</select>
+
+<div id="lopersProfiel"></div>
+    
+<canvas id="profielGrafiek"></canvas>
+    
+</div>
+    
+<div class="card">
+
+<h3>📅 Historiek</h3>
+
+<div id="historiek"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>🚑 Ongevallen</h3>
+
+<select id="ongevalLoper">
+<option value="">Kies een loper</option>
+
+
+
+
+
+
+
+
+
+
+
+</select>
+
+<input
+type="text"
+id="ongevalType"
+placeholder="Type ongeval">
+
+<input
+type="text"
+id="ongevalBeschrijving"
+placeholder="Beschrijving">
+<label for="ongevalUur">🕒 Uur ongeval</label>
+
+<input
+type="time"
+id="ongevalUur">
+    
+ <label for="ongevalMelder">👤 Naam melder</label>
+
+<input
+type="text"
+id="ongevalMelder"
+placeholder="Naam van de melder">
+    
+ <label for="ongevalUurMelding">🕒 Uur melding</label>
+
+<input
+type="time"
+id="ongevalUurMelding">   
+<details>
+
+<summary>👥 Kies getuigen</summary>
+
+<div id="ongevalGetuigen"></div>
+
+<label>
+<input
+type="checkbox"
+id="geenGetuigen"
+onchange="document.querySelectorAll('.getuigeCheckbox').forEach(vakje => {
+    vakje.checked = false;
+    vakje.disabled = this.checked;
+})">
+Geen getuigen
+</label>
+    
+</details>
+    
+<input
+type="text"
+id="ongevalLocatie"
+placeholder="Locatie ongeval">
+
+<button onclick="registreerOngeval()">
+🚑 Ongeval registreren
+</button>
+    
+<button onclick="maakOngevalPDF()">
+📄 PDF Rapport
+</button>
+    
+<br><br>
+
+<div id="ongevallen"></div>
+
+</div>
+    
+<div class="card">
+
+<h3>📊 Ongevallenstatistieken</h3>
+
+<div id="ongevallenStatistieken"></div>
+
+</div>
+        
+<div class="card">
+
+<h3>📈 Ongevallen per maand</h3>
+
+<canvas id="ongevallenGrafiek"></canvas>
+
+</div>
+    
+<div class="card">
+<h3>📅 Trainingskalender</h3>
+<div id="trainingsKalender"></div>
+</div>
+    
+<div class="card">
+
+<h3>📈 Statistieken</h3>
+
+<div id="statistieken"></div>
+
+</div>
+    
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+<script src="https://unpkg.com/html5-qrcode"></script>
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+    
+let deelnemers =
+JSON.parse(localStorage.getItem("deelnemers")) || [];
+    
+let lopers = JSON.parse(localStorage.getItem("lopers")) || [];
+    
+let ongevallen =
+JSON.parse(localStorage.getItem("ongevallen")) || [];
+    
+ function maakVolledigeBackup() {
+
+    try {
+
+        const backup = {
+            versie: 1,
+            datumBackup: new Date().toISOString(),
+
+            gegevens: {
+                deelnemers: JSON.parse(
+                    localStorage.getItem("deelnemers") || "null"
+                ),
+                lopers: JSON.parse(
+                    localStorage.getItem("lopers") || "null"
+                ),
+                historiek: JSON.parse(
+                    localStorage.getItem("historiek") || "null"
+                ),
+                ongevallen: JSON.parse(
+                    localStorage.getItem("ongevallen") || "null"
+                )
+            }
+        };
+
+        const bestand = new Blob(
+            [JSON.stringify(backup, null, 2)],
+            { type: "application/json" }
+        );
+
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(bestand);
+
+        link.href = url;
+        link.download =
+            "Saigen_Backup_" +
+            new Date().toISOString().slice(0, 10) +
+            ".json";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(function() {
+            URL.revokeObjectURL(url);
+        }, 60000);
+
+    } catch (fout) {
+        alert("Back-up mislukt: " + fout.message);
+    }
+}
+    
+function controleerHerstelBestand(bestand) {
+
+    if (!bestand) {
+        return;
+    }
+
+    const lezer = new FileReader();
+
+    lezer.onload = function() {
+
+        try {
+
+            const backup = JSON.parse(lezer.result);
+
+            const namen = [
+                "deelnemers",
+                "lopers",
+                "historiek",
+                "ongevallen"
+            ];
+
+            if (
+                backup.versie !== 1 ||
+                !backup.gegevens ||
+                !namen.every(naam =>
+                    Array.isArray(backup.gegevens[naam])
+                )
+            ) {
+                alert("Ongeldig of onvolledig back-upbestand.");
+                return;
+            }
+
+          alert(
+    "✅ Back-upbestand gecontroleerd!\n" +
+    "Alle vier opslagonderdelen zijn aanwezig."
+);
+
+if (confirm(
+    "Wil je doorgaan naar het herstellen?\n\n" +
+    "LET OP: bestaande gegevens kunnen worden vervangen!"
+)) {
+    herstelVolledigeBackup(backup);
+}  
+
+        } catch (fout) {
+
+            alert("Het back-upbestand kan niet worden gelezen.");
+
+        }
+
+    };
+
+    lezer.onerror = function() {
+        alert("Fout bij het lezen van het bestand.");
+    };
+
+    lezer.readAsText(bestand);
+
+}
+    
+function herstelVolledigeBackup(backup) {
+
+    const namen = [
+        "deelnemers",
+        "lopers",
+        "historiek",
+        "ongevallen"
+    ];
+
+    if (
+        !backup ||
+        backup.versie !== 1 ||
+        !backup.gegevens ||
+        !namen.every(naam =>
+            Array.isArray(backup.gegevens[naam])
+        )
+    ) {
+        alert("Ongeldig back-upbestand.");
+        return;
+    }
+
+    if (!confirm(
+        "LET OP!\n\n" +
+        "Alle huidige gegevens worden vervangen.\n\n" +
+        "Wil je de back-up echt herstellen?"
+    )) {
+        return;
+    }
+
+    const oudeGegevens = {};
+
+    try {
+
+        namen.forEach(naam => {
+            oudeGegevens[naam] =
+                localStorage.getItem(naam);
+        });
+
+        namen.forEach(naam => {
+            localStorage.setItem(
+                naam,
+                JSON.stringify(backup.gegevens[naam])
+            );
+        });
+
+    } catch (fout) {
+
+        try {
+            namen.forEach(naam => {
+                if (oudeGegevens[naam] === null) {
+                    localStorage.removeItem(naam);
+                } else {
+                    localStorage.setItem(
+                        naam,
+                        oudeGegevens[naam]
+                    );
+                }
+            });
+        } catch (herstelfout) {
+            alert("Controleer je gegevens en gebruik je veiligheidskopie.");
+            return;
+        }
+
+        alert("Herstellen mislukt. De oude opslag is teruggezet.");
+        return;
+    }
+
+    alert("Back-up hersteld! De app wordt opnieuw geladen.");
+
+    location.reload();
+}
+    
+function opslaan() {
+    localStorage.setItem(
+        "deelnemers",
+        JSON.stringify(deelnemers)
+    );
+}
+
+function voegLoperToe(){
+
+let naam =
+document.getElementById("loperSelect").value;
+
+let bestaat =
+deelnemers.find(d => d.naam === naam);
+
+if(bestaat){
+alert("Deze loper is al aanwezig");
+return;
+}
+
+deelnemers.push({
+naam: naam,
+rondjes: 0,
+gewandeld: 0,
+pauzes: 0
+});
+
+toonLijst();
+opslaan();
+}
+
+function plus(index){
+
+deelnemers[index].rondjes++;
+
+toonLijst();
+opslaan();
+    
+}
+    
+function gewandeld(index){
+    deelnemers[index].gewandeld =
+        (deelnemers[index].gewandeld || 0) + 1;
+
+    toonLijst();
+    opslaan();
+}
+
+function pauze(index){
+    deelnemers[index].pauzes =
+        (deelnemers[index].pauzes || 0) + 1;
+
+    toonLijst();
+    opslaan();
+}
+
+function min(index){
+
+if(deelnemers[index].rondjes>0){
+
+deelnemers[index].rondjes--;
+
+toonLijst();
+opslaan();
+    
+}
+
+}
+    
+function verwijderLoper(index){
+
+    if(confirm(
+        deelnemers[index].naam + " verwijderen?"
+    )){
+
+        deelnemers.splice(index, 1);
+
+        toonLijst();
+        opslaan();
+
+    }
+
+}
+    
+function toonLijst(){
+
+let html="";
+
+deelnemers.forEach((d,i)=>{
+
+html += `
+<div class="loper">
+
+<b>${d.naam}</b><br>
+
+Rondjes: ${d.rondjes}<br>
+🚶 Gewandeld: ${d.gewandeld || 0}<br>
+☕ Pauzes: ${d.pauzes || 0}<br>
+
+Afstand: ${(d.rondjes * 0.62).toFixed(2)} km
+
+<br><br>
+
+<button class="min"
+onclick="min(${i})">-</button>
+
+<button
+onclick="plus(${i})">+</button>
+
+<button
+onclick="gewandeld(${i})">
+🚶 ${d.gewandeld || 0}
+</button>
+
+<button
+onclick="pauze(${i})">
+☕ ${d.pauzes || 0}
+</button>
+
+<button class="min"
+onclick="verwijderLoper(${i})">
+❌
+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("lijst").innerHTML=html;
+
+toonKlassement();
+
+}
+    
+function toonKlassement() {
+
+    let gesorteerd = [...deelnemers];
+
+    gesorteerd.sort((a,b) => b.rondjes - a.rondjes);
+
+    let html = "";
+
+    gesorteerd.forEach((d,i) => {
+
+ let plaats = (i + 1);
+
+if(plaats === 1) plaats = "🥇";
+else if(plaats === 2) plaats = "🥈";
+else if(plaats === 3) plaats = "🥉";
+
+let kleur = "loper";
+
+if(i === 0) kleur += " goud";
+else if(i === 1) kleur += " zilver";
+else if(i === 2) kleur += " brons";
+
+html += `
+<div class="${kleur}">
+ ${plaats} <b>${d.naam}</b>
+- ${d.rondjes} rondjes
+(${(d.rondjes * 0.62).toFixed(2)} km)  
+</div>
+`;
+
+    });
+
+    document.getElementById("klassement").innerHTML = html;
+
+}    
+function toonAlgemeenKlassement() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes;
+
+        });
+
+    });
+
+    let lijst =
+    Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1]} rondjes (${(item[1] * 0.62).toFixed(2)} km)
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "algemeenKlassement"
+    ).innerHTML = html;
+
+}
+    
+function toonDeelnames() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam]++;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1]} ${item[1] === 1 ? "deelname" : "deelnames"}
+        </div>
+        `;
+
+    });
+
+    document.getElementById("deelnames").innerHTML = html;
+
+}
+    
+function toonRecords() {
+      
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let records = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(
+                !records[d.naam] ||
+                d.rondjes > records[d.naam]
+            ){
+                records[d.naam] = d.rondjes;
+            }
+
+        });
+
+    });
+
+    let lijst =
+    Object.entries(records);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+           ⭐ ${item[1]} rondjes (${(item[1] * 0.62).toFixed(2)} km) 
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "records"
+    ).innerHTML = html;
+
+}
+    
+function toonKilometers() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1].toFixed(2)} km
+        </div>
+        `;
+
+    });
+
+    document.getElementById("kilometers").innerHTML = html;
+
+}
+    
+function toonKmClubs() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let html = "";
+
+    Object.keys(totaal).forEach(naam => {
+
+        let km = totaal[naam];
+
+        let badges = [];
+
+        if(km >= 100) badges.push("🥉 100 km Club");
+        if(km >= 250) badges.push("🥈 250 km Club");
+        if(km >= 500) badges.push("🥇 500 km Club");
+        if(km >= 1000) badges.push("👑 1000 km Club");
+
+        if(badges.length > 0) {
+
+            html += `
+            <div class="loper">
+                <b>${naam}</b><br>
+                ${badges.join("<br>")}
+            </div>
+            `;
+
+        }
+
+    });
+
+if(html === "") {
+    html = "Nog geen lopers met 100 km of meer.";
+}
+
+document.getElementById("kmclubs").innerHTML = html;
+    
+}
+    
+function toonNaar100Km() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.slice(0,5).forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1].toFixed(2)} km 
+            (${Math.max(0, (100 - item[1])).toFixed(2)} km te gaan)
+        </div>
+        `;
+    });
+
+document.getElementById("naar100km").innerHTML = html;    
+
+}
+    
+function toonGrafiek() {
+      if (typeof Chart === "undefined") return;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let namen = Object.keys(totaal);
+    let kilometers = Object.values(totaal);
+
+    const ctx =
+    document.getElementById("kmGrafiek");
+
+    if(window.kmChart){
+        window.kmChart.destroy();
+    }
+
+    window.kmChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: namen,
+            datasets: [{
+                label: 'Totaal km',
+                data: kilometers,
+                backgroundColor: '#0078D4'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+    
+function toonDeelnemersGrafiek() {
+      if (typeof Chart === "undefined") return;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let deelnemers = [];
+
+    historiek.forEach(training => {
+
+        datums.push(training.datum);
+        deelnemers.push(training.deelnemers.length);
+
+    });
+
+    const ctx =
+    document.getElementById("deelnemersGrafiek");
+
+    if(window.deelnemersChart){
+        window.deelnemersChart.destroy();
+    }
+
+    window.deelnemersChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: 'Aantal deelnemers',
+                data: deelnemers,
+                borderColor: '#28a745',
+                backgroundColor: '#28a745',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+}
+    
+function toonTrainingKmGrafiek() {
+      if (typeof Chart === "undefined") return;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let kilometers = [];
+
+    historiek.forEach(training => {
+
+        let totaalKm = 0;
+
+        training.deelnemers.forEach(d => {
+
+            totaalKm += d.rondjes * 0.62;
+
+        });
+
+        datums.push(training.datum);
+        kilometers.push(totaalKm);
+
+    });
+
+    const ctx =
+    document.getElementById("trainingKmGrafiek");
+
+    if(window.trainingKmChart){
+        window.trainingKmChart.destroy();
+    }
+
+    window.trainingKmChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: 'Kilometers per training',
+                data: kilometers,
+                backgroundColor: '#ff9800'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+}
+    
+function toonTop5Lopers() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.slice(0,5).forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+        else if(plaats === 4) plaats = "4️⃣";
+        else if(plaats === 5) plaats = "5️⃣";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1].toFixed(2)} km
+        </div>
+        `;
+
+    });
+
+    document.getElementById("top5lopers").innerHTML = html;
+
+}
+    
+function toonLoperVanDeMaand() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        let datum = new Date(training.datum);
+
+        if (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        ) {
+
+            training.deelnemers.forEach(d => {
+
+                if (!totaal[d.naam]) {
+                    totaal[d.naam] = 0;
+                }
+
+                totaal[d.naam] += d.rondjes * 0.62;
+
+            });
+
+        }
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a, b) => b[1] - a[1]);
+
+    let html = "";
+
+    if (lijst.length > 0) {
+  
+        lijst.slice(0, 10).forEach((loper, index) => {
+
+            let medaille = "";
+
+            if (index === 0) medaille = "🥇";
+            else if (index === 1) medaille = "🥈";
+            else if (index === 2) medaille = "🥉";
+            else medaille = (index + 1) + ".";
+
+            html += `
+                ${medaille} ${loper[0]}
+                - ${loper[1].toFixed(2)} km<br>
+            `;
+        });
+
+    } else {
+
+        html = "Nog geen gegevens voor deze maand.";
+
+    }
+
+    document.getElementById(
+        "loperVanDeMaand"
+    ).innerHTML = html;
+}
+    
+function toonAanwezighedenMaand() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        let datum = new Date(training.datum);
+
+        if (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        ) {
+
+            training.deelnemers.forEach(d => {
+
+                if (!totaal[d.naam]) {
+                    totaal[d.naam] = 0;
+                }
+
+                totaal[d.naam]++;
+
+            });
+
+        }
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a, b) => b[1] - a[1]);
+
+    let html = "";
+
+    if (lijst.length > 0) {
+
+        lijst.slice(0, 10).forEach((loper, index) => {
+
+            let medaille = "";
+
+            if (index === 0) medaille = "🥇";
+            else if (index === 1) medaille = "🥈";
+            else if (index === 2) medaille = "🥉";
+            else medaille = (index + 1) + ".";
+
+            html += `
+                ${medaille} ${loper[0]}
+                - ${loper[1]} trainingen<br>
+            `;
+        });
+
+    } else {
+
+        html = "Nog geen gegevens voor deze maand.";
+
+    }
+
+    document.getElementById(
+        "aanwezighedenMaand"
+    ).innerHTML = html;
+}
+    
+function toonAanwezigheidsReeks() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam]++;
+
+        });
+
+    });
+
+    let lijst = Object.entries(totaal);
+
+    lijst.sort((a,b) => b[1] - a[1]);
+
+    let html = "";
+
+    lijst.slice(0,5).forEach((item,i) => {
+
+        let plaats = i + 1;
+
+        if(plaats === 1) plaats = "🥇";
+        else if(plaats === 2) plaats = "🥈";
+        else if(plaats === 3) plaats = "🥉";
+        else if(plaats === 4) plaats = "4️⃣";
+        else if(plaats === 5) plaats = "5️⃣";
+
+        html += `
+        <div class="loper">
+            ${plaats} <b>${item[0]}</b>
+            - ${item[1]} trainingen
+        </div>
+        `;
+
+    });
+
+    document.getElementById(
+        "aanwezigheidsReeks"
+    ).innerHTML = html;
+
+}
+    
+function toonMijlpalen() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaal = {};
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!totaal[d.naam]) {
+                totaal[d.naam] = 0;
+            }
+
+            totaal[d.naam] += d.rondjes * 0.62;
+
+        });
+
+    });
+
+    let html = "";
+
+    Object.entries(totaal).forEach(item => {
+
+        let naam = item[0];
+        let km = item[1];
+
+        let mijlpaal = "";
+
+        if(km >= 1000)
+            mijlpaal = "👑 1000 km Club";
+        else if(km >= 500)
+            mijlpaal = "🥇 500 km Club";
+        else if(km >= 250)
+            mijlpaal = "🥈 250 km Club";
+        else if(km >= 100)
+            mijlpaal = "🥉 100 km Club";
+
+        if(mijlpaal !== "") {
+
+            html += `
+            <div class="loper">
+                <b>${naam}</b><br>
+                ${mijlpaal}
+            </div>
+            `;
+
+        }
+
+    });
+
+    if(html === "") {
+        html = "Nog geen behaalde mijlpalen.";
+    }
+
+    document.getElementById("mijlpalen").innerHTML = html;
+
+}
+    
+function vulLopersProfiel() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let lopers = [];
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(!lopers.includes(d.naam)) {
+                lopers.push(d.naam);
+            }
+
+        });
+
+    });
+
+    lopers.sort();
+
+    let html = "";
+
+    lopers.forEach(naam => {
+
+        html += `
+        <option value="${naam}">
+            ${naam}
+        </option>
+        `;
+
+    });
+
+    document.getElementById("profielLoper").innerHTML = html;
+    
+    toonLopersProfiel();
+}
+    
+function toonLopersProfiel() {
+
+    let naam =
+    document.getElementById("profielLoper").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let totaalRondjes = 0;
+    let deelnames = 0;
+    let record = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(d.naam === naam) {
+
+                deelnames++;
+
+                totaalRondjes += d.rondjes;
+
+                if(d.rondjes > record) {
+                    record = d.rondjes;
+                }
+
+            }
+
+        });
+
+    });
+
+    let kilometers =
+    (totaalRondjes * 0.62).toFixed(2);
+ let kmWaarde = totaalRondjes * 0.62;
+
+let doel = 100;
+
+if(kmWaarde >= 100) doel = 250;
+if(kmWaarde >= 250) doel = 500;
+if(kmWaarde >= 500) doel = 1000;
+
+let percentage =
+Math.min(100,
+    ((kmWaarde / doel) * 100).toFixed(0)
+);
+
+let resterend =
+Math.max(0,
+    (doel - kmWaarde).toFixed(2)
+);   
+    
+let gemiddeld = 0;
+
+if(deelnames > 0) {
+    gemiddeld =
+    (totaalRondjes / deelnames).toFixed(1);
+}
+
+let klassement = {};
+
+historiek.forEach(training => {
+
+    training.deelnemers.forEach(d => {
+
+        if(!klassement[d.naam]) {
+            klassement[d.naam] = 0;
+        }
+
+        klassement[d.naam] += d.rondjes;
+
+    });
+
+});
+
+let ranglijst = Object.entries(klassement);
+
+ranglijst.sort((a,b) => b[1] - a[1]);
+
+let positie = "-";
+
+ranglijst.forEach((item,index) => {
+
+    if(item[0] === naam) {
+        positie = index + 1;
+    }
+
+});
+    
+document.getElementById("lopersProfiel").innerHTML = `
+    <b>${naam}</b><br><br>
+    📏 Totaal kilometers: ${kilometers} km<br>
+    🏃 Totaal rondjes: ${totaalRondjes}<br>
+    👥 Deelnames: ${deelnames}<br>
+    📊 Gemiddeld: ${gemiddeld} rondjes per training<br>
+    ⭐ Persoonlijk record: ${record} rondjes<br>
+    🏆 Positie algemeen klassement: ${positie}<br><br>
+
+🎯 Doel: ${doel} km<br>
+📈 Voortgang: ${percentage}%<br>
+
+<div style="
+background:#ddd;
+height:20px;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+">
+
+<div style="
+width:${percentage}%;
+height:20px;
+background:#28a745;
+">
+</div>
+
+</div>
+
+Nog ${resterend} km te gaan
+    
+`;
+    
+ toonProfielGrafiek(); 
+    
+}
+    
+function toonProfielGrafiek() {
+      if (typeof Chart === "undefined") return;
+
+    let naam =
+    document.getElementById("profielLoper").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let datums = [];
+    let rondjes = [];
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(d => {
+
+            if(d.naam === naam) {
+
+                datums.push(training.datum);
+                rondjes.push(d.rondjes);
+
+            }
+
+        });
+
+    });
+
+    const ctx =
+    document.getElementById("profielGrafiek");
+
+    if(window.profielChart){
+        window.profielChart.destroy();
+    }
+
+    window.profielChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: datums,
+            datasets: [{
+                label: naam,
+                data: rondjes,
+                borderColor: '#ff5722',
+                backgroundColor: '#ff5722',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+}
+    
+let html5QrCode;
+
+function startScanner() {
+
+    document.getElementById("scannerPagina").style.display = "block";
+
+   if (typeof Html5Qrcode === "undefined") { alert("QR-scannerbibliotheek niet geladen."); return; }
+     html5QrCode = new Html5Qrcode("reader");
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        {
+            fps: 10,
+            qrbox: 250
+        },
+  function(decodedText) {
+
+    document.getElementById("scanResultaat").innerHTML =
+        "Gescand: " + decodedText;
+
+    document.getElementById("loperSelect").value = decodedText;
+
+    alert(decodedText);
+      
+    voegLoperToe();
+
+    html5QrCode.stop();
+
+}    
+    ).catch(err => {
+        alert("Scanner fout: " + err);
+    });
+
+}
+    
+function nieuweTraining() {
+
+    if (confirm("Alle aanwezigheden en rondjes wissen?")) {
+
+        deelnemers = [];
+
+        localStorage.removeItem("deelnemers");
+
+        toonLijst();
+
+        alert("Nieuwe training gestart");
+
+    }
+
+}
+ function wisHistoriek(){
+
+    if(confirm(
+        "Alle opgeslagen trainingen verwijderen?"
+    )){
+
+        localStorage.removeItem("historiek");
+
+        toonHistoriek();
+        toonStatistieken();
+
+        alert("Historiek gewist");
+
+    }
+
+}
+    
+function exporteerCSV() {
+
+    let csv = "Datum;Naam;Rondjes;Afstand(m);Afstand(km);Gewandeld;Pauzes\n";
+
+    let datum =
+    document.getElementById("datum").value;
+
+    deelnemers.forEach(d => {
+
+        csv += datum + ";" +
+        d.naam + ";" +
+        d.rondjes + ";" +
+        (d.rondjes * 620) + ";" +
+        ((d.rondjes * 620) / 1000).toFixed(2).replace(".", ",") + ";" +
+        (d.gewandeld || 0) + ";" +
+        (d.pauzes || 0) +
+        "\n";
+
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download =
+    "looptraining-" + datum + ".csv";
+
+    link.click();
+
+}
+    
+function toonHistoriek() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+    
+    let html = "";
+
+    historiek.forEach(training => {
+
+        html += `
+        <div class="loper">
+            <b>${training.datum}</b><br>
+        `;
+
+        training.deelnemers.forEach(d => {
+
+            html += `
+          ${d.naam} - ${d.rondjes} rondjes
+        | 🚶 ${d.gewandeld || 0}
+        | ☕ ${d.pauzes || 0}<br> 
+            `;
+
+        });
+
+        html += "</div><br>";
+
+    });
+
+    document.getElementById("historiek").innerHTML =
+    html;
+
+}
+    
+function toonOngevallen() {
+
+    let html = "";
+
+    ongevallen.forEach(o => {
+
+   html += `
+<div class="loper">
+    <b>${o.datum}</b><br>
+   👤 ${o.naam}<br>
+   🚑 ${o.type}<br>
+   🕒 Uur ongeval: ${o.uurOngeval || "-"}<br>
+   👤 Naam melder: ${o.naamMelder || "-"}<br>
+   🕒 Uur melding: ${o.uurMelding || "-"}<br>
+   👥 Getuigen: ${
+    Array.isArray(o.getuigen) && o.getuigen.length
+    ? o.getuigen.join(", ")
+    : "-"
+}<br>
+   📍 Locatie: ${o.locatie}<br>
+   📝 ${o.beschrijving}<br><br>  
+
+
+    <button class="min"
+    onclick="verwijderOngeval(${ongevallen.indexOf(o)})">
+    ❌ Verwijderen
+    </button>
+</div>
+`;   
+    });
+
+    if(html === ""){
+        html = "Nog geen ongevallen geregistreerd.";
+    }
+
+    document.getElementById(
+        "ongevallen"
+    ).innerHTML = html;
+}
+    
+function registreerOngeval() {
+
+    let naam =
+    document.getElementById("ongevalLoper").value;
+
+    let type =
+    document.getElementById("ongevalType").value;
+
+    let beschrijving =
+    document.getElementById("ongevalBeschrijving").value;
+
+    let uurOngeval =
+    document.getElementById("ongevalUur").value;
+    
+    let naamMelder =
+    document.getElementById("ongevalMelder").value;
+    
+    let uurMelding =
+    document.getElementById("ongevalUurMelding").value;
+    
+    let getuigen = [];
+
+if (document.getElementById("geenGetuigen").checked) {
+    getuigen = ["Geen"];
+} else {
+    getuigen = Array.from(
+        document.querySelectorAll(".getuigeCheckbox:checked")
+    ).map(vakje => vakje.value);
+}
+    
+    let locatie =
+    document.getElementById("ongevalLocatie").value;
+    
+    if(naam === "" || type === ""){
+
+        alert("Vul loper en type ongeval in");
+
+        return;
+
+    }
+
+ ongevallen.push({
+    datum: document.getElementById("datum").value,
+    naam: naam,
+    type: type,
+    beschrijving: beschrijving,
+    uurOngeval: uurOngeval,
+    naamMelder: naamMelder,
+    uurMelding: uurMelding,
+    getuigen: getuigen,
+    locatie: locatie
+});
+
+    localStorage.setItem(
+        "ongevallen",
+        JSON.stringify(ongevallen)
+    );
+
+    toonOngevallen();
+    toonOngevallenStatistieken();
+    toonOngevallenGrafiek();
+    
+    document.getElementById("ongevalType").value = "";
+    document.getElementById("ongevalBeschrijving").value = "";
+
+    alert("Ongeval geregistreerd");
+
+}
+ function verwijderOngeval(index){
+
+    if(confirm("Dit ongeval verwijderen?")){
+
+        ongevallen.splice(index, 1);
+
+        localStorage.setItem(
+            "ongevallen",
+            JSON.stringify(ongevallen)
+        );
+
+        toonOngevallen();
+        toonOngevallenStatistieken();
+        toonOngevallenGrafiek();
+    }
+
+}
+
+ function toonOngevallenStatistieken() {
+
+    let totaal = ongevallen.length;
+
+    let locaties = {};
+    let types = {};
+
+    ongevallen.forEach(o => {
+
+        if (o.locatie) {
+            if (!locaties[o.locatie]) {
+                locaties[o.locatie] = 0;
+            }
+
+            locaties[o.locatie]++;
+        }
+
+        if (o.type) {
+            if (!types[o.type]) {
+                types[o.type] = 0;
+            }
+
+            types[o.type]++;
+        }
+
+    });
+
+    let meestVoorkomendeLocatie = "-";
+    let hoogsteAantal = 0;
+
+    for (let locatie in locaties) {
+        if (locaties[locatie] > hoogsteAantal) {
+            hoogsteAantal = locaties[locatie];
+            meestVoorkomendeLocatie = locatie;
+        }
+    }
+
+    let meestVoorkomendType = "-";
+    let hoogsteTypeAantal = 0;
+
+    for (let type in types) {
+        if (types[type] > hoogsteTypeAantal) {
+            hoogsteTypeAantal = types[type];
+            meestVoorkomendType = type;
+        }
+    }
+
+    document.getElementById(
+        "ongevallenStatistieken"
+    ).innerHTML = `
+        🚑 Totaal ongevallen: ${totaal}<br>
+        📍 Meest voorkomende locatie: ${meestVoorkomendeLocatie}<br>
+        🚑 Meest voorkomend ongevalstype: ${meestVoorkomendType}
+    `;
+
+}   
+    
+function toonOngevallenGrafiek() {
+      if (typeof Chart === "undefined") return;
+
+    let maanden = {};
+    
+    ongevallen.forEach(o => {
+
+        let datum = new Date(o.datum);
+
+        let maand =
+        datum.toLocaleString("nl-BE", {
+            month: "short"
+        });
+
+        if(!maanden[maand]){
+            maanden[maand] = 0;
+        }
+
+        maanden[maand]++;
+
+    });
+
+    let labels =
+    Object.keys(maanden);
+
+    let aantallen =
+    Object.values(maanden);
+    
+    const ctx =
+document.getElementById("ongevallenGrafiek");
+
+if(window.ongevallenChart){
+    window.ongevallenChart.destroy();
+}
+
+window.ongevallenChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Ongevallen',
+            data: aantallen,
+            backgroundColor: '#d9534f'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+    
+}
+    
+function toonTrainingsKalender() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let huidigeMaand = new Date().getMonth();
+    let huidigJaar = new Date().getFullYear();
+
+    let trainingenMaand = historiek.filter(training => {
+
+        let datum = new Date(training.datum);
+
+        return (
+            datum.getMonth() === huidigeMaand &&
+            datum.getFullYear() === huidigJaar
+        );
+
+    });
+
+    trainingenMaand.sort((a, b) =>
+        a.datum.localeCompare(b.datum)
+    );
+
+    let html = "";
+
+    let totaalDeelnemers = 0;
+    let besteOpkomst = 0;
+
+    trainingenMaand.forEach(training => {
+
+        let datum =
+        training.datum.split("-").reverse().join("/");
+
+        let aantalDeelnemers =
+        training.deelnemers.length;
+
+        totaalDeelnemers += aantalDeelnemers;
+
+        if(aantalDeelnemers > besteOpkomst){
+            besteOpkomst = aantalDeelnemers;
+        }
+
+        html +=
+        `✅ ${datum} (${aantalDeelnemers} deelnemers)<br>`;
+
+    });
+
+    if(html === ""){
+        html =
+        "Nog geen trainingen deze maand.";
+    }
+
+    let gemiddelde = 0;
+
+    if(trainingenMaand.length > 0){
+        gemiddelde =
+        (totaalDeelnemers / trainingenMaand.length).toFixed(1);
+    }
+
+    html += `
+    <br><br>
+    📊 Totaal: ${trainingenMaand.length} trainingen<br>
+    👥 Gemiddeld: ${gemiddelde} deelnemers<br>
+    🏆 Beste opkomst: ${besteOpkomst} deelnemers
+    `;
+
+    document.getElementById(
+        "trainingsKalender"
+    ).innerHTML = html;
+}
+    
+function toonStatistieken() {
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+  let totaalTrainingen = historiek.length;
+let totaalDeelnames = 0;
+let totaalRondjes = 0;
+let totaalGewandeld = 0;
+let totaalPauzes = 0;
+let gemiddeldRondjes = 0;
+let gemiddeldeAfstand = 0;
+let besteTraining = 0;  
+ historiek.forEach(training => {
+
+    totaalDeelnames += training.deelnemers.length;
+
+    let trainingRondjes = 0;
+
+    training.deelnemers.forEach(d => {
+
+        totaalRondjes += d.rondjes;
+        totaalGewandeld += (d.gewandeld || 0);
+        totaalPauzes += (d.pauzes || 0);
+        trainingRondjes += d.rondjes;
+
+    });
+
+    if(trainingRondjes > besteTraining){
+
+        besteTraining = trainingRondjes;
+
+    }
+
+});
+    
+if(totaalTrainingen > 0){
+
+    gemiddeldRondjes =
+    (totaalRondjes / totaalTrainingen).toFixed(1);
+
+    gemiddeldeAfstand =
+    ((totaalRondjes * 0.62) / totaalTrainingen).toFixed(2);
+
+}
+    
+    document.getElementById("statistieken").innerHTML = `
+        📅 Trainingen: ${totaalTrainingen}<br>
+        👥 Deelnames: ${totaalDeelnames}<br>
+        🏃 Rondjes totaal: ${totaalRondjes}<br>
+        🚶 Gewandelde rondjes totaal: ${totaalGewandeld}<br>
+        ☕ Totaal pauzes: ${totaalPauzes}<br>
+        📊 Gemiddeld rondjes per training: ${gemiddeldRondjes}<br>
+        📏 Afstand totaal: ${(totaalRondjes * 0.62).toFixed(2)} km<br>
+        📏 Gemiddelde afstand per training:${gemiddeldeAfstand} km<br>
+        🥇 Beste training ooit: ${besteTraining} rondjes (${(besteTraining * 0.62).toFixed(2)} km)<br>
+    `;
+
+}
+
+function maakOngevalPDF() {
+
+    if(ongevallen.length === 0){
+
+        alert("Geen ongevallen beschikbaar");
+
+        return;
+
+    }
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+    
+let o = ongevallen[ongevallen.length - 1];
+    
+   let datumBelgisch =
+o.datum.split("-").reverse().join("/");
+    
+    doc.text("SAIGEN VZW", 20, 20);
+    doc.text("ONGEVALLENRAPPORT", 20, 30);
+
+    doc.text("Datum: " + datumBelgisch, 20, 50);
+    doc.text("Loper: " + o.naam, 20, 60);
+    doc.text("Type: " + o.type, 20, 70);
+    doc.text("Uur ongeval: " + (o.uurOngeval || "-"), 20, 80);
+    doc.text("Naam melder: " + (o.naamMelder || "-"), 20, 90);
+    doc.text("Uur melding: " + (o.uurMelding || "-"), 20, 100);
+    let getuigenTekst =
+    Array.isArray(o.getuigen) && o.getuigen.length
+    ? o.getuigen.join(", ")
+    : "-";
+
+let getuigenRegels = doc.splitTextToSize(
+    "Getuigen: " + getuigenTekst,
+    170
+);
+
+    doc.text(getuigenRegels, 20, 110);
+    doc.text(
+    "Locatie: " + (o.locatie || "-"),
+    20,
+    110 + getuigenRegels.length * 6 + 5
+);
+    
+doc.text(
+    "Verantwoordelijke: Saigen vzw",
+    20,
+    110 + getuigenRegels.length * 6 + 25
+);
+    
+let beschrijving =
+doc.splitTextToSize(
+    "Beschrijving: " + o.beschrijving,
+    170
+);
+    
+doc.text(
+    beschrijving,
+    20,
+    110 + getuigenRegels.length * 6 + 40
+);
+    
+
+let handtekeningY = Math.max(
+    180,
+    145 + getuigenRegels.length * 6
+        + beschrijving.length * 6
+);
+
+if (handtekeningY > 270) {
+    doc.addPage();
+    handtekeningY = 30;
+}
+
+doc.text(
+    "Handtekening verantwoordelijke:",
+    20,
+    handtekeningY
+);
+
+doc.line(
+    20,
+    handtekeningY + 10,
+    100,
+    handtekeningY + 10
+);
+    
+doc.save("ongevallenrapport.pdf");
+    
+}
+    
+function toonQRCodes() {
+     if (typeof QRCode === "undefined") { alert("QR-codebibliotheek niet geladen. Controleer de internetverbinding."); return; }
+
+   let html = '<div id="printGrid">'; 
+
+    lopers.forEach(loper => {
+
+     html += `
+<div style="padding:15px; text-align:center;">
+${loper}
+<div id="qr_${loper.replace(/ /g,'_')}"></div>
+</div>
+`;   
+
+    });
+
+document.getElementById("qrCodesLijst").innerHTML = html + "</div>";
+
+lopers.forEach(loper => {
+
+new QRCode(
+    document.getElementById(
+        "qr_" + loper.replace(/ /g,'_')
+    ),
+    {
+        text: loper,
+        width: 120,
+        height: 120
+    }
+);
+});
+
+}
+
+function voegNieuweLoperToe() {
+
+    let naam =
+    document.getElementById("nieuweLoper").value;
+
+    if(naam === ""){
+
+        alert("Geef een naam in");
+
+        return;
+
+    }
+
+    lopers.push(naam);
+
+    localStorage.setItem(
+        "lopers",
+        JSON.stringify(lopers)
+    );
+
+    toonQRCodes();
+
+    vulVerwijderLopers();
+    
+    vulLoperSelecties();
+    
+document.getElementById("nieuweLoper").value = "";
+
+alert("Loper toegevoegd");
+
+}
+        
+function vulVerwijderLopers() {
+
+    let html = "";
+
+    lopers.forEach(loper => {
+
+        html += `
+        <option value="${loper}">
+            ${loper}
+        </option>
+        `;
+
+    });
+
+    document.getElementById(
+        "verwijderLoperSelect"
+    ).innerHTML = html;
+
+}
+
+function verwijderLoperBeheer() {
+
+    let naam =
+    document.getElementById(
+        "verwijderLoperSelect"
+    ).value;
+
+    if(!confirm(
+        naam + " verwijderen?"
+    )){
+        return;
+    }
+
+    lopers = lopers.filter(
+        loper => loper !== naam
+    );
+
+    localStorage.setItem(
+        "lopers",
+        JSON.stringify(lopers)
+    );
+
+    vulVerwijderLopers();
+    toonQRCodes();
+
+    alert("Loper verwijderd");
+
+}
+    
+function wijzigLoperNaam() {
+
+    let oudeNaam =
+        document.getElementById(
+            "wijzigLoperSelect"
+        ).value;
+
+    let nieuweNaam =
+        document.getElementById(
+            "nieuweNaamLoper"
+        ).value.trim();
+
+    if (!nieuweNaam) {
+        alert("Geef een nieuwe naam in");
+        return;
+    }
+
+    let index =
+        lopers.indexOf(oudeNaam);
+
+    if (index === -1) {
+        return;
+    }
+
+    lopers[index] = nieuweNaam;
+
+    localStorage.setItem(
+        "lopers",
+        JSON.stringify(lopers)
+    );
+
+    vulLoperSelecties();
+
+    alert("Naam gewijzigd");
+
+}
+    
+function vulLoperSelecties() {
+
+    let html = "";
+
+    lopers.forEach(loper => {
+
+        html += `
+        <option>${loper}</option>
+        `;
+
+    });
+
+    document.getElementById(
+        "loperSelect"
+    ).innerHTML = html;
+
+    document.getElementById(
+        "ongevalLoper"
+    ).innerHTML =
+    '<option value="">Kies een loper</option>' +
+    html;
+
+    document.getElementById(
+        "wijzigLoperSelect"
+    ).innerHTML = html;
+    
+  if (document.getElementById("rapportLoper")) {
+      
+    document.getElementById(
+        "rapportLoper"
+    ).innerHTML = html;
+      
+}
+    
+}
+    
+let getuigenVak =
+    document.getElementById("ongevalGetuigen");
+
+getuigenVak.innerHTML = "";
+
+lopers.forEach(loper => {
+
+    let label = document.createElement("label");
+    label.style.display = "block";
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = loper;
+    checkbox.className = "getuigeCheckbox";
+    checkbox.style.width = "auto";
+
+    label.appendChild(checkbox);
+    label.appendChild(
+        document.createTextNode(" " + loper)
+    );
+
+    getuigenVak.appendChild(label);
+
+});
+    
+document.getElementById("datum").valueAsDate = new Date();
+
+toonLijst();
+toonHistoriek();
+
+vulVerwijderLopers();
+    
+vulLoperSelecties();
+    
+toonOngevallen();
+toonOngevallenStatistieken();
+toonOngevallenGrafiek();
+
+toonTrainingsKalender();    
+toonStatistieken();
+toonAlgemeenKlassement();
+toonDeelnames();
+toonRecords();    
+toonKilometers(); 
+toonKmClubs(); 
+toonNaar100Km();
+toonGrafiek();
+toonDeelnemersGrafiek();
+toonTrainingKmGrafiek();
+toonTop5Lopers();
+toonLoperVanDeMaand();
+toonAanwezighedenMaand();   
+toonAanwezigheidsReeks();
+toonMijlpalen();
+vulLopersProfiel();
+ setTimeout(() => {
+    vulLoperSelecties();
+}, 500);
+    
+function toonMaandRapport() {
+
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let maand =
+        document.getElementById(
+            "rapportMaand"
+        ).value;
+
+    let jaar =
+        document.getElementById(
+            "rapportJaar"
+        ).value;
+
+    let historiek =
+        JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let trainingen = 0;
+    let rondjes = 0;
+    let gewandeld = 0;
+    let pauzes = 0;
+    let kilometers = 0;
+    let aantalOngevallen = 0;
+    let details = "";
+    
+    let ongevallen =
+    JSON.parse(
+        localStorage.getItem("ongevallen")
+    ) || [];
+    
+    historiek.forEach(training => {
+
+  if (
+    training.datum &&
+    training.datum.startsWith(
+        jaar + "-" + maand
+    ) &&
+    training.deelnemers &&
+    training.deelnemers.some(
+        d => d.naam === loper
+    )
+) {
+
+ trainingen++;
+
+let deelnemer =
+    training.deelnemers.find(
+        d => d.naam === loper
+    );
+
+  if (deelnemer) {
+    rondjes += deelnemer.rondjes || 0;
+    gewandeld += deelnemer.gewandeld || 0;
+    pauzes += deelnemer.pauzes || 0;
+
+    kilometers +=
+        ((deelnemer.rondjes || 0) * 620) / 1000;
+      
+let ongevalInfo = "";
+
+ongevallen.forEach(ongeval => {
+
+    if (
+        ongeval.naam === loper &&
+        ongeval.datum === training.datum
+    ) {
+
+   ongevalInfo += `
+<br><b>⚠ Ongeval</b><br>
+Type: ${ongeval.type}<br>
+Uur ongeval: ${ongeval.uurOngeval || "-"}<br>
+Naam melder: ${ongeval.naamMelder || "-"}<br>
+Uur melding: ${ongeval.uurMelding || "-"}<br>
+Getuigen: ${
+    Array.isArray(ongeval.getuigen) && ongeval.getuigen.length
+    ? ongeval.getuigen.join(", ")
+    : "-"
+}<br>
+Locatie: ${ongeval.locatie}<br>
+Beschrijving: ${ongeval.beschrijving}<br>
+`;    
+
+    }
+
+});
+
+details += `
+<hr>
+<b>Training ${training.datum}</b><br>
+Rondjes: ${deelnemer.rondjes || 0}<br>
+Gewandeld: ${deelnemer.gewandeld || 0}<br>
+Pauzes: ${deelnemer.pauzes || 0}<br>
+Kilometers: ${(((deelnemer.rondjes || 0) * 620) / 1000).toFixed(2)} km<br>
+${ongevalInfo}
+`;
+} 
+
+}   
+
+    });
+    
+
+
+ongevallen.forEach(ongeval => {
+
+    if (
+        ongeval.naam === loper &&
+        ongeval.datum &&
+        ongeval.datum.startsWith(
+            jaar + "-" + maand
+        )
+    ) {
+        aantalOngevallen++;
+    }
+
+});
+    
+  document.getElementById(
+    "rapportResultaat"
+).innerHTML = `
+     <h4>${loper}</h4>
+     ${details}
+     <hr>
+     <h4>Samenvatting</h4>
+     
+    <p>Periode: ${maand}/${jaar}</p>
+    <p>Aantal trainingen: ${trainingen}</p>
+    <p>Totaal rondjes: ${rondjes}</p>
+    <p>Totaal gewandeld: ${gewandeld}</p>
+    <p>Aantal pauzes: ${pauzes}</p>
+    <p>Aantal ongevallen: ${aantalOngevallen}</p>
+    <p>Totaal kilometers: ${kilometers.toFixed(2)} km</p>
+`;
+
+}
+
+function toonJaarRapport() {
+
+    let loper = document.getElementById("rapportLoper").value;
+    let jaar = document.getElementById("rapportJaar").value;
+
+    let historiek = JSON.parse(localStorage.getItem("historiek")) || [];
+    let ongevallen = JSON.parse(localStorage.getItem("ongevallen")) || [];
+
+    let trainingen = 0;
+    let rondjes = 0;
+    let gewandeld = 0;
+    let pauzes = 0;
+    let kilometers = 0;
+    let aantalOngevallen = 0;
+    let details = "";
+    let maanden = {};
+
+    for (let m = 1; m <= 12; m++) {
+        maanden[String(m).padStart(2, "0")] = {
+        trainingen: 0,
+        rondjes: 0,
+        kilometers: 0
+    };
+}
+    historiek.forEach(training => {
+
+        if (
+            training.datum &&
+            training.datum.startsWith(jaar + "-") &&
+            training.deelnemers &&
+            training.deelnemers.some(d => d.naam === loper)
+        ) {
+
+            trainingen++;
+
+            let deelnemer = training.deelnemers.find(
+                d => d.naam === loper
+            );
+
+            if (deelnemer) {
+
+                let r = Number(deelnemer.rondjes) || 0;
+                let g = Number(deelnemer.gewandeld) || 0;
+                let p = Number(deelnemer.pauzes) || 0;
+
+                rondjes += r;
+                gewandeld += g;
+                pauzes += p;
+
+                let km = (r * 620) / 1000;
+                kilometers += km;
+let maandNummer = training.datum.substring(5, 7);
+
+if (maanden[maandNummer]) {
+    maanden[maandNummer].trainingen++;
+    maanden[maandNummer].rondjes += r;
+    maanden[maandNummer].kilometers += km;
+}
+                
+                details += `
+                    <hr>
+                    <b>Training ${training.datum}</b><br>
+                    Rondjes: ${r}<br>
+                    Gewandeld: ${g}<br>
+                    Pauzes: ${p}<br>
+                    Kilometers: ${km.toFixed(2)} km<br>
+                `;
+            }
+        }
+    });
+
+    ongevallen.forEach(ongeval => {
+
+        if (
+            ongeval.naam === loper &&
+            ongeval.datum &&
+            ongeval.datum.startsWith(jaar + "-")
+        ) {
+            aantalOngevallen++;
+        }
+
+    });
+    
+let maandNamen = [
+    "Januari", "Februari", "Maart",
+    "April", "Mei", "Juni",
+    "Juli", "Augustus", "September",
+    "Oktober", "November", "December"
+];
+
+let maandOverzicht = "<h4>📊 Overzicht per maand</h4>";
+
+for (let m = 1; m <= 12; m++) {
+
+    let nummer = String(m).padStart(2, "0");
+    let gegevens = maanden[nummer];
+
+    if (gegevens.trainingen > 0) {
+
+        maandOverzicht += `
+            <hr>
+            <b>${maandNamen[m - 1]}</b><br>
+            Trainingen: ${gegevens.trainingen}<br>
+            Rondjes: ${gegevens.rondjes}<br>
+            Kilometers: ${gegevens.kilometers.toFixed(2)} km<br>
+        `;
+    }
+}
+    
+    document.getElementById("rapportResultaat").innerHTML = `
+        <h3>📅 Jaarrapport ${jaar}</h3>
+        <h4>${loper}</h4>
+
+        ${details}
+
+        <hr>
+        
+        ${maandOverzicht}
+        
+        <h4>📊 Jaaroverzicht</h4>
+
+        <p>Jaar: ${jaar}</p>
+        <p>Aantal trainingen: ${trainingen}</p>
+        <p>Totaal rondjes: ${rondjes}</p>
+        <p>Totaal gewandeld: ${gewandeld}</p>
+        <p>Aantal pauzes: ${pauzes}</p>
+        <p>Aantal ongevallen: ${aantalOngevallen}</p>
+        <p>Totaal kilometers: ${kilometers.toFixed(2)} km</p>
+    `;
+
+}
+    
+function toonMaandRapportAlleLopers() {
+
+    let maand = document.getElementById("rapportMaand").value;
+    let jaar = document.getElementById("rapportJaar").value;
+
+    let historiek =
+        JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let ongevallen =
+        JSON.parse(localStorage.getItem("ongevallen")) || [];
+
+    let html = `
+        <h3>CLUB SAIGEN VZW</h3>
+        <h4>Maandrapport alle lopers</h4>
+        <p>Periode: ${maand}/${jaar}</p>
+    `;
+
+    let totaalRondjes = 0;
+    let totaalKm = 0;
+
+    lopers.forEach(loper => {
+
+        let trainingen = 0;
+        let rondjes = 0;
+        let gewandeld = 0;
+        let pauzes = 0;
+        let details = "";
+
+        historiek.forEach(training => {
+
+            if (
+                training.datum &&
+                training.datum.startsWith(jaar + "-" + maand) &&
+                training.deelnemers
+            ) {
+
+                let deelnemer = training.deelnemers.find(
+                    d => d.naam === loper
+                );
+
+                if (deelnemer) {
+
+                    trainingen++;
+
+                    rondjes += Number(deelnemer.rondjes) || 0;
+                    gewandeld += Number(deelnemer.gewandeld) || 0;
+                    pauzes += Number(deelnemer.pauzes) || 0;
+
+                    details += `
+                        <p>
+                        ${training.datum}:
+                        ${deelnemer.rondjes || 0} rondjes
+                        </p>
+                    `;
+                }
+            }
+        });
+
+        let km = rondjes * 620 / 1000;
+
+        let aantalOngevallen = ongevallen.filter(o =>
+            o.naam === loper &&
+            o.datum &&
+            o.datum.startsWith(jaar + "-" + maand)
+        ).length;
+
+        totaalRondjes += rondjes;
+        totaalKm += km;
+
+        html += `
+            <hr>
+            <h4>${loper}</h4>
+            ${details}
+            <p>Trainingen: ${trainingen}</p>
+            <p>Totaal rondjes: ${rondjes}</p>
+            <p>Gewandeld: ${gewandeld}</p>
+            <p>Pauzes: ${pauzes}</p>
+            <p>Afstand: ${km.toFixed(2)} km</p>
+            <p>Ongevallen: ${aantalOngevallen}</p>
+        `;
+    });
+
+    html += `
+        <hr>
+        <h3>Algemeen totaal</h3>
+        <p>Aantal lopers: ${lopers.length}</p>
+        <p>Totaal rondjes: ${totaalRondjes}</p>
+        <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
+    `;
+
+    document.getElementById(
+        "rapportAlleLopersResultaat"
+    ).innerHTML = html;
+
+}
+    
+function toonJaarRapportAlleLopers() {
+
+    let jaar = document.getElementById("rapportJaar").value;
+
+    let historiek =
+        JSON.parse(localStorage.getItem("historiek")) || [];
+
+    let ongevallen =
+        JSON.parse(localStorage.getItem("ongevallen")) || [];
+
+    let html = `
+        <h3>CLUB SAIGEN VZW</h3>
+        <h4>📅 Jaarrapport alle lopers</h4>
+        <p>Jaar: ${jaar}</p>
+    `;
+
+       let totaalRondjes = 0;
+       let totaalGewandeld = 0;
+       let totaalKm = 0;
+       let totaalTrainingen = 0;
+       let totaalOngevallen = 0;
+
+    lopers.forEach(loper => {
+
+        let trainingen = 0;
+        let rondjes = 0;
+        let gewandeld = 0;
+        let pauzes = 0;
+        let details = "";
+        let trainingenPerMaand = {};
+        
+        historiek.forEach(training => {
+
+            if (
+                training.datum &&
+                training.datum.startsWith(jaar + "-") &&
+                training.deelnemers
+            ) {
+
+                let deelnemer = training.deelnemers.find(
+                    d => d.naam === loper
+                );
+
+                if (deelnemer) {
+
+                    trainingen++;
+
+                    let r = Number(deelnemer.rondjes) || 0;
+                    let g = Number(deelnemer.gewandeld) || 0;
+                    let p = Number(deelnemer.pauzes) || 0;
+
+                    rondjes += r;
+                    gewandeld += g;
+                    pauzes += p;
+                    
+let maandNummer = training.datum.substring(5, 7);
+
+if (!trainingenPerMaand[maandNummer]) {
+    trainingenPerMaand[maandNummer] = [];
+}
+
+trainingenPerMaand[maandNummer].push({
+    datum: training.datum,
+    rondjes: r,
+    gewandeld: g,
+    pauzes: p,
+    kilometers: (r * 620) / 1000
+});
+                    
+                    details += `
+                        <p>
+                        ${training.datum}:
+                        ${r} rondjes
+                        </p>
+                    `;
+                }
+            }
+        });
+
+    let maandNamen = [
+    "Januari", "Februari", "Maart",
+    "April", "Mei", "Juni",
+    "Juli", "Augustus", "September",
+    "Oktober", "November", "December"
+];
+
+details = "";
+
+Object.keys(trainingenPerMaand).sort().forEach(maand => {
+
+    let lijst = trainingenPerMaand[maand];
+
+    let maandRondjes = 0;
+    let maandKilometers = 0;
+
+    details += `
+        <h4>📅 ${maandNamen[Number(maand) - 1]} ${jaar}</h4>
+    `;
+
+    lijst.sort((a, b) => a.datum.localeCompare(b.datum));
+
+    lijst.forEach(training => {
+
+        maandRondjes += training.rondjes;
+        maandKilometers += training.kilometers;
+        
+let ongevallenTraining = ongevallen.filter(ongeval =>
+    ongeval.naam === loper &&
+    ongeval.datum === training.datum
+);
+        
+  let ongevalInfo = "";
+
+ongevallenTraining.forEach(ongeval => {
+    ongevalInfo += `
+        <br>
+        <b>⚠️ Ongeval geregistreerd</b><br>
+        Type: ${ongeval.type || "-"}<br>
+        Uur ongeval: ${ongeval.uurOngeval || "-"}<br>
+        Naam melder: ${ongeval.naamMelder || "-"}<br>
+        Uur melding: ${ongeval.uurMelding || "-"}<br>
+        Getuigen: ${
+             Array.isArray(ongeval.getuigen) && ongeval.getuigen.length
+           ? ongeval.getuigen.join(", ")
+           : "-"
+}<br>
+        Locatie: ${ongeval.locatie || "-"}<br>
+        Beschrijving: ${ongeval.beschrijving || "-"}<br>
+    `;
+});      
+        details += `
+            <p>
+                <b>Training ${training.datum}</b><br>
+                Rondjes: ${training.rondjes}<br>
+                Gewandeld: ${training.gewandeld}<br>
+                Pauzes: ${training.pauzes}<br>
+                Afstand: ${training.kilometers.toFixed(2)} km
+            </p>
+            
+            ${ongevalInfo}
+        `;
+    });
+
+    details += `
+        <p><b>Totaal ${maandNamen[Number(maand) - 1]}</b></p>
+        <p>Trainingen: ${lijst.length}</p>
+        <p>Rondjes: ${maandRondjes}</p>
+        <p>Afstand: ${maandKilometers.toFixed(2)} km</p>
+        
+        <hr>
+    `;
+});    
+      
+        let km = rondjes * 620 / 1000;
+
+        let aantalOngevallen = ongevallen.filter(o =>
+            o.naam === loper &&
+            o.datum &&
+            o.datum.startsWith(jaar + "-")
+        ).length;
+
+            totaalTrainingen += trainingen;
+            totaalRondjes += rondjes;
+            totaalGewandeld += gewandeld;
+            totaalKm += km;
+            totaalOngevallen += aantalOngevallen;
+
+        html += `
+            <hr>
+            <h4 style="${lopers.indexOf(loper) === 0 ? '' : 'break-before: page; page-break-before: always;'}">🏃 ${loper}</h4>
+
+            ${details}
+
+            <p>Trainingen: ${trainingen}</p>
+            <p>Totaal rondjes: ${rondjes}</p>
+            <p>Gewandeld: ${gewandeld}</p>
+            <p>Pauzes: ${pauzes}</p>
+            <p>Afstand: ${km.toFixed(2)} km</p>
+            <p>Ongevallen: ${aantalOngevallen}</p>
+        `;
+    });
+
+  html = html.replace(
+    `<p>Jaar: ${jaar}</p>`,
+    `
+    <p>Jaar: ${jaar}</p>
+
+    <h3>📊 Algemeen jaaroverzicht</h3>
+
+    <p>Aantal lopers: ${lopers.length}</p>
+    <p>Totaal deelnames aan trainingen: ${totaalTrainingen}</p>
+    <p>Totaal rondjes: ${totaalRondjes}</p>
+    <p>Totaal gewandelde rondjes: ${totaalGewandeld}</p>
+    <p>Totale afstand: ${totaalKm.toFixed(2)} km</p>
+    <p>Totaal ongevallen: ${totaalOngevallen}</p>
+
+    <hr>
+    `
+);
+
+    document.getElementById(
+        "rapportAlleLopersResultaat"
+    ).innerHTML = html;
+
+}
+    
+function exporteerMaandRapportCSV() {
+
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let maand =
+        document.getElementById(
+            "rapportMaand"
+        ).value;
+
+    let jaar =
+        document.getElementById(
+            "rapportJaar"
+        ).value;
+
+    let csv =
+    "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers;Ongevallen;Type Ongeval\n";
+    
+    let totaalTrainingen = 0;
+    let totaalRondjes = 0;
+    let totaalGewandeld = 0;
+    let totaalPauzes = 0;
+    let totaalKilometers = 0;
+    let totaalOngevallen = 0;
+    
+    let historiek =
+        JSON.parse(
+            localStorage.getItem("historiek")
+        ) || [];
+
+    historiek.forEach(training => {
+
+        if (
+            training.datum &&
+            training.datum.startsWith(
+                jaar + "-" + maand
+            )
+        ) {
+
+            let deelnemer =
+                training.deelnemers.find(
+                    d => d.naam === loper
+                );
+
+     if (deelnemer) {
+
+    let aantalOngevallen = 0;
+    let typeOngeval = "";
+
+    ongevallen.forEach(ongeval => {
+
+        if (
+            ongeval.naam === loper &&
+            ongeval.datum === training.datum
+        ) {
+
+            aantalOngevallen++;
+
+            if (typeOngeval === "") {
+                typeOngeval = ongeval.type;
+            } else {
+                typeOngeval += ", " + ongeval.type;
+            }
+
+        }
+
+    });
+         
+totaalTrainingen++;
+
+totaalRondjes +=
+    (deelnemer.rondjes || 0);
+
+totaalGewandeld +=
+    (deelnemer.gewandeld || 0);
+
+totaalPauzes +=
+    (deelnemer.pauzes || 0);
+
+totaalKilometers +=
+    ((deelnemer.rondjes || 0) * 620) / 1000;
+
+totaalOngevallen +=
+    aantalOngevallen;
+    csv +=
+        training.datum + ";" +
+        loper + ";" +
+        (deelnemer.rondjes || 0) + ";" +
+        (deelnemer.gewandeld || 0) + ";" +
+        (deelnemer.pauzes || 0) + ";" +
+        (((deelnemer.rondjes || 0) * 620) / 1000)
+        .toFixed(2)
+        .replace(".", ",") + ";" +
+        aantalOngevallen + ";" +
+        typeOngeval +
+        "\n";
+
+}      
+
+        }
+
+    });
+    
+csv += "\n";
+csv += "SAMENVATTING\n";
+csv += "Totaal trainingen;" +
+    totaalTrainingen + "\n";
+csv += "Totaal rondjes;" +
+    totaalRondjes + "\n";
+csv += "Totaal gewandeld;" +
+    totaalGewandeld + "\n";
+csv += "Totaal pauzes;" +
+    totaalPauzes + "\n";
+csv += "Totaal kilometers;" +
+    totaalKilometers.toFixed(2).replace(".", ",") + "\n";
+csv += "Totaal ongevallen;" +
+    totaalOngevallen + "\n";
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "maandrapport-" +
+        loper.replaceAll(" ", "-") +
+        ".csv";
+
+    link.click();
+
+}
+    
+ function exporteerAlleLopersCSV() {
+
+    let csv =
+    "Datum;Loper;Rondjes;Gewandeld;Pauzes;Kilometers;Ongevallen;Type Ongeval\n";
+
+    let historiek =
+    JSON.parse(
+        localStorage.getItem("historiek")
+    ) || [];
+
+    let totaalTrainingen = 0;
+    let totaalRondjes = 0;
+    let totaalKilometers = 0;
+    let totaalOngevallen = 0;
+
+    historiek.forEach(training => {
+
+        training.deelnemers.forEach(deelnemer => {
+
+            let aantalOngevallen = 0;
+            let typeOngeval = "";
+
+            ongevallen.forEach(ongeval => {
+
+                if (
+                    ongeval.naam === deelnemer.naam &&
+                    ongeval.datum === training.datum
+                ) {
+
+                    aantalOngevallen++;
+
+                    if (typeOngeval === "") {
+                        typeOngeval = ongeval.type;
+                    } else {
+                        typeOngeval += ", " + ongeval.type;
+                    }
+
+                }
+
+            });
+
+            totaalTrainingen++;
+            totaalRondjes += deelnemer.rondjes || 0;
+            totaalKilometers +=
+                ((deelnemer.rondjes || 0) * 620) / 1000;
+            totaalOngevallen += aantalOngevallen;
+
+            csv +=
+                training.datum + ";" +
+                deelnemer.naam + ";" +
+                (deelnemer.rondjes || 0) + ";" +
+                (deelnemer.gewandeld || 0) + ";" +
+                (deelnemer.pauzes || 0) + ";" +
+                (((deelnemer.rondjes || 0) * 620) / 1000)
+                .toFixed(2)
+                .replace(".", ",") + ";" +
+                aantalOngevallen + ";" +
+                typeOngeval +
+                "\n";
+
+        });
+
+    });
+
+    csv += "\n";
+    csv += "SAMENVATTING SAIGEN\n";
+    csv += "Totaal registraties;" +
+        totaalTrainingen + "\n";
+    csv += "Totaal rondjes;" +
+        totaalRondjes + "\n";
+    csv += "Totaal kilometers;" +
+        totaalKilometers.toFixed(2).replace(".", ",") + "\n";
+    csv += "Totaal ongevallen;" +
+        totaalOngevallen + "\n";
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link =
+        document.createElement("a");
+
+    link.href =
+        URL.createObjectURL(blob);
+
+    link.download =
+        "saigen-alle-lopers.csv";
+
+    link.click();
+
+}
+    
+function bewaarTraining() {
+
+    let datum =
+    document.getElementById("datum").value;
+
+    let historiek =
+    JSON.parse(localStorage.getItem("historiek")) || [];
+
+    if(deelnemers.length === 0){
+        alert("Geen deelnemers aanwezig");
+        return;
+    }
+
+    let bestaat =
+    historiek.find(h => h.datum === datum);
+
+    if(bestaat){
+        alert("Voor deze datum bestaat al een training");
+        return;
+    }
+
+    historiek.push({
+        datum: datum,
+        deelnemers: [...deelnemers]
+    });
+
+    localStorage.setItem(
+        "historiek",
+        JSON.stringify(historiek)
+    );
+
+    toonHistoriek();
+    toonTrainingsKalender();
+    toonStatistieken();
+    toonAlgemeenKlassement();
+    toonDeelnames();
+    toonRecords();
+    toonKilometers();
+    toonKmClubs();
+    toonNaar100Km();
+    toonGrafiek();
+    toonDeelnemersGrafiek();
+    toonTrainingKmGrafiek();
+    toonTop5Lopers();
+    toonLoperVanDeMaand();
+    toonAanwezighedenMaand();
+    toonAanwezigheidsReeks();
+    toonMijlpalen();
+    vulLopersProfiel();
+    
+    alert("Training opgeslagen");
+
+}
+    
+function mailRapport() {
+
+    let rapport =
+        document.getElementById(
+            "rapportResultaat"
+        ).innerText;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport.");
+        return;
+    }
+
+    let loper =
+        document.getElementById(
+            "rapportLoper"
+        ).value;
+
+    let onderwerp =
+        "Maandrapport Saigen - " + loper;
+
+    let link =
+        "mailto:?subject=" +
+        encodeURIComponent(onderwerp) +
+        "&body=" +
+        encodeURIComponent(rapport);
+
+    window.location.href = link;
+}
+    
+ function mailRapportAlleLopers() {
+
+    let rapport =
+        document.getElementById(
+            "rapportAlleLopersResultaat"
+        ).innerText;
+
+    if (rapport.trim() === "") {
+        alert("Maak eerst een maandrapport van alle lopers.");
+        return;
+    }
+
+    let maand =
+        document.getElementById("rapportMaand").value;
+
+    let jaar =
+        document.getElementById("rapportJaar").value;
+
+    let onderwerp =
+        "Maandrapport alle lopers Saigen - " +
+        maand + "/" + jaar;
+
+    let link =
+        "mailto:?subject=" +
+        encodeURIComponent(onderwerp) +
+        "&body=" +
+        encodeURIComponent(rapport);
+
+    window.location.href = link;
+
+}
+    
+ function printRapport() {
+
+    let rapport =
+        document.getElementById(
+            "rapportResultaat"
+        ).innerHTML;
+
+    if (rapport.trim() === "") {
+       alert("Maak eerst een maandrapport of jaarrapport.")
+        return;
+    }
+
+    let printVenster =
+        window.open("", "_blank");
+
+    printVenster.document.write(`
+        <html>
+        <head>
+         <title>Looptraining Saigen - Rapport</title>   
+            <style>
+                body{
+                    font-family: Arial, sans-serif;
+                    padding:20px;
+                }
+            </style>
+        </head>
+        <body>
+            ${rapport}
+        </body>
+        </html>
+    `);
+
+    printVenster.document.close();
+
+    setTimeout(() => {
+        printVenster.print();
+    }, 500);
+}
+    
+ function printRapportAlleLopers() {
+
+    let rapport =
+        document.getElementById(
+            "rapportAlleLopersResultaat"
+        ).innerHTML;
+
+    if (rapport.trim() === "") {
+       alert("Maak eerst een maandrapport of jaarrapport van alle lopers."); 
+        return;
+    }
+
+    let printVenster =
+        window.open("", "_blank");
+
+    if (!printVenster) {
+        alert("Het afdrukvenster kon niet worden geopend.");
+        return;
+    }
+
+    printVenster.document.write(`
+        <html>
+        <head>
+          <title>Club Saigen VZW - Trainingsrapport</title>  
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 20px;
+                    font-size: 12px;
+                    line-height: 1.5;
+                }
+
+                h3, h4 {
+                    color: #1565c0;
+                }
+                
+                body > h3:first-of-type {
+                text-align: center;
+                font-size: 20px;
+                }
+                
+                body > h4:first-of-type {
+                text-align: center;
+                font-size: 16px;
+                margin-top: 5px;
+                }
+                
+                body > p:first-of-type {
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 25px;
+                }
+                
+                @media print {
+                    body {
+                        padding: 5px;
+                    }
+
+                    h4 {
+                        break-after: avoid;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            ${rapport}
+        </body>
+        </html>
+    `);
+
+    printVenster.document.close();
+
+    setTimeout(() => {
+        printVenster.print();
+    }, 500);
+
+}
+    
+</script>
+    
+<div class="card">
+
+<h3>📄 Rapporten</h3>
+
+<select id="rapportLoper"></select>
+
+<select id="rapportMaand">
+<option value="01">Januari</option>
+<option value="02">Februari</option>
+<option value="03">Maart</option>
+<option value="04">April</option>
+<option value="05">Mei</option>
+<option value="06">Juni</option>
+<option value="07">Juli</option>
+<option value="08">Augustus</option>
+<option value="09">September</option>
+<option value="10">Oktober</option>
+<option value="11">November</option>
+<option value="12">December</option>
+</select>
+
+<input
+type="number"
+id="rapportJaar"
+value="2026"
+placeholder="Jaar">
+
+<button onclick="toonMaandRapport()">
+📄 Toon maandrapport
+</button>
+    
+<button onclick="toonJaarRapport()">
+📅 Jaarrapport per loper
+</button>
+    
+ <button onclick="printRapport()">
+📄 Jaarrapport als PDF
+</button>
+    
+ <button onclick="toonMaandRapportAlleLopers()">
+📊 Maandrapport alle lopers
+</button>
+    
+ <button onclick="toonJaarRapportAlleLopers()">
+📅 Jaarrapport alle lopers
+</button>
+    
+<button onclick="printRapportAlleLopers()">
+📄 Jaarrapport alle lopers als PDF
+</button>
+    
+<button onclick="printRapportAlleLopers()">
+🖨️ Alle lopers afdrukken
+</button>
+    
+<button onclick="mailRapportAlleLopers()">
+📧 Alle lopers mailen
+</button>
+    
+<button onclick="printRapport()">
+🖨️ Rapport afdrukken
+</button>
+    
+<button onclick="mailRapport()">
+📧 Rapport mailen
+</button>
+    
+<button onclick="exporteerMaandRapportCSV()">
+📊 Exporteer maandrapport
+</button>
+    
+ <button onclick="exporteerAlleLopersCSV()">
+📊 Export alle lopers
+</button>
+   
+<div id="rapportResultaat"></div>
+<div id="rapportAlleLopersResultaat"></div>
+    
+</div>
+    
+<div id="scannerPagina" style="display:none;">
+    <h3>QR Scanner</h3>
+    <div id="reader"></div>
+    <p id="scanResultaat"></p>
+</div>
+    
+<div id="qrCodesLijst"></div>
+    
+<script id="saigen-sync">
+(()=>{'use strict';
+const K=['lopers','deelnemers','historiek','ongevallen'];const el=id=>document.getElementById(id);let auth='',version=null,busy=false,last='',timer=0;
+const msg=s=>el('saigenCloudStatus').textContent=s;
+const snapshot=()=>Object.fromEntries(K.map(k=>[k,JSON.parse(localStorage.getItem(k)||'[]')]));
+const valid=s=>s&&K.every(k=>Array.isArray(s[k]));
+const base=()=>el('saigenCloudUrl').value.trim().replace(/\/$/,'');
+const api=async(path,options={})=>{const url=base();if(!/^https:\/\//.test(url))throw Error('Vul een HTTPS-adres van de test-API in');const r=await fetch(url+path,{...options,headers:{...(options.headers||{}),...(auth?{Authorization:'Bearer '+auth}:{})}});const j=await r.json();if(!r.ok)throw Error(j.fout||'Serverfout '+r.status);return j;};
+const download=()=>{const b=new Blob([JSON.stringify({versie:1,datumBackup:new Date().toISOString(),gegevens:snapshot()},null,2)],{type:'application/json'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='Saigen_Voor_Synchronisatie_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);};
+async function push(){if(!auth||version===null)return;if(busy)return;busy=true;try{const data=snapshot();if(!valid(data))throw Error('Ongeldige lokale gegevens');const j=await api('/v2/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({versie:version,gegevens:data})});version=j.versie;last=JSON.stringify(snapshot());msg('Online opgeslagen. Versie '+version);}catch(e){msg('Niet gesynchroniseerd: '+e.message+'. Lokale gegevens zijn behouden.');}finally{busy=false;}}
+el('saigenCloudLogin').addEventListener('click',async()=>{try{const pin=el('saigenCloudPin').value;const j=await api('/v2/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin})});auth=j.token;el('saigenCloudPin').value='';version=null;msg('Aangemeld. Haal eerst de online versie op.');}catch(e){msg('Aanmelden mislukt: '+e.message);}});
+el('saigenCloudPull').addEventListener('click',async()=>{if(!auth)return msg('Eerst aanmelden');if(busy)return;busy=true;try{const j=await api('/v2/state');if(j.gegevens&&!valid(j.gegevens))throw Error('Ongeldige online gegevens');const current=snapshot();const remote=j.gegevens;if(remote&&JSON.stringify(current)!==JSON.stringify(remote)){if(!confirm('Online gegevens verschillen. Eerst een lokale JSON-back-up downloaden en daarna de online gegevens laden?'))return;download();for(const k of K)localStorage.setItem(k,JSON.stringify(remote[k]));alert('Online gegevens zijn geladen. Meld je na het vernieuwen opnieuw aan.');location.reload();return;}version=j.versie;last=JSON.stringify(current);msg('Online versie '+version+' opgehaald. Synchronisatie gereed.');}catch(e){msg('Ophalen mislukt: '+e.message);}finally{busy=false;}});
+el('saigenCloudPush').addEventListener('click',async()=>{if(version===null)return msg('Haal eerst online gegevens op');if(!confirm('Lokale gegevens naar de TEST-database opslaan?'))return;await push();});
+el('saigenCloudLogout').addEventListener('click',async()=>{try{if(auth)await api('/v2/logout',{method:'POST'});}catch{}auth='';version=null;msg('Afgemeld. Lokale gegevens blijven beschikbaar.');});
+last=JSON.stringify(snapshot());timer=setInterval(()=>{if(!auth||version===null||busy||!navigator.onLine)return;let now;try{now=JSON.stringify(snapshot());}catch{return;}if(now!==last){msg('Lokale wijziging gevonden. Synchroniseren...');push();}},5000);
+window.addEventListener('online',()=>{if(auth&&version!==null)msg('Internet terug. Lokale wijzigingen worden gecontroleerd.');});
+})();
+</script></body>
+</html>
+
+    
